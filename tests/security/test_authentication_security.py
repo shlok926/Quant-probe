@@ -348,9 +348,9 @@ class TestAPIRouteSecurityCoverage:
                 resp = await unauthenticated_async_client.get(path)
             elif method == "POST":
                 resp = await unauthenticated_async_client.post(path, json={})
-            assert (
-                resp.status_code == 401
-            ), f"Expected 401 for unauthenticated {method} {path}, got {resp.status_code}"
+            assert resp.status_code == 401, (
+                f"Expected 401 for unauthenticated {method} {path}, got {resp.status_code}"
+            )
             assert "Authentication required" in resp.json()["error"]["message"]
 
     async def test_public_health_and_root_endpoints_accessible(

@@ -200,7 +200,12 @@ class TestAssessmentSecurity:
             user_id="analyst-1",
             tenant_id="tenant-alpha",
             roles=["operator"],
-            permissions=["assessment:create", "assessment:read", "assessment:cancel", "assessment:retry"],
+            permissions=[
+                "assessment:create",
+                "assessment:read",
+                "assessment:cancel",
+                "assessment:retry",
+            ],
             is_admin=False,
         )
         tenant_a_headers = {
@@ -225,7 +230,12 @@ class TestAssessmentSecurity:
             user_id="analyst-2",
             tenant_id="tenant-bravo",
             roles=["operator"],
-            permissions=["assessment:create", "assessment:read", "assessment:cancel", "assessment:retry"],
+            permissions=[
+                "assessment:create",
+                "assessment:read",
+                "assessment:cancel",
+                "assessment:retry",
+            ],
             is_admin=False,
         )
         tenant_b_headers = {

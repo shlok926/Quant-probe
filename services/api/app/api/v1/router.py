@@ -26,30 +26,12 @@ api_v1_router.include_router(health.router)
 api_v1_router.include_router(auth.router)
 
 # 3. Protected domain endpoint routers (Fail-closed authentication enforced across all routes)
-api_v1_router.include_router(
-    assessments.router, dependencies=[Depends(get_current_identity)]
-)
-api_v1_router.include_router(
-    jobs.router, dependencies=[Depends(get_current_identity)]
-)
-api_v1_router.include_router(
-    targets.router, dependencies=[Depends(get_current_identity)]
-)
-api_v1_router.include_router(
-    scans.router, dependencies=[Depends(get_current_identity)]
-)
-api_v1_router.include_router(
-    observations.router, dependencies=[Depends(get_current_identity)]
-)
-api_v1_router.include_router(
-    assets.router, dependencies=[Depends(get_current_identity)]
-)
-api_v1_router.include_router(
-    risk.router, dependencies=[Depends(get_current_identity)]
-)
-api_v1_router.include_router(
-    source.router, dependencies=[Depends(get_current_identity)]
-)
-api_v1_router.include_router(
-    config.router, dependencies=[Depends(get_current_identity)]
-)
+api_v1_router.include_router(assessments.router, dependencies=[Depends(get_current_identity)])
+api_v1_router.include_router(jobs.router, dependencies=[Depends(get_current_identity)])
+api_v1_router.include_router(targets.router, dependencies=[Depends(get_current_identity)])
+api_v1_router.include_router(scans.router, dependencies=[Depends(get_current_identity)])
+api_v1_router.include_router(observations.router, dependencies=[Depends(get_current_identity)])
+api_v1_router.include_router(assets.router, dependencies=[Depends(get_current_identity)])
+api_v1_router.include_router(risk.router, dependencies=[Depends(get_current_identity)])
+api_v1_router.include_router(source.router, dependencies=[Depends(get_current_identity)])
+api_v1_router.include_router(config.router, dependencies=[Depends(get_current_identity)])
