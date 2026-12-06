@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Source, Config, CBOM, and Risk API Integration Tests.
+"""Quant-Probe — Source, Config, CBOM, and Risk API Integration Tests.
 
 Verifies:
 1. POST /api/v1/source/upload archives and extracts AST findings into CBOM assets.

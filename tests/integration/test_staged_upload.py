@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Staged Upload & Containment Integration Test Suite.
+"""Quant-Probe — Staged Upload & Containment Integration Test Suite.
 
 Comprehensive end-to-end integration tests implementing Section 14.1 of Revision 2.1:
 Tests 1 through 37 verifying:

@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — OS Process Containment & Lifecycle Tests.
+"""Quant-Probe — OS Process Containment & Lifecycle Tests.
 
 Validates process containment guarantees across platforms:
 - Windows: Native Win32 Job Object creation, strict KILL_ON_JOB_CLOSE limits,

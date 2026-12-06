@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Assessment API Unit & Schema Tests.
+"""Quant-Probe — Assessment API Unit & Schema Tests.
 
 Validates Pydantic v2 schemas, request validation rules, pagination bounds,
 and HTTP status code mappings for the Assessment REST API.

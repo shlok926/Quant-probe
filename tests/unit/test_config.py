@@ -10,7 +10,7 @@ def test_default_settings_instantiation() -> None:
     """Verify that default settings instantiate with expected safe defaults."""
     s = Settings()
     assert s.app_env in {"local", "test"}
-    assert s.app_name == "quantum-flow-pqc-platform"
+    assert s.app_name == "quant-probe"
     assert s.api_port == 8000
     assert s.scan_allow_private_networks is False
     assert 443 in s.scan_allowed_ports

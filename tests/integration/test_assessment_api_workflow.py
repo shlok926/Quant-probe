@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Assessment REST API PostgreSQL 16 Integration Workflow Tests.
+"""Quant-Probe — Assessment REST API PostgreSQL 16 Integration Workflow Tests.
 
 Validates the complete end-to-end HTTP API lifecycle:
 - Atomic assessment creation & durable job enqueueing
@@ -42,7 +42,7 @@ from services.worker.app.worker import AutonomousWorker
 
 PG_ASYNC_URL = os.getenv(
     "DATABASE_URL_ASYNC",
-    "postgresql+asyncpg://quantumflow:quantumflow_secret_dev@localhost:5434/quantumflow_db",
+    "postgresql+asyncpg://quantprobe:quantprobe_secret_dev@localhost:5434/quantprobe_db",
 )
 
 
@@ -60,7 +60,7 @@ def _create_mock_tls_result(hostname: str, success: bool = True) -> TLSCollectio
 
     mock_cert = MagicMock(spec=CertificateEvidence)
     mock_cert.subject_dn = f"CN={hostname}"
-    mock_cert.issuer_dn = "CN=QuantumFlow Enterprise CA"
+    mock_cert.issuer_dn = "CN=QuantProbe Enterprise CA"
     mock_cert.serial_number_hex = "11223344AABBCCDD"
     mock_cert.valid_from = datetime.now(UTC)
     mock_cert.valid_to = datetime.now(UTC) + timedelta(days=365)
@@ -143,7 +143,7 @@ async def verified_target(
 ) -> AsyncGenerator[Target, None]:
     """Seed an authorized and verified Target in PostgreSQL 16."""
     target_id = uuid.uuid4()
-    hostname = f"api-test-{uuid.uuid4().hex[:8]}.quantumflow.internal"
+    hostname = f"api-test-{uuid.uuid4().hex[:8]}.quantprobe.internal"
 
     async with pg_session_maker() as session:
         target = Target(
@@ -152,7 +152,7 @@ async def verified_target(
             display_name="API Integration Target",
             status=TargetStatus.VERIFIED.value,
             authorisation_status=AuthorisationStatus.CONFIRMED.value,
-            authorised_by="security-auditor@quantumflow.internal",
+            authorised_by="security-auditor@quantprobe.internal",
             verification_token=f"qf-verify={uuid.uuid4()}",
         )
         session.add(target)

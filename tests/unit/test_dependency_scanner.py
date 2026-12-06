@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Dependency Scanner Unit Tests.
+"""Quant-Probe — Dependency Scanner Unit Tests.
 
 Verifies:
 1. Python requirements.txt parsing with version specs and comments.

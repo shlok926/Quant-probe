@@ -34,7 +34,7 @@ def valid_snapshot() -> dict[str, Any]:
         "title": "Quantum Risk Assessment - Core Gateway",
         "status": "completed",
         "target_snapshot": {
-            "hostname": "core.quantumflow.internal",
+            "hostname": "core.quantprobe.internal",
             "environment": "production",
             "business_criticality": "critical",
         },

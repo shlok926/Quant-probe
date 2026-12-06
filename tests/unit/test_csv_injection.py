@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — CSV Formula Injection Neutralization Unit Tests.
+"""Quant-Probe — CSV Formula Injection Neutralization Unit Tests.
 
 Verifies:
 Leading characters '=', '+', '-', '@', '\\t', '\\r' are escaped with a leading single quote (')

@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — CBOM Correlation & CycloneDX Serialization Unit Tests.
+"""Quant-Probe — CBOM Correlation & CycloneDX Serialization Unit Tests.
 
 Verifies:
 1. Deterministic asset key generation across sources.

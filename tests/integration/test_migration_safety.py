@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Migration Safety & Legacy Data Compatibility Tests.
+"""Quant-Probe — Migration Safety & Legacy Data Compatibility Tests.
 
 Verifies schema upgrade and downgrade safety with populated representative data from
 Sprint 1 (targets, scans, observations) and Sprint 2 (CBOM assets, standalone risk assessments).
@@ -38,7 +38,7 @@ from services.api.app.db.models import (
 
 PG_URL = os.getenv(
     "DATABASE_URL_SYNC",
-    "postgresql+psycopg2://quantumflow:quantumflow_secret_dev@localhost:5434/quantumflow_db",
+    "postgresql+psycopg2://quantprobe:quantprobe_secret_dev@localhost:5434/quantprobe_db",
 )
 os.environ["DATABASE_URL_SYNC"] = PG_URL
 settings.database_url_sync = PG_URL

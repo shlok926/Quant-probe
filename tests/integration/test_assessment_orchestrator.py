@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Assessment Orchestrator PostgreSQL 16 Integration Tests.
+"""Quant-Probe — Assessment Orchestrator PostgreSQL 16 Integration Tests.
 
 Validates end-to-end durable execution, cooperative cancellation, worker leasing/recovery,
 CBOM correlation, 0-1000 QVI risk persistence, canonical snapshot verification,
@@ -46,7 +46,7 @@ from services.api.app.services.job_service import JobService
 
 PG_ASYNC_URL = os.getenv(
     "DATABASE_URL_ASYNC",
-    "postgresql+asyncpg://quantumflow:quantumflow_secret_dev@localhost:5434/quantumflow_db",
+    "postgresql+asyncpg://quantprobe:quantprobe_secret_dev@localhost:5434/quantprobe_db",
 )
 
 
@@ -95,7 +95,7 @@ def _create_mock_tls_result(hostname: str) -> TLSCollectionResult:
     """Helper to generate deterministic TLS inspection evidence."""
     mock_cert = MagicMock(spec=CertificateEvidence)
     mock_cert.subject_dn = f"CN={hostname}"
-    mock_cert.issuer_dn = "CN=QuantumFlow Enterprise CA"
+    mock_cert.issuer_dn = "CN=QuantProbe Enterprise CA"
     mock_cert.serial_number_hex = "11223344AABBCCDD"
     mock_cert.valid_from = datetime.now(UTC)
     mock_cert.valid_to = datetime.now(UTC) + timedelta(days=365)

@@ -14,7 +14,7 @@ async def test_health_live_endpoint(async_client: AsyncClient) -> None:
     data = response.json()
     assert data["status"] == "alive"
     assert "version" in data
-    assert data["service"] == "quantum-flow-pqc-platform"
+    assert data["service"] == "quant-probe"
     assert "timestamp" in data
 
 

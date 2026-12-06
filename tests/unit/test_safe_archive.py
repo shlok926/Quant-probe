@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Safe Archive Extractor Unit Tests.
+"""Quant-Probe — Safe Archive Extractor Unit Tests.
 
 Verifies:
 1. Normal clean zip extraction.

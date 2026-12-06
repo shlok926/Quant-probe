@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Assessment Concurrency, Race Condition & Recovery Tests.
+"""Quant-Probe — Assessment Concurrency, Race Condition & Recovery Tests.
 
 Validates multi-worker concurrency, database-level row locking, cooperative
 cancellation races, duplicate submission serialization, and zombie recovery
@@ -38,7 +38,7 @@ from services.worker.app.worker import AutonomousWorker
 
 PG_ASYNC_URL = os.getenv(
     "DATABASE_URL_ASYNC",
-    "postgresql+asyncpg://quantumflow:quantumflow_secret_dev@localhost:5434/quantumflow_db",
+    "postgresql+asyncpg://quantprobe:quantprobe_secret_dev@localhost:5434/quantprobe_db",
 )
 
 
@@ -100,7 +100,7 @@ async def concurrency_target(
 ) -> AsyncGenerator[Target, None]:
     """Seed target domain for concurrency testing."""
     target_id = uuid.uuid4()
-    hostname = f"concurrency-{uuid.uuid4().hex[:8]}.quantumflow.internal"
+    hostname = f"concurrency-{uuid.uuid4().hex[:8]}.quantprobe.internal"
 
     async with pg_session_maker() as session:
         target = Target(

@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Global Test Fixtures and Configuration."""
+"""Quant-Probe — Global Test Fixtures and Configuration."""
 
 import os
 

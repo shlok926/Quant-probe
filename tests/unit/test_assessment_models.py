@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Assessment Database Model & Integrity Constraint Tests.
+"""Quant-Probe — Assessment Database Model & Integrity Constraint Tests.
 
 Validates schema constraints, referential integrity, CASCADE/RESTRICT behaviors,
 and snapshot immutability triggers on PostgreSQL 16.
@@ -37,7 +37,7 @@ from services.api.app.db.models import (
 
 PG_TEST_URL = os.getenv(
     "DATABASE_URL_SYNC",
-    "postgresql+psycopg2://quantumflow:quantumflow_secret_dev@localhost:5434/quantumflow_db",
+    "postgresql+psycopg2://quantprobe:quantprobe_secret_dev@localhost:5434/quantprobe_db",
 )
 
 

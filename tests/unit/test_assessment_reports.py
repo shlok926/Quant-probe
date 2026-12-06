@@ -228,7 +228,7 @@ def test_export_assessment_markdown_report_structure(sample_snapshot: dict) -> N
     md = export_assessment_markdown_report(sample_snapshot, stored_hash="a" * 64)
 
     # 1. Document Control & Integrity
-    assert "# Quantum Flow — Post-Quantum Cryptographic Assessment Report" in md
+    assert "# Quant-Probe — Post-Quantum Cryptographic Assessment Report" in md
     assert "**Assessment ID:** `3fa85f64-5717-4562-b3fc-2c963f66afa6`" in md
     assert (
         "Canonical Snapshot Digest SHA-256: `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`"

@@ -22,7 +22,7 @@ def generate_test_certificate_der() -> bytes:
     subject = issuer = x509.Name(
         [
             x509.NameAttribute(NameOID.COUNTRY_NAME, "US"),
-            x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Quantum Flow Technologies"),
+            x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Quant-Probe"),
             x509.NameAttribute(NameOID.COMMON_NAME, "test.example.com"),
         ]
     )
@@ -56,7 +56,7 @@ def test_extract_certificate_evidence() -> None:
     evidence = extract_certificate_evidence(der_bytes)
 
     assert "test.example.com" in evidence.subject_dn
-    assert "Quantum Flow Technologies" in evidence.issuer_dn
+    assert "Quant-Probe" in evidence.issuer_dn
     assert len(evidence.serial_number_hex) > 0
     assert evidence.is_currently_valid is True
     assert "test.example.com" in evidence.san_dns_names

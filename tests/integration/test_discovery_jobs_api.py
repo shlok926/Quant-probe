@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Discovery Job API and State Engine Integration Tests.
+"""Quant-Probe — Discovery Job API and State Engine Integration Tests.
 
 Verifies:
 1. Job creation through API endpoint.

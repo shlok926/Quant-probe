@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Assessment Security, Authentication & Tenant Boundary Tests.
+"""Quant-Probe — Assessment Security, Authentication & Tenant Boundary Tests.
 
 Validates fail-closed authentication in production/staging environments,
 multi-tenant boundary enforcement, RFC 5737 target eligibility guards,
@@ -33,7 +33,7 @@ from services.api.app.main import app
 
 PG_ASYNC_URL = os.getenv(
     "DATABASE_URL_ASYNC",
-    "postgresql+asyncpg://quantumflow:quantumflow_secret_dev@localhost:5434/quantumflow_db",
+    "postgresql+asyncpg://quantprobe:quantprobe_secret_dev@localhost:5434/quantprobe_db",
 )
 
 
@@ -95,7 +95,7 @@ async def security_target(
 ) -> AsyncGenerator[Target, None]:
     """Seed target domain for security testing."""
     target_id = uuid.uuid4()
-    hostname = f"security-{uuid.uuid4().hex[:8]}.quantumflow.internal"
+    hostname = f"security-{uuid.uuid4().hex[:8]}.quantprobe.internal"
 
     async with pg_session_maker() as session:
         target = Target(

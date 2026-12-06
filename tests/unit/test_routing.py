@@ -12,7 +12,7 @@ async def test_openapi_schema_endpoint(async_client: AsyncClient) -> None:
     data = response.json()
     assert "openapi" in data
     assert "info" in data
-    assert "Quantum Flow" in data["info"]["title"]
+    assert "Quant-Probe" in data["info"]["title"]
     assert "/health/live" in data["paths"]
     assert "/health/ready" in data["paths"]
 

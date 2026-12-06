@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Configuration Importer Unit Tests.
+"""Quant-Probe — Configuration Importer Unit Tests.
 
 Verifies:
 1. Nginx ssl_protocols and ssl_ciphers parsing.

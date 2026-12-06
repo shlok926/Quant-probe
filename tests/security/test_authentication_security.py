@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Comprehensive Authentication & Authorization Security Tests.
+"""Quant-Probe — Comprehensive Authentication & Authorization Security Tests.
 
 Validates:
 - Cryptographic JWT signature verification (RS256/HS256)
@@ -378,7 +378,7 @@ class TestProductionConfigurationGuards:
         with pytest.raises(ValueError) as exc_info:
             Settings(
                 app_env="production",
-                jwt_secret_key="quantumflow-insecure-dev-secret-do-not-use-in-production-32bytes-min!",
+                jwt_secret_key="quantprobe-insecure-dev-secret-do-not-use-in-production-32bytes-min!",
                 cors_origins=["http://localhost:3000"],
             )
         assert "JWT_SECRET_KEY" in str(exc_info.value)

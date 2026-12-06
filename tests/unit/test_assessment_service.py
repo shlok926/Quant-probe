@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Assessment Orchestrator Service Unit Tests.
+"""Quant-Probe — Assessment Orchestrator Service Unit Tests.
 
 Validates end-to-end multi-collector pipeline orchestration, lifecycle transitions,
 cooperative cancellation, retry provenance, CBOM correlation, and immutable report snapshots.

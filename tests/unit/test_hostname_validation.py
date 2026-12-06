@@ -13,7 +13,7 @@ def test_valid_hostnames() -> None:
     assert normalize_hostname("example.com") == "example.com"
     assert normalize_hostname("EXAMPLE.COM") == "example.com"
     assert normalize_hostname("  Sub.Domain.co.uk  ") == "sub.domain.co.uk"
-    assert normalize_hostname("quantum-flow.org") == "quantum-flow.org"
+    assert normalize_hostname("quant-probe.org") == "quant-probe.org"
     assert normalize_hostname("a1.b2.c3.xyz") == "a1.b2.c3.xyz"
 
 

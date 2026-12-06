@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Quantum Risk Rules Engine Unit Tests.
+"""Quant-Probe — Quantum Risk Rules Engine Unit Tests.
 
 Verifies:
 1. Methodology v1.0 score bounded strictly between 0 and 1000.

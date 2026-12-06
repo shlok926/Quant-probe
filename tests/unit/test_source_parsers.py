@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Source Code Cryptographic Parsers Unit Tests.
+"""Quant-Probe — Source Code Cryptographic Parsers Unit Tests.
 
 Verifies:
 1. Python AST parser detects RSA, ECC, AES, SHA, HMAC, and crypto imports.
@@ -82,7 +82,7 @@ window.crypto.subtle.generateKey(
 def test_java_parser_detects_jca_and_bouncycastle(tmp_path: Path) -> None:
     """Verify Java parser detects standard JCA/JCE and BouncyCastle algorithm instances."""
     code = """
-package com.quantumflow.security;
+package com.quantprobe.security;
 
 import java.security.KeyPairGenerator;
 import java.security.MessageDigest;

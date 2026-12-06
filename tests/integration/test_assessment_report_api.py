@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Assessment Report Delivery API Integration Tests.
+"""Quant-Probe — Assessment Report Delivery API Integration Tests.
 
 Validates Section 14.2 of Revision 2.1:
 1. Active Assessment Conflict (HTTP 409)
