@@ -14,7 +14,7 @@ export const AboutPage: React.FC = () => {
           Securing Modern Infrastructure for the Quantum Future
         </h1>
         <p style={{ fontSize: "1.1rem", color: "var(--text-secondary)", lineHeight: 1.6, margin: 0 }}>
-          Quantum Flow was conceived to address the critical lack of automated cryptographic visibility
+          Quant-Probe was conceived to address the critical lack of automated cryptographic visibility
           facing enterprises ahead of global post-quantum compliance mandates.
         </p>
       </div>
@@ -28,7 +28,7 @@ export const AboutPage: React.FC = () => {
           <h3 style={{ fontSize: "1.25rem", fontWeight: 700, margin: "0 0 0.75rem 0" }}>Deterministic Discovery</h3>
           <p style={{ fontSize: "0.875rem", color: "var(--text-secondary)", lineHeight: 1.6, margin: 0 }}>
             We reject probabilistic or generative assumptions in cybersecurity telemetry.
-            Every finding reported by Quantum Flow is backed by verifiable cryptographic evidence—from byte-level
+            Every finding reported by Quant-Probe is backed by verifiable cryptographic evidence—from byte-level
             TLS socket handshakes to compiler-parsed AST node traces.
           </p>
         </div>

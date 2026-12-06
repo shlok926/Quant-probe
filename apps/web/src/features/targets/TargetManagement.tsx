@@ -796,14 +796,14 @@ export const TargetManagement: React.FC = () => {
                   <span className="qf-challenge-label">TXT Record Value:</span>
                   <div className="qf-token-copy-row">
                     <code className="qf-challenge-code font-mono">
-                      quantum-flow-verify={activeChallengeTarget.verification_token}
+                      quant-probe-verify={activeChallengeTarget.verification_token}
                     </code>
                     <button
                       type="button"
                       className="qf-btn-icon"
                       onClick={() => {
                         navigator.clipboard.writeText(
-                          `quantum-flow-verify=${activeChallengeTarget.verification_token}`
+                          `quant-probe-verify=${activeChallengeTarget.verification_token}`
                         );
                       }}
                       title="Copy challenge value"

@@ -35,7 +35,7 @@ export const RequestDemoPage: React.FC = () => {
   };
 
   const handleDownloadSampleReport = () => {
-    const sampleMd = `# Quantum Flow Enterprise — Sample Cryptographic Discovery & Quantum Risk Report
+    const sampleMd = `# Quant-Probe Enterprise — Sample Cryptographic Discovery & Quantum Risk Report
 Document Reference: QFT-ENT-SAMPLE-2026-v1
 Classification: CONFIDENTIAL / COMMERCIAL IN CONFIDENCE
 Standards Baseline: NIST SP 800-208 | FIPS 203 (ML-KEM) | FIPS 204 (ML-DSA) | CycloneDX 1.6
@@ -43,7 +43,7 @@ Standards Baseline: NIST SP 800-208 | FIPS 203 (ML-KEM) | FIPS 204 (ML-DSA) | Cy
 ---
 
 ## Executive Summary
-This sample report illustrates the depth and fidelity of the Quantum Flow Enterprise discovery engine.
+This sample report illustrates the depth and fidelity of the Quant-Probe Enterprise discovery engine.
 Unlike perimeter-only probes, the Enterprise platform combines:
 1. Multi-Collector Ingestion: Network TLS, Python/Java/Go AST code parsing, manifest dependencies, OS keystores.
 2. Kernel-Enforced Process Containment: Windows Job Objects & POSIX process groups preventing rogue scanner processes.
@@ -61,7 +61,7 @@ Unlike perimeter-only probes, the Enterprise platform combines:
 *To schedule a customized evaluation against your enterprise code repositories and infrastructure, submit the technical briefing inquiry.*
 `;
     const blob = new Blob([sampleMd], { type: "text/markdown;charset=utf-8" });
-    triggerBlobDownload(blob, "quantumflow_enterprise_sample_report.md");
+    triggerBlobDownload(blob, "quantprobe_enterprise_sample_report.md");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -86,7 +86,7 @@ Unlike perimeter-only probes, the Enterprise platform combines:
           Request an Enterprise Architecture Demo
         </h1>
         <p style={{ fontSize: "1.05rem", color: "var(--text-secondary)", lineHeight: 1.6, margin: 0 }}>
-          Experience Quantum Flow's automated CBOM generation, deterministic QVI evaluation,
+          Experience Quant-Probe's automated CBOM generation, deterministic QVI evaluation,
           and kernel-isolated discovery workflows in a tailored 30-minute technical session.
         </p>
       </div>
@@ -124,7 +124,7 @@ Unlike perimeter-only probes, the Enterprise platform combines:
               <span>Looking for a Sample Report?</span>
             </div>
             <p style={{ fontSize: "0.875rem", color: "var(--text-secondary)", lineHeight: 1.5, margin: "0 0 1rem 0" }}>
-              Download an authentic anonymized Quantum Flow Enterprise Cryptographic Bill of Materials (CBOM) & QVI risk audit.
+              Download an authentic anonymized Quant-Probe Enterprise Cryptographic Bill of Materials (CBOM) & QVI risk audit.
             </p>
             <button
               type="button"

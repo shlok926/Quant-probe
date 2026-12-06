@@ -41,7 +41,7 @@ export const Header: React.FC<HeaderProps> = ({
               color: "var(--text-primary)",
             }}
           >
-            QUANTUM FLOW
+            QUANT-PROBE
           </h1>
           <span className="qf-subtitle">
             Cryptographic Discovery & Quantum Risk Intelligence Platform
@@ -95,7 +95,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Documentation Link */}
         <a
-          href="https://github.com/shlok926/quantum-flow-pqc-platform/tree/main/docs"
+          href="https://github.com/shlok926/Quant-probe/tree/main/docs"
           target="_blank"
           rel="noopener noreferrer"
           className="qf-doc-link"

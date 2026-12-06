@@ -68,7 +68,7 @@ export const PublicNavbar: React.FC = () => {
                 lineHeight: 1.1,
               }}
             >
-              QUANTUM FLOW
+              QUANT-PROBE
             </div>
             <div
               style={{

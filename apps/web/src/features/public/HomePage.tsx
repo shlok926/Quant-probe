@@ -91,7 +91,7 @@ export const HomePage: React.FC = () => {
                 margin: "0 0 2rem 0",
               }}
             >
-              Quantum Flow helps enterprises discover cryptographic assets across networks, code,
+              Quant-Probe helps enterprises discover cryptographic assets across networks, code,
               and infrastructure, assess quantum-vulnerable infrastructure, prioritise risk with deterministic
               QVI scoring, and execute their transition to post-quantum cryptography.
             </p>
@@ -421,7 +421,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 4: HOW QUANTUM FLOW WORKS (4-STAGE WORKFLOW)
+          SECTION 4: HOW QUANT-PROBE WORKS (4-STAGE WORKFLOW)
           ========================================================================= */}
       <section
         style={{
@@ -664,7 +664,7 @@ export const HomePage: React.FC = () => {
             From Public Perimeter to Full Enterprise Estate
           </h2>
           <p style={{ fontSize: "1rem", color: "var(--text-secondary)", lineHeight: 1.5 }}>
-            See how the free public TLS scanner compares with the Quantum Flow Enterprise Platform.
+            See how the free public TLS scanner compares with the Quant-Probe Enterprise Platform.
           </p>
         </div>
 
@@ -682,7 +682,7 @@ export const HomePage: React.FC = () => {
               <tr style={{ backgroundColor: "var(--bg-tertiary)", borderBottom: "1px solid var(--border-color)" }}>
                 <th style={{ padding: "1.25rem 1.5rem", fontWeight: 700, color: "var(--text-primary)" }}>Capability & Scope</th>
                 <th style={{ padding: "1.25rem 1.5rem", fontWeight: 700, color: "var(--text-secondary)", width: "30%" }}>Free Public Scanner</th>
-                <th style={{ padding: "1.25rem 1.5rem", fontWeight: 700, color: "var(--olive-primary)", width: "35%" }}>Quantum Flow Enterprise</th>
+                <th style={{ padding: "1.25rem 1.5rem", fontWeight: 700, color: "var(--olive-primary)", width: "35%" }}>Quant-Probe Enterprise</th>
               </tr>
             </thead>
             <tbody>

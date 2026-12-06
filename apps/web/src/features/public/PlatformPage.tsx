@@ -16,7 +16,7 @@ export const PlatformPage: React.FC = () => {
           Unified Cryptographic Discovery & Quantum Risk Management
         </h1>
         <p style={{ fontSize: "1.1rem", color: "var(--text-secondary)", lineHeight: 1.6, margin: 0 }}>
-          Quantum Flow bridges the gap between active network telemetry, static source code AST analysis,
+          Quant-Probe bridges the gap between active network telemetry, static source code AST analysis,
           and compliance automation. Built for regulated environments where deterministic accuracy is non-negotiable.
         </p>
       </div>

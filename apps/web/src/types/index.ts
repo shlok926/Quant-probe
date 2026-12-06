@@ -1,5 +1,5 @@
 /**
- * Core type definitions for Quantum Flow Frontend.
+ * Core type definitions for Quant-Probe Frontend.
  */
 
 export interface HealthLiveResponse {

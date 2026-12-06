@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
         <div className="qf-footer-brand">
           <ShieldCheck size={16} style={{ color: "var(--olive-primary)" }} />
           <span style={{ fontWeight: 600, color: "var(--text-primary)" }}>
-            Quantum Flow Technologies
+            Quant-Probe
           </span>
           <span style={{ color: "var(--border-color)", margin: "0 0.5rem" }}>|</span>
           <span>NIST SP 800-208 / FIPS 203 / 204 / 205 Architecture</span>
@@ -26,7 +26,7 @@ export const Footer: React.FC = () => {
           </div>
           <span style={{ color: "var(--border-color)", margin: "0 0.25rem" }}>•</span>
           <a
-            href="https://github.com/shlok926/quantum-flow-pqc-platform/tree/main/docs"
+            href="https://github.com/shlok926/Quant-probe/tree/main/docs"
             target="_blank"
             rel="noopener noreferrer"
             style={{

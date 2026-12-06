@@ -399,7 +399,7 @@ export const ScanResultsPage: React.FC = () => {
   const riskBand = getRiskBand(qviScore);
 
   const generateMarkdownReport = (): string => {
-    return `# Quantum Flow — Post-Quantum Cryptographic Assessment Report
+    return `# Quant-Probe — Post-Quantum Cryptographic Assessment Report
 Generated: ${new Date().toUTCString()}
 Scan ID: ${scan.id}
 Collector Version: ${scan.collector_version || "1.0.0"}
@@ -477,7 +477,7 @@ Collector Version: ${scan.collector_version || "1.0.0"}
 - Enterprise directory identities (Active Directory, Kerberos, VPNs)
 
 ---
-*Report generated deterministically by Quantum Flow PQC Discovery & Risk Platform.*
+*Report generated deterministically by Quant-Probe PQC Discovery & Risk Platform.*
 *Standards Alignment: NIST SP 800-208 | FIPS 203 (ML-KEM) | FIPS 204 (ML-DSA) | FIPS 205 (SLH-DSA) | CycloneDX 1.6 CBOM*
 `;
   };
@@ -494,7 +494,7 @@ Collector Version: ${scan.collector_version || "1.0.0"}
           components: [
             {
               type: "application",
-              name: "Quantum Flow PQC Discovery Platform",
+              name: "Quant-Probe PQC Discovery Platform",
               version: scan.collector_version || "1.0.0",
             },
           ],
@@ -503,10 +503,10 @@ Collector Version: ${scan.collector_version || "1.0.0"}
           type: "service",
           name: hostname,
           properties: [
-            { name: "quantumflow:target_ip", value: targetIp },
-            { name: "quantumflow:port", value: String(scan.port || 443) },
-            { name: "quantumflow:qvi_score", value: String(qviScore) },
-            { name: "quantumflow:qvi_risk_band", value: riskBand.label },
+            { name: "quantprobe:target_ip", value: targetIp },
+            { name: "quantprobe:port", value: String(scan.port || 443) },
+            { name: "quantprobe:qvi_score", value: String(qviScore) },
+            { name: "quantprobe:qvi_risk_band", value: riskBand.label },
           ],
         },
       },

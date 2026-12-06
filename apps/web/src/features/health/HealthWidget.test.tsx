@@ -17,7 +17,7 @@ describe("HealthWidget", () => {
     vi.spyOn(api, "fetchHealthLive").mockResolvedValue({
       status: "healthy",
       version: "0.1.0",
-      service: "quantum-flow-api",
+      service: "quant-probe-api",
       timestamp: "2026-11-02T12:00:00Z",
     });
 
@@ -50,7 +50,7 @@ describe("HealthWidget", () => {
     vi.spyOn(api, "fetchHealthLive").mockResolvedValue({
       status: "healthy",
       version: "0.1.0",
-      service: "quantum-flow-api",
+      service: "quant-probe-api",
       timestamp: "2026-11-02T12:00:00Z",
     });
 
@@ -97,7 +97,7 @@ describe("HealthWidget", () => {
     const liveSpy = vi.spyOn(api, "fetchHealthLive").mockResolvedValue({
       status: "healthy",
       version: "0.1.0",
-      service: "quantum-flow-api",
+      service: "quant-probe-api",
       timestamp: "2026-11-02T12:00:00Z",
     });
 

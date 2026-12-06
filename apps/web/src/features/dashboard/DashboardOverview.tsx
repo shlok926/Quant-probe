@@ -57,7 +57,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             <div className="qf-welcome-tag">Sprint 0 Implementation Complete</div>
             <h2>Post-Quantum Cryptography Control Plane</h2>
             <p>
-              The engineering foundation for Quantum Flow Technologies is established.
+              The engineering foundation for Quant-Probe is established.
               The modular monolith architecture, typed settings, dual liveness/readiness probes,
               asynchronous database and cache layers, and frontend interface are active.
             </p>

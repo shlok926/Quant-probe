@@ -59,7 +59,7 @@ export const PublicFooter: React.FC = () => {
                 color: "var(--text-primary)",
               }}
             >
-              QUANTUM FLOW
+              QUANT-PROBE
             </span>
           </div>
           <p
@@ -256,7 +256,7 @@ export const PublicFooter: React.FC = () => {
         }}
       >
         <div>
-          © {new Date().getFullYear()} Quantum Flow Technologies. All rights reserved.
+          © {new Date().getFullYear()} Quant-Probe. All rights reserved.
         </div>
         <div style={{ display: "flex", gap: "1.5rem" }}>
           <button

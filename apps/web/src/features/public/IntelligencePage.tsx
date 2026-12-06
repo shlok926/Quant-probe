@@ -16,7 +16,7 @@ export const IntelligencePage: React.FC = () => {
         </h1>
         <p style={{ fontSize: "1.1rem", color: "var(--text-secondary)", lineHeight: 1.6, margin: 0 }}>
           The transition to post-quantum cryptography requires clear technical differentiation between
-          discrete algorithmic threats. Quantum Flow provides explainable, deterministic intelligence.
+          discrete algorithmic threats. Quant-Probe provides explainable, deterministic intelligence.
         </p>
       </div>
 

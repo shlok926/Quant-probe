@@ -57,8 +57,8 @@ describe("TargetManagement Feature", () => {
         peer_certificate_chain_length: 1,
       },
       certificate: {
-        subject_dn: "CN=testnet-target.example.org, O=Quantum Flow",
-        issuer_dn: "CN=Quantum Flow CA",
+        subject_dn: "CN=testnet-target.example.org, O=Quant-Probe",
+        issuer_dn: "CN=Quant-Probe CA",
         serial_number_hex: "0102030405",
         not_valid_before: "2026-01-01T00:00:00Z",
         not_valid_after: "2027-01-01T00:00:00Z",

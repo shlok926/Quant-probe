@@ -228,7 +228,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({
                   className="qf-form-input"
                   value={customHostname}
                   onChange={(e) => setCustomHostname(e.target.value)}
-                  placeholder="e.g. secure.quantumflow.internal"
+                  placeholder="e.g. secure.quantprobe.internal"
                   style={{ width: "100%" }}
                 />
               </div>

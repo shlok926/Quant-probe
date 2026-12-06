@@ -9,7 +9,7 @@ describe("App Shell", () => {
     vi.spyOn(api, "fetchHealthLive").mockResolvedValue({
       status: "healthy",
       version: "0.1.0",
-      service: "quantum-flow-api",
+      service: "quant-probe-api",
       timestamp: "2026-11-02T12:00:00Z",
     });
 
@@ -26,7 +26,7 @@ describe("App Shell", () => {
     render(<App />);
 
     // Header
-    expect(screen.getByText("QUANTUM FLOW")).toBeInTheDocument();
+    expect(screen.getByText("QUANT-PROBE")).toBeInTheDocument();
     expect(screen.getByText("Sprint 0: Engineering Foundation")).toBeInTheDocument();
 
     // Sidebar navigation
@@ -49,7 +49,7 @@ describe("App Shell", () => {
     vi.spyOn(api, "fetchHealthLive").mockResolvedValue({
       status: "healthy",
       version: "0.1.0",
-      service: "quantum-flow-api",
+      service: "quant-probe-api",
       timestamp: "2026-11-02T12:00:00Z",
     });
 

@@ -1,5 +1,5 @@
 # ==============================================================================
-# Quantum Flow Technologies — Web Frontend Dockerfile
+# Quant-Probe — Web Frontend Dockerfile
 # Multi-stage build with Node 20 builder and Nginx static server
 # ==============================================================================
 
