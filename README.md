@@ -1,11 +1,11 @@
 # Quant-Probe - Post-Quantum Cryptography (PQC) Discovery and Risk Assessment Platform
 
-[![Development Stage](https://img.shields.io/badge/Stage-Sprint%201%20%28Discovery%2C%20CBOM%20%26%20Risk%20Engine%29-blue.svg)](#current-development-status)
+[![Development Stage](https://img.shields.io/badge/Stage-Sprint%203%20%2B%20Auth%20Security%20Hardened-blue.svg)](#15-current-development-status)
 [![Python Version](https://img.shields.io/badge/Python-3.12%2B-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/Frontend-React%2018%20%7C%20TypeScript-61dafb.svg)](https://react.dev/)
-[![Standards](https://img.shields.io/badge/Standards-NIST%20FIPS%20203%20%2F%20204%20%2F%20205-success.svg)](#standards-alignment)
-[![License Status](https://img.shields.io/badge/License-Proprietary%20%2F%20Pending%20Approval-lightgrey.svg)](#license-status)
+[![Standards](https://img.shields.io/badge/Standards-NIST%20FIPS%20203%20%2F%20204%20%2F%20205-success.svg)](#3-standards-alignment)
+[![Security](https://img.shields.io/badge/Auth-PyJWT%20%7C%20Fail--Closed-green.svg)](#14-security-and-authorized-scanning-governance)
 
 ---
 
@@ -213,7 +213,9 @@ All backend operations are accessible through a structured REST API under `/api/
 flowchart TD
     ROOT["FastAPI Control Plane Root"]
 
-    subgraph System["System Diagnostics"]
+    subgraph System["Authentication & System Diagnostics"]
+        AUTH_TOK["POST /api/v1/auth/token<br/>Issue Signed JWT Token"]
+        AUTH_ME["GET /api/v1/auth/me<br/>Inspect Verified Identity"]
         HL["GET /health/live<br/>Liveness Probe"]
         HR["GET /health/ready<br/>Readiness Probe (DB + Redis)"]
     end
@@ -248,9 +250,9 @@ flowchart TD
         ASS_LAUNCH["POST /api/v1/assessments/{id}/launch<br/>Trigger Multi-Stage Pipeline"]
         ASS_POLL["GET /api/v1/assessments/{id}/poll<br/>Stream Stage-by-Stage Progress"]
         ASS_REPORT["GET /api/v1/assessments/{id}/report<br/>Fetch Frozen Snapshot & Hash"]
-        ASS_CDX["GET /api/v1/assessments/{id}/export/cyclonedx<br/>Download CycloneDX 1.6 CBOM"]
-        ASS_MD["GET /api/v1/assessments/{id}/export/markdown<br/>Download Executive Audit Report"]
-        ASS_CSV["GET /api/v1/assessments/{id}/export/csv<br/>Download Asset Inventory CSV"]
+        ASS_CDX["GET /api/v1/assessments/{id}/reports/cyclonedx<br/>Download CycloneDX 1.6 CBOM"]
+        ASS_MD["GET /api/v1/assessments/{id}/reports/markdown<br/>Download Executive Audit Report"]
+        ASS_CSV["GET /api/v1/assessments/{id}/reports/csv<br/>Download Asset Inventory CSV"]
     end
 
     ROOT --> System
@@ -407,13 +409,17 @@ The network collector executes destination-pinned, bounded TLS socket handshakes
 - **Protocol Inspection:** Negotiates across TLS 1.3 and TLS 1.2 to inspect cipher suite preferences, elliptic curve group negotiation (e.g., X25519, secp256r1, ML-KEM-768 hybrid groups), and signature algorithms.
 - **Certificate Chain Extraction:** Parses complete leaf, intermediate, and root X.509 ASN.1 certificates using `cryptography.x509` to extract public key algorithms, bit lengths, serial numbers, and validity periods.
 
-### 9.2 Static Source Code and Dependency Parser
+### 9.2 Static Source Code, Dependency, and Configuration Parsers
 
-The static analysis engine inspects software repositories and unpacks staged ZIP archives to detect cryptographic implementations at rest:
+The static analysis engine inspects software repositories, dependency manifests, configuration files, and staged ZIP/TAR archives to detect cryptographic implementations at rest:
 
-- **Python AST Inspection:** Utilizes Python's native `ast` parser to identify cryptographic library imports (e.g., `cryptography.hazmat`, `hashlib`, `pycryptodome`, `rsa`) and cryptographic constructor calls (e.g., `generate_private_key`, `Cipher`, `RSAPrivateKey`).
+- **Multi-Language Source Inspection:**
+  - **Python AST Parser:** Utilizes Python's native `ast` parser to identify cryptographic library imports (`cryptography.hazmat`, `hashlib`, `pycryptodome`, `rsa`) and constructor calls (`generate_private_key`, `Cipher`, `RSAPrivateKey`).
+  - **JavaScript / TypeScript & Java Parsers:** Detects Node.js `crypto`, `crypto-js`, `jose`, and Java JCA/BouncyCastle (`KeyPairGenerator`, `Cipher.getInstance`, `MessageDigest`) primitives.
+- **Dependency & Manifest Scanner:** Audits `package.json`, `requirements.txt`, `poetry.lock`, and `pom.xml` for cryptographic libraries and quantum-vulnerable dependencies.
+- **Configuration Importer:** Parses TLS/cipher configurations from infrastructure and service config files.
 - **Zip-Slip Safe Extraction:** Restricts archive extraction using canonical path resolution to guarantee unpacked files cannot traverse outside the isolated scratch directory.
-- **Evidence Provenance:** Generates relative file paths, AST line numbers, and token contexts for every identified primitive.
+- **Evidence Provenance:** Generates relative file paths, line numbers, and token contexts for every identified primitive.
 
 ### 9.3 Operating System Process Containment
 
@@ -529,13 +535,21 @@ Ensure standard development settings are populated:
 APP_ENV=local
 API_HOST=127.0.0.1
 API_PORT=8000
-DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/quant_probe_dev
-DATABASE_URL_SYNC=postgresql+psycopg2://postgres:postgres@localhost:5432/quant_probe_dev
+DATABASE_URL=postgresql+asyncpg://quantprobe:quantprobe_secret_dev@localhost:5432/quantprobe_db
+DATABASE_URL_SYNC=postgresql+psycopg2://quantprobe:quantprobe_secret_dev@localhost:5432/quantprobe_db
 REDIS_URL=redis://127.0.0.1:6379/0
-CORS_ORIGINS=["http://localhost:5173","http://localhost:3000","http://127.0.0.1:5173"]
+CORS_ORIGINS=http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173
+JWT_SECRET_KEY=replace-with-32-plus-char-random-secret
 ```
 
 ### 12.3 Service Initialization
+
+#### Quick Standalone CLI Demo (No Database Required)
+```powershell
+python scripts/enterprise_scanner.py cisco.com
+```
+
+#### Full Platform Stack
 
 1. Start backing PostgreSQL and Redis containers:
    ```bash
@@ -553,7 +567,7 @@ CORS_ORIGINS=["http://localhost:5173","http://localhost:3000","http://127.0.0.1:
    python -m uvicorn services.api.app.main:app --host 127.0.0.1 --port 8000 --reload
 
    # Terminal 2: Background Task Worker
-   python -m services.worker.app.main
+   python -m services.worker.app.worker
 
    # Terminal 3: Frontend Web Dashboard
    npm --prefix apps/web run dev
@@ -613,8 +627,11 @@ npm --prefix apps/web run build
 
 ## 14. Security and Authorized Scanning Governance
 
-The Quant-Probe platform enforces strict security and authorization controls:
+The Quant-Probe platform enforces strict security, authentication, and authorization controls:
 
+- **Cryptographic JWT Authentication & Fail-Closed Boundaries:** All domain API routes (`/targets`, `/scans`, `/jobs`, `/assets`, `/observations`, `/risk`, `/source`, `/config`, `/assessments`) require verified credentials via PyJWT (`HS256`/`RS256`/`ES256`, `alg=none` rejected, `exp`/`nbf`/`iss`/`aud`/`sub` validated) or constant-time SHA-256 API key verification.
+- **Multi-Tenant Boundary Protection:** Tenant identity is bound to verified token claims (`tenant_id`); non-admin callers attempting to override `X-Tenant-Id` are rejected with `HTTP 403 Forbidden`.
+- **Production Startup Guards:** Staging/production environments fail closed at startup if `JWT_SECRET_KEY` is weak/default, `CORS_ORIGINS` contains `*`, or `SCAN_ALLOW_PRIVATE_NETWORKS` is enabled.
 - **Strict Authorization Model:** Scanning target endpoints requires explicit confirmation that the operator owns or possesses documented permission to assess the domain.
 - **SSRF Prevention:** Pre-handshake validation automatically rejects loopback addresses (`127.0.0.0/8`), private RFC 1918 subnets (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), link-local spaces (`169.254.0.0/16`), and AWS/GCP cloud metadata endpoints.
 - **No Private Key Ingestion:** The platform never inspects, captures, or persists private cryptographic keys. Only public X.509 certificates, public key parameters, and cipher negotiation headers are stored.
@@ -624,11 +641,11 @@ The Quant-Probe platform enforces strict security and authorization controls:
 
 ## 15. Current Development Status
 
-- **Status:** Sprint 1 Implementation Complete (Discovery, CBOM, Risk Engine, and Public Portal).
-- **Core Engine:** Non-intrusive TLS handshake inspection, AST Python source code scanning, and OS-contained archive processing verified.
-- **Intelligence:** QVI Methodology v1.0 risk scoring, CycloneDX 1.6 CBOM export, and RFC 8785 Canonical JSON report hashing operational.
-- **Interface:** React 18 public website, free public scanner, and enterprise management console fully integrated.
-- **Test Coverage:** All unit, integration, type-check, and lint verification gates passing cleanly across backend and frontend suites.
+- **Status:** Sprint 3 + P0 Authentication Security Hardening Complete.
+- **Discovery Engines:** Non-intrusive TLS handshake inspection, multi-language source parsers (Python AST, JS/TS, Java), dependency manifest scanning, configuration import, and OS-contained archive processing verified.
+- **Intelligence & Reporting:** QVI Methodology v1.0 risk scoring, CycloneDX 1.6 CBOM export, RFC 4180 CSV / Markdown reports, and RFC 8785 Canonical JSON snapshot hashing operational.
+- **Security & Interface:** PyJWT authentication (`POST /api/v1/auth/token`, `GET /api/v1/auth/me`), React 18 public website, free public scanner, and enterprise management console integrated.
+- **Verification:** Backend CI (261 collected pytest cases across unit, integration, and security suites), Frontend CI (ESLint, TypeScript, Vitest, Vite build), `ruff`, `mypy` (130 source files), and CodeQL checks passing.
 
 ---
 
@@ -636,12 +653,11 @@ The Quant-Probe platform enforces strict security and authorization controls:
 
 The following capabilities are planned for upcoming development milestones:
 
-- **Hardware Security Module (HSM) Integration:** Native PKCS#11 network discovery plugins to inspect keys and certificates residing within enterprise HSM appliances (e.g., Thales Luna, Utimaco, AWS CloudHSM).
-- **Kernel-Level eBPF Network Monitoring:** Linux eBPF probes for continuous, passive observation of live TLS handshakes across internal Kubernetes microservices without sidecar overhead.
-- **Automated PQC Remediation Pull Request Bot:** Automated code refactoring engine generating pull requests that upgrade deprecated cryptographic libraries (e.g., transitioning RSA key generation to ML-KEM-768 hybrid wrappers).
-- **Multi-Cloud Key Management Sync:** Native read-only connectors for AWS KMS, Azure Key Vault, and Google Cloud KMS to catalog cloud-hosted cryptographic keys.
-- **Enterprise Identity and Directory Integration:** SAML 2.0, OIDC, and SCIM directory synchronization for enterprise role-based access control (RBAC).
-- **Monetary Quantum Risk Exposure Modeling:** Financial risk quantification estimating breach exposure and remediation costs associated with Harvest Now, Decrypt Later threats.
+- **Enterprise SVG & Printable HTML/PDF Executive Reporting:** Zero-dependency standalone HTML/PDF executive reports with QVI gauges, algorithm distribution charts, key-size histograms, and Mosca's theorem timelines (see [`docs/ENTERPRISE_REPORTING_AND_DOCKER_INNOVATION_ROADMAP.md`](docs/ENTERPRISE_REPORTING_AND_DOCKER_INNOVATION_ROADMAP.md)).
+- **Docker / OCI Container Image Discovery Collector:** Direct container image layer inspection for `libssl`/`libcrypto`, OS package manifests, bundled certificates, and containerized runtimes (see [`docs/Scanner_Expansion_Architecture_v1.1.md`](docs/Scanner_Expansion_Architecture_v1.1.md)).
+- **PostgreSQL Row-Level Security (RLS) & Tenant Isolation (Phase 2):** Database-level tenant policies and durable `collector_executions` / `audit_events` ledgers.
+- **Hardware Security Module (HSM) & Cloud KMS Integration:** Native PKCS#11 and read-only AWS KMS / Azure Key Vault / GCP KMS connectors.
+- **Automated PQC Remediation Pull Request Bot:** Automated refactoring engine generating PRs that upgrade deprecated cryptographic primitives to NIST FIPS 203/204/205 hybrid schemes.
 
 ---
 
