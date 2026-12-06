@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — SQLAlchemy Declarative Base.
+"""Quant-Probe — SQLAlchemy Declarative Base.
 
 All ORM entity models inherit from this base class.
 """

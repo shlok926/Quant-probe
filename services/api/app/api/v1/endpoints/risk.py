@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Quantum Risk Intelligence API Endpoints.
+"""Quant-Probe — Quantum Risk Intelligence API Endpoints.
 
 Provides endpoints to trigger deterministic risk assessments, query QVI scores,
 inspect reason factor breakdowns, and download assessment reports.

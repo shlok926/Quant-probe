@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Scanner Safety Package."""
+"""Quant-Probe — Scanner Safety Package."""
 
 from packages.scanner.safety.canonical import (
     canonicalize_payload,

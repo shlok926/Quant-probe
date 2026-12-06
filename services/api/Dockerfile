@@ -1,5 +1,5 @@
 # ==============================================================================
-# Quantum Flow Technologies — Backend Control Plane (FastAPI) Dockerfile
+# Quant-Probe — Backend Control Plane (FastAPI) Dockerfile
 # Multi-stage, non-root, production-ready build
 # ==============================================================================
 

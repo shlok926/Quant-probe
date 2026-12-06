@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Target Management API Endpoints."""
+"""Quant-Probe — Target Management API Endpoints."""
 
 from datetime import UTC, datetime
 from uuid import UUID

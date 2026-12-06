@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Source Code Cryptographic Discovery Package."""
+"""Quant-Probe — Source Code Cryptographic Discovery Package."""
 
 from packages.scanner.source.archive import (
     ArchiveSecurityError,

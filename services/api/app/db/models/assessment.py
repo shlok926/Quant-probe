@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Enterprise Assessment Entity Model.
+"""Quant-Probe — Enterprise Assessment Entity Model.
 
 Manages durable lifecycle states, discovery orchestration, coverage accounting,
 and immutable frozen report snapshots for end-to-end PQC risk assessments.

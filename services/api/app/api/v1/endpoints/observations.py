@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Observation Query Endpoints."""
+"""Quant-Probe — Observation Query Endpoints."""
 
 from uuid import UUID
 

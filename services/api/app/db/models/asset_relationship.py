@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Asset Relationship Entity Model.
+"""Quant-Probe — Asset Relationship Entity Model.
 
 Models typed, directed relationships between cryptographic assets in the CBOM graph.
 """

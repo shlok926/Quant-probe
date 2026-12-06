@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Discovery Job Management Service.
+"""Quant-Probe — Discovery Job Management Service.
 
 Implements durable PostgreSQL-backed job orchestration, atomic worker claiming
 with lease timeouts, zombie task recovery, and bounded retries.
@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from services.api.app.db.models.discovery_job import DiscoveryJob, JobStatus
 
-logger = logging.getLogger("quantumflow.jobs")
+logger = logging.getLogger("quantprobe.jobs")
 
 
 class DuplicateJobError(Exception):

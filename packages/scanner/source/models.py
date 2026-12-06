@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Source Finding and Coverage Data Models."""
+"""Quant-Probe — Source Finding and Coverage Data Models."""
 
 from dataclasses import asdict, dataclass, field
 from typing import Any

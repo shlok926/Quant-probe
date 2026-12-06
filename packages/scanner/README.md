@@ -2,7 +2,7 @@
 
 ## Overview
 
-The `scanner` package represents the isolated cryptographic discovery and network inspection module of Quantum Flow Technologies.
+The `scanner` package represents the isolated cryptographic discovery and network inspection module of Quant-Probe.
 
 ## Submodules
 - `safety/`: Target verification, SSRF defense, RFC 1918 blocklists, DNS rebinding mitigation (to be implemented in Sprint 3).

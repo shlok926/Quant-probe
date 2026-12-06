@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Observation Evidence Canonicalization & Cryptographic Integrity.
+"""Quant-Probe — Observation Evidence Canonicalization & Cryptographic Integrity.
 
 Provides RFC 8785-aligned canonical JSON serialization and SHA-256 integrity verification
 for Cryptographic Bill of Materials (CBOM) observation evidence payloads.

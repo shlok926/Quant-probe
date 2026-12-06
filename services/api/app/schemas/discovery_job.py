@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Discovery Job Pydantic Schemas."""
+"""Quant-Probe — Discovery Job Pydantic Schemas."""
 
 import uuid
 from datetime import datetime

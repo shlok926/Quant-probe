@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Discovery Job Entity Model.
+"""Quant-Probe — Discovery Job Entity Model.
 
 Manages durable state transitions, leasing, retry limits, and progress
 for asynchronous discovery and analysis jobs.

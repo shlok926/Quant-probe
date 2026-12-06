@@ -1,5 +1,5 @@
 # ==============================================================================
-# Quantum Flow Technologies — Asynchronous Worker Daemon Dockerfile
+# Quant-Probe — Asynchronous Worker Daemon Dockerfile
 # Multi-stage, non-root build for background jobs and cryptographic processing
 # ==============================================================================
 

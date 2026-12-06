@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Scan Execution Entity Model."""
+"""Quant-Probe — Scan Execution Entity Model."""
 
 import enum
 import uuid

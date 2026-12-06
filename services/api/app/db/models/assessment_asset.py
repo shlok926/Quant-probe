@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Assessment to Cryptographic Asset Association Model.
+"""Quant-Probe — Assessment to Cryptographic Asset Association Model.
 
 Preserves the historical participation of assets across assessments along with
 frozen asset metadata snapshots and risk evaluation links.

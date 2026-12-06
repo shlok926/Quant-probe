@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — OS Process Containment, Advisory Locking & Safe Deletion Module.
+"""Quant-Probe — OS Process Containment, Advisory Locking & Safe Deletion Module.
 
 Enforces strict OS containment across platforms:
 - Windows: Suspended launch (CREATE_SUSPENDED), Job Object assignment without breakaway flags,
@@ -24,7 +24,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-logger = logging.getLogger("quantumflow.scanner.containment")
+logger = logging.getLogger("quantprobe.scanner.containment")
 
 
 class ProcStatParseError(Exception):

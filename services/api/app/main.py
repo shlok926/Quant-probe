@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — FastAPI Main Application Entry Point.
+"""Quant-Probe — FastAPI Main Application Entry Point.
 
 Sprint 0 Engineering Foundation: Control plane API service with health probes,
 versioned routing, environment CORS, and structured error handling.
@@ -27,7 +27,7 @@ logging.basicConfig(
     level=getattr(logging, settings.log_level.upper(), logging.INFO),
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
-logger = logging.getLogger("quantumflow.api")
+logger = logging.getLogger("quantprobe.api")
 
 
 @asynccontextmanager
@@ -50,7 +50,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
 
 app = FastAPI(
-    title="Quantum Flow Technologies — PQC Discovery & Risk Assessment API",
+    title="Quant-Probe — PQC Discovery & Risk Assessment API",
     description=(
         "Enterprise platform for continuous cryptographic discovery, "
         "Cryptographic Bill of Materials (CBOM) inventory, and deterministic quantum risk analysis."

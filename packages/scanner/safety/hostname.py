@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Hostname Normalisation and Strict DNS Validation.
+"""Quant-Probe — Hostname Normalisation and Strict DNS Validation.
 
 Enforces RFC 1034 / RFC 1123 DNS hostname syntax and security restrictions.
 """

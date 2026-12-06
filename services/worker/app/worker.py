@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Autonomous Background Worker Daemon.
+"""Quant-Probe — Autonomous Background Worker Daemon.
 
 Independent execution plane worker daemon that claims and executes durable
 PostgreSQL-backed discovery jobs using SELECT FOR UPDATE SKIP LOCKED, actively
@@ -39,7 +39,7 @@ from services.api.app.db.session import close_async_engine, get_sessionmaker
 from services.api.app.services.assessment_service import AssessmentService
 from services.api.app.services.job_service import JobService
 
-logger = logging.getLogger("quantumflow.worker")
+logger = logging.getLogger("quantprobe.worker")
 
 
 class AutonomousWorker:
@@ -587,7 +587,7 @@ class AutonomousWorker:
         """Start the autonomous worker polling loop until shutdown signal."""
         self._is_running = True
         logger.info(
-            "Quantum Flow Worker %s started polling (interval=%.1fs, lease=%ds)",
+            "Quant-Probe Worker %s started polling (interval=%.1fs, lease=%ds)",
             self.worker_id,
             self.poll_interval,
             self.lease_seconds,
@@ -745,7 +745,7 @@ async def async_main() -> None:
 
 def main() -> None:
     """CLI process entrypoint with operator management flags."""
-    parser = argparse.ArgumentParser(description="Quantum Flow Autonomous Worker Daemon")
+    parser = argparse.ArgumentParser(description="Quant-Probe Autonomous Worker Daemon")
     parser.add_argument(
         "--list-cleanup-failures",
         action="store_true",
@@ -781,7 +781,7 @@ def main() -> None:
         level=getattr(logging, settings.log_level.upper(), logging.INFO),
         format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
     )
-    logger.info("Starting Quantum Flow Autonomous Worker process...")
+    logger.info("Starting Quant-Probe Autonomous Worker process...")
     try:
         asyncio.run(async_main())
     except (KeyboardInterrupt, SystemExit):

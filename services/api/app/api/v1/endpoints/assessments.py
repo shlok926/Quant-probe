@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Enterprise Assessment REST API Endpoints.
+"""Quant-Probe — Enterprise Assessment REST API Endpoints.
 
 Provides strongly typed, tenant-isolated REST endpoints for creating, querying,
 tracking, cancelling, retrying, and retrieving cryptographic assessment reports.
@@ -58,7 +58,7 @@ from services.api.app.services.assessment_service import (
     TargetNotEligibleError,
 )
 
-logger = logging.getLogger("quantumflow.api.assessments")
+logger = logging.getLogger("quantprobe.api.assessments")
 
 router = APIRouter(prefix="/assessments", tags=["Assessments"])
 

@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Health Check Endpoints.
+"""Quant-Probe — Health Check Endpoints.
 
 Implements /health/live (liveness) and /health/ready (readiness).
 """

@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Reporting and Export Package."""
+"""Quant-Probe — Reporting and Export Package."""
 
 from packages.reports.exporter import (
     SnapshotIntegrityError,

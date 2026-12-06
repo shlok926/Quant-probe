@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — JavaScript / TypeScript Cryptographic Parser.
+"""Quant-Probe — JavaScript / TypeScript Cryptographic Parser.
 
 Analyzes JavaScript, TypeScript, JSX, and TSX source files using heuristic regex
 and lexical pattern matching (not AST parsing) to identify Node.js and WebCrypto

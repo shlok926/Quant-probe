@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — TLS Discovery Collector Package."""
+"""Quant-Probe — TLS Discovery Collector Package."""
 
 from packages.scanner.tls.collector import (
     BoundedTLSCollector,

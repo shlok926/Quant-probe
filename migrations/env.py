@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Alembic Migration Environment Configuration.
+"""Quant-Probe — Alembic Migration Environment Configuration.
 
 Directs schema migrations using SQLAlchemy declarative metadata and application settings.
 """

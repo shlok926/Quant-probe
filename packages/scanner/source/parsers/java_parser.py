@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Java Cryptographic Source Parser.
+"""Quant-Probe — Java Cryptographic Source Parser.
 
 Analyzes Java source files (.java) using heuristic regex and token pattern matching
 (not AST parsing) to identify JCA/JCE (Java Cryptography Architecture) patterns,

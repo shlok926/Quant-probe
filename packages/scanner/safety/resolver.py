@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — SSRF and DNS Rebinding Safety Engine.
+"""Quant-Probe — SSRF and DNS Rebinding Safety Engine.
 
 Provides deep destination address inspection, anti-rebinding IP pinning,
 and strict rejection of prohibited IP address classes.

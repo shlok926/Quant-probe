@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — CBOM Cryptographic Asset API Endpoints.
+"""Quant-Probe — CBOM Cryptographic Asset API Endpoints.
 
 Provides asset listing, detail retrieval, relationship exploration,
 CycloneDX 1.6 JSON export, and formula-injection-safe CSV exports.
@@ -86,7 +86,7 @@ async def export_assets_as_csv(
     return Response(
         content=csv_data,
         media_type="text/csv",
-        headers={"Content-Disposition": 'attachment; filename="quantumflow_cbom_assets.csv"'},
+        headers={"Content-Disposition": 'attachment; filename="quantprobe_cbom_assets.csv"'},
     )
 
 

@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Assessment & CBOM Export Engine.
+"""Quant-Probe — Assessment & CBOM Export Engine.
 
 Generates CycloneDX 1.6 compliant JSON reports, RFC 4180 CRLF CSV exports
 with comprehensive spreadsheet formula-injection mitigation, and Executive
@@ -196,7 +196,7 @@ def _map_crypto_functions(purpose: str, primitive: str) -> list[str]:
 def export_assessment_cyclonedx(snapshot: dict[str, Any]) -> dict[str, Any]:
     """Generate CycloneDX 1.6 compliant CBOM JSON dictionary from an assessment snapshot.
 
-    Includes cryptoProperties, Quantum Flow extension properties, and visible dependency
+    Includes cryptoProperties, Quant-Probe extension properties, and visible dependency
     graph diagnostics for unresolved relationships without producing invalid schema documents.
     """
     raw_assessment_id = snapshot.get("assessment_id") or ""
@@ -376,7 +376,7 @@ def export_assessment_cyclonedx(snapshot: dict[str, Any]) -> dict[str, Any]:
             "components": [
                 {
                     "type": "application",
-                    "name": "Quantum Flow PQC Scanner",
+                    "name": "Quant-Probe PQC Scanner",
                     "version": "1.0.0",
                 }
             ]
@@ -511,7 +511,7 @@ def export_assessment_markdown_report(
     digest_hash = stored_hash or snapshot.get("report_snapshot_hash") or "N/A"
 
     lines: list[str] = [
-        "# Quantum Flow — Post-Quantum Cryptographic Assessment Report",
+        "# Quant-Probe — Post-Quantum Cryptographic Assessment Report",
         "",
         f"**Assessment Title:** {title}  ",
         f"**Assessment ID:** `{raw_assessment_id}`  ",

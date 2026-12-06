@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Source & Config Discovery Schemas."""
+"""Quant-Probe — Source & Config Discovery Schemas."""
 
 from typing import Any
 

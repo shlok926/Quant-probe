@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Health & Diagnostic Schemas."""
+"""Quant-Probe — Health & Diagnostic Schemas."""
 
 from datetime import UTC, datetime
 from typing import Any
@@ -15,7 +15,7 @@ class HealthLiveResponse(BaseModel):
         description="UTC timestamp of the probe",
     )
     version: str = Field(description="Application version")
-    service: str = Field(default="quantum-flow-api", description="Service name")
+    service: str = Field(default="quant-probe-api", description="Service name")
 
 
 class DependencyStatus(BaseModel):

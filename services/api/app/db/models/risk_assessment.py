@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Risk Assessment Entity Model.
+"""Quant-Probe — Risk Assessment Entity Model.
 
 Represents an immutable, reproducible quantum risk assessment evaluated
 against the Quantum Risk Assessment Methodology v1.0.

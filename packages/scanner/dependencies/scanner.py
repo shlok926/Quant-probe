@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Dependency and Software Manifest Scanner.
+"""Quant-Probe — Dependency and Software Manifest Scanner.
 
 Extracts inventory records from Python (requirements.txt, poetry.lock),
 JavaScript/Node (package.json, package-lock.json), and Java (pom.xml) manifests.
@@ -13,7 +13,7 @@ from pathlib import Path
 
 from packages.scanner.dependencies.models import DependencyItem
 
-logger = logging.getLogger("quantumflow.scanner.dependencies")
+logger = logging.getLogger("quantprobe.scanner.dependencies")
 
 # Security limits: skip manifest files larger than 5MB to avoid memory exhaustion
 MAX_MANIFEST_BYTES = 5 * 1024 * 1024

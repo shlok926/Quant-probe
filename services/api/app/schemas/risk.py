@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Risk Assessment Pydantic Schemas."""
+"""Quant-Probe — Risk Assessment Pydantic Schemas."""
 
 import uuid
 from datetime import datetime

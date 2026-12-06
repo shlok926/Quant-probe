@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Cryptographic Observation Entity Model."""
+"""Quant-Probe — Cryptographic Observation Entity Model."""
 
 import uuid
 from datetime import UTC, datetime

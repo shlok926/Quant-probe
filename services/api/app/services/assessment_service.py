@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Enterprise Assessment Orchestration Service.
+"""Quant-Probe — Enterprise Assessment Orchestration Service.
 
 Coordinates end-to-end multi-collector discovery, durable job execution,
 observation ingestion, CBOM correlation, quantum risk evaluation,
@@ -54,7 +54,7 @@ from services.api.app.db.models.risk_assessment import RiskAssessment, ThreatTyp
 from services.api.app.db.models.target import Target
 from services.api.app.services.job_service import JobService
 
-logger = logging.getLogger("quantumflow.assessment")
+logger = logging.getLogger("quantprobe.assessment")
 
 # Normalized discovery source names
 VALID_DISCOVERY_SOURCES = {

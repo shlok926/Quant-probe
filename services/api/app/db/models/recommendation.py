@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Recommendation Entity Model.
+"""Quant-Probe — Recommendation Entity Model.
 
 Represents an actionable, evidence-backed PQC remediation recommendation
 linked to a risk assessment and asset.

@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Scanner Safety & Target Verification.
+"""Quant-Probe — Scanner Safety & Target Verification.
 
 Enforces strict boundaries against unauthorized, non-testnet, or dangerous target scanning.
 """

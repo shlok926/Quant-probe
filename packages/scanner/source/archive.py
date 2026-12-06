@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Safe Source Archive Extraction Sandbox.
+"""Quant-Probe — Safe Source Archive Extraction Sandbox.
 
 Enforces strict defense-in-depth security bounds against Zip Slip (path traversal),
 Zip Bombs (decompression multiplication), symlink escaping, and resource exhaustion.
@@ -9,7 +9,7 @@ import tarfile
 import zipfile
 from pathlib import Path
 
-logger = logging.getLogger("quantumflow.scanner.archive")
+logger = logging.getLogger("quantprobe.scanner.archive")
 
 # Security policy constants
 MAX_UNCOMPRESSED_BYTES = 50 * 1024 * 1024  # 50 MB total expansion ceiling

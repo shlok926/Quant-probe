@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — API v1 Router Aggregator."""
+"""Quant-Probe — API v1 Router Aggregator."""
 
 from fastapi import APIRouter, Depends
 

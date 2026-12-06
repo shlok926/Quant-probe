@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — API Schemas Package."""
+"""Quant-Probe — API Schemas Package."""
 
 from services.api.app.schemas.assessment import (
     AssessmentCancelRequest,

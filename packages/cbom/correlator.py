@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — CBOM Cryptographic Asset Correlator.
+"""Quant-Probe — CBOM Cryptographic Asset Correlator.
 
 Transforms raw collector observations into durable, deduplicated CryptographicAsset
 entities, AssetObservation evidence links, and typed AssetRelationship graph links.
@@ -32,7 +32,7 @@ from services.api.app.db.models.cryptographic_asset import (
 )
 from services.api.app.db.models.observation import Observation
 
-logger = logging.getLogger("quantumflow.cbom")
+logger = logging.getLogger("quantprobe.cbom")
 
 
 class AssetCorrelator:

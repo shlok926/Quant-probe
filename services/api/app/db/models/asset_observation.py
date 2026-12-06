@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Asset Observation Link Entity Model.
+"""Quant-Probe — Asset Observation Link Entity Model.
 
 Represents an evidence link connecting a raw observation to a logical
 cryptographic asset.

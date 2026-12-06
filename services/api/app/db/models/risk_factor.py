@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Risk Factor Entity Model.
+"""Quant-Probe — Risk Factor Entity Model.
 
 Represents an individual dimension evaluation or explanation contributing
 to a quantum risk assessment score.

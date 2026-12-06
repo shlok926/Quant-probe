@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Cryptographic Asset Pydantic Schemas."""
+"""Quant-Probe — Cryptographic Asset Pydantic Schemas."""
 
 import uuid
 from datetime import datetime

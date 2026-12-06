@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Application Configuration Module.
+"""Quant-Probe — Application Configuration Module.
 
 Loads typed configuration from environment variables with safe development defaults.
 """
@@ -79,9 +79,7 @@ class Settings(BaseSettings):
 
     # Application & Environment Metadata
     app_env: str = Field(default="local", description="Runtime environment profile")
-    app_name: str = Field(
-        default="quantum-flow-pqc-platform", description="Canonical application identifier"
-    )
+    app_name: str = Field(default="quant-probe", description="Canonical application identifier")
     app_version: str = Field(default="0.1.0", description="SemVer application version")
     api_v1_prefix: str = Field(default="/api/v1", description="Prefix for version 1 API endpoints")
     log_level: str = Field(default="INFO", description="Log level verbosity")
@@ -92,11 +90,11 @@ class Settings(BaseSettings):
 
     # Persistence & Caching
     database_url: DatabaseUrlAsyncType = Field(
-        default="postgresql+asyncpg://postgres:postgres@localhost:5432/quantum_flow_dev",
+        default="postgresql+asyncpg://postgres:postgres@localhost:5432/quant_probe_dev",
         description="Async connection URL for PostgreSQL database",
     )
     database_url_sync: DatabaseUrlSyncType = Field(
-        default="postgresql+psycopg2://postgres:postgres@localhost:5432/quantum_flow_dev",
+        default="postgresql+psycopg2://postgres:postgres@localhost:5432/quant_probe_dev",
         description="Synchronous connection URL for Alembic migrations and tooling",
     )
     redis_url: str = Field(
@@ -139,7 +137,7 @@ class Settings(BaseSettings):
 
     # Authentication & JWT Configuration
     jwt_secret_key: str = Field(
-        default="quantumflow-insecure-dev-secret-do-not-use-in-production-32bytes-min!",
+        default="quantprobe-insecure-dev-secret-do-not-use-in-production-32bytes-min!",
         description="Cryptographic secret key for signing and verifying HMAC JWT tokens",
     )
     jwt_algorithm: str = Field(
@@ -151,11 +149,11 @@ class Settings(BaseSettings):
         description="Strict whitelist of accepted token signing algorithms",
     )
     jwt_issuer: str | None = Field(
-        default="quantum-flow-pqc-platform",
+        default="quant-probe",
         description="Expected token issuer (iss claim); validated if configured",
     )
     jwt_audience: str | None = Field(
-        default="quantum-flow-api",
+        default="quant-probe-api",
         description="Expected token audience (aud claim); validated if configured",
     )
     jwt_access_token_expire_minutes: int = Field(
@@ -188,9 +186,7 @@ class Settings(BaseSettings):
         """Strict fail-closed startup validation for production and staging environments."""
         env = self.app_env.lower()
         if env in ("production", "staging"):
-            insecure_secret = (
-                "quantumflow-insecure-dev-secret-do-not-use-in-production-32bytes-min!"
-            )
+            insecure_secret = "quantprobe-insecure-dev-secret-do-not-use-in-production-32bytes-min!"
             if (
                 not self.jwt_secret_key
                 or self.jwt_secret_key == insecure_secret

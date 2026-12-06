@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Enterprise CLI Demonstration Scanner.
+"""Quant-Probe — Enterprise CLI Demonstration Scanner.
 
 Executes a live end-to-end PQC discovery and quantum vulnerability assessment
 for any domain target (e.g. cisco.com), displaying real-time handshake data,
@@ -33,7 +33,7 @@ def format_step(step: str, title: str) -> None:
 
 def run_demo(target_host: str, output_file: str | None = None) -> int:
     format_header(
-        "QUANTUM FLOW -- POST-QUANTUM CRYPTOGRAPHY PLATFORM\n   Real-Time Discovery & Quantum Vulnerability Assessment"
+        "QUANT-PROBE -- POST-QUANTUM CRYPTOGRAPHY PLATFORM\n   Real-Time Discovery & Quantum Vulnerability Assessment"
     )
 
     start_time = time.perf_counter()
@@ -267,7 +267,7 @@ def run_demo(target_host: str, output_file: str | None = None) -> int:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Quantum Flow Enterprise PQC Scanner")
+    parser = argparse.ArgumentParser(description="Quant-Probe Enterprise PQC Scanner")
     parser.add_argument(
         "target", nargs="?", default="cisco.com", help="Domain to scan (default: cisco.com)"
     )

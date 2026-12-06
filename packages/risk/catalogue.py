@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Cryptographic Algorithm & Quantum Threat Catalogue.
+"""Quant-Probe — Cryptographic Algorithm & Quantum Threat Catalogue.
 
 Categorises cryptographic algorithms and primitives into Shor-vulnerable,
 Grover security margin, classical weak, or PQC-standardised categories.

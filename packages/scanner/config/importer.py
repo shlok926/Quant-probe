@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Read-Only Cryptographic Configuration Parser.
+"""Quant-Probe — Read-Only Cryptographic Configuration Parser.
 
 Safely parses Nginx TLS directives, Apache SSL directives, and Kubernetes Ingress
 manifests. Extracts configured protocols, cipher suites, and cert references without

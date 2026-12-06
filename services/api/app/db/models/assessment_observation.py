@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Assessment to Observation Association Model.
+"""Quant-Probe — Assessment to Observation Association Model.
 
 Preserves immutable observation provenance for specific assessment runs.
 """

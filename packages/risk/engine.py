@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Quantum Risk Assessment Scoring Engine.
+"""Quant-Probe — Quantum Risk Assessment Scoring Engine.
 
 Implements the deterministic 0–1000 Quantum Vulnerability Index (QVI) calculation,
 reason factor generation, and remediation recommendations per Methodology v1.0.
@@ -23,7 +23,7 @@ from services.api.app.db.models.risk_assessment import (
 )
 from services.api.app.db.models.risk_factor import RiskFactor
 
-logger = logging.getLogger("quantumflow.risk")
+logger = logging.getLogger("quantprobe.risk")
 
 # Methodology v1.0 Dimension Weights
 # Per Quantum_Risk_Assessment_Methodology_v1.0.md Section 7.1 and 8.1:

@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — CycloneDX 1.6 CBOM Serializer.
+"""Quant-Probe — CycloneDX 1.6 CBOM Serializer.
 
 Converts correlated CryptographicAsset entities into a standards-compliant
 CycloneDX 1.6 JSON Cryptographic Bill of Materials (CBOM).
@@ -12,7 +12,7 @@ from typing import Any
 def serialize_cyclonedx_16(
     assets: list[Any],
     relationships: list[Any] | None = None,
-    document_name: str = "Quantum Flow Cryptographic Inventory",
+    document_name: str = "Quant-Probe Cryptographic Inventory",
 ) -> dict[str, Any]:
     """Serialize cryptographic assets and relationships to CycloneDX 1.6 JSON structure."""
     components: list[dict[str, Any]] = []
@@ -69,15 +69,15 @@ def serialize_cyclonedx_16(
             "cryptoProperties": crypto_prop,
             "properties": [
                 {
-                    "name": "quantumflow:classification",
+                    "name": "quantprobe:classification",
                     "value": getattr(asset, "classification", "OBSERVED"),
                 },
                 {
-                    "name": "quantumflow:lifecycle_status",
+                    "name": "quantprobe:lifecycle_status",
                     "value": getattr(asset, "lifecycle_status", "active"),
                 },
                 {
-                    "name": "quantumflow:confidence",
+                    "name": "quantprobe:confidence",
                     "value": str(getattr(asset, "confidence_score", 1.0)),
                 },
             ],
@@ -116,9 +116,9 @@ def serialize_cyclonedx_16(
                 "components": [
                     {
                         "type": "application",
-                        "name": "Quantum Flow PQC Discovery Platform",
+                        "name": "Quant-Probe PQC Discovery Platform",
                         "version": "0.1.0",
-                        "vendor": "Quantum Flow Technologies",
+                        "vendor": "Quant-Probe",
                     }
                 ]
             },

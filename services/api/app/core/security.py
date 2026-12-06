@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Enterprise Security & Authentication Module.
+"""Quant-Probe — Enterprise Security & Authentication Module.
 
 Implements cryptographically verified authentication, fail-closed JWT/JWKS token
 validation, hashed API key verification, and multi-tenant authorization boundaries.
@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 
 from services.api.app.core.config import settings
 
-logger = logging.getLogger("quantumflow.security")
+logger = logging.getLogger("quantprobe.security")
 
 # Permitted environments for test fixtures and local development keys
 DEV_ENVIRONMENTS = {"local", "development", "test"}

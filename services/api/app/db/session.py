@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Database Engine & Session Management.
+"""Quant-Probe — Database Engine & Session Management.
 
 Provides async SQLAlchemy engine, session maker, and connection health diagnostics.
 """

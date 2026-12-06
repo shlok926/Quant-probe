@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Observation API Schemas."""
+"""Quant-Probe — Observation API Schemas."""
 
 from datetime import datetime
 from typing import Any

@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Cryptographic Asset Entity Model.
+"""Quant-Probe — Cryptographic Asset Entity Model.
 
 Represents a logical cryptographic asset or usage instance identified
 through correlation of discovery observations.

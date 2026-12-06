@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Target Domain Entity Model."""
+"""Quant-Probe — Target Domain Entity Model."""
 
 import enum
 import uuid

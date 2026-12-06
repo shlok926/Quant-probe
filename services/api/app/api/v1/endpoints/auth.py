@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Authentication & Identity Endpoints.
+"""Quant-Probe — Authentication & Identity Endpoints.
 
 Provides endpoints for issuing cryptographically signed access tokens and inspecting
 the authenticated caller's identity context.
@@ -21,7 +21,7 @@ from services.api.app.core.security import (
     verify_api_key_credential,
 )
 
-logger = logging.getLogger("quantumflow.auth")
+logger = logging.getLogger("quantprobe.auth")
 
 router = APIRouter(prefix="/auth", tags=["Authentication & Identity"])
 

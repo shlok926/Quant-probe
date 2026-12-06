@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Redis Connection & Health Diagnostics."""
+"""Quant-Probe — Redis Connection & Health Diagnostics."""
 
 import inspect
 import logging

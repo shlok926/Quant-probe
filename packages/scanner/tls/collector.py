@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Bounded TLS Handshake Collector.
+"""Quant-Probe — Bounded TLS Handshake Collector.
 
 Performs non-destructive, bounded TLS 1.2 / TLS 1.3 handshake inspection on port 443
 using pinned, pre-validated destination IP addresses and strict SNI/hostname verification.

@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Source Code Discovery Upload Endpoints.
+"""Quant-Probe — Source Code Discovery Upload Endpoints.
 
 Safely ingests source archives, performs static AST/pattern analysis and dependency
 extraction, and correlates findings into the CBOM inventory.

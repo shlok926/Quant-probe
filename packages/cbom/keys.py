@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Deterministic Asset Identity Key Generators.
+"""Quant-Probe — Deterministic Asset Identity Key Generators.
 
 Ensures idempotent, reproducible asset identity resolution across discovery scans.
 """

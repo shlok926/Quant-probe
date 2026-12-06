@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — CBOM and Cryptographic Asset Correlation Engine Package."""
+"""Quant-Probe — CBOM and Cryptographic Asset Correlation Engine Package."""
 
 from packages.cbom.correlator import AssetCorrelator
 from packages.cbom.cyclonedx import serialize_cyclonedx_16

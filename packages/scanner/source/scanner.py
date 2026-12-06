@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Source Code Cryptographic Discovery Scanner.
+"""Quant-Probe — Source Code Cryptographic Discovery Scanner.
 
 Coordinates language-specific AST and pattern parsers across Python, JavaScript,
 TypeScript, and Java files, generating traceable findings and a coverage accounting report.

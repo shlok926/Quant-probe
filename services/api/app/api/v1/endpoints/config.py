@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Cryptographic Configuration Import Endpoints.
+"""Quant-Probe — Cryptographic Configuration Import Endpoints.
 
 Parses Nginx, Apache, and Kubernetes TLS configurations and correlates findings
 into the CBOM inventory.

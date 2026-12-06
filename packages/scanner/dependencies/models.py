@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Software Dependency Data Models."""
+"""Quant-Probe — Software Dependency Data Models."""
 
 from dataclasses import asdict, dataclass
 from typing import Any

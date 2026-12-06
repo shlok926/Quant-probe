@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Scan Discovery & Execution Endpoints."""
+"""Quant-Probe — Scan Discovery & Execution Endpoints."""
 
 import asyncio
 import dataclasses

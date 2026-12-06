@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Assessment API Pydantic Schemas.
+"""Quant-Probe — Assessment API Pydantic Schemas.
 
 Defines request and response schemas for post-quantum cryptographic assessments,
 immutable report snapshots, and child discovery job inspection.

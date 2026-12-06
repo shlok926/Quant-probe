@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Domain Entity Models Package."""
+"""Quant-Probe — Domain Entity Models Package."""
 
 from services.api.app.db.models.assessment import (
     Assessment,

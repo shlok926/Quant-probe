@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Python Cryptographic AST Parser.
+"""Quant-Probe — Python Cryptographic AST Parser.
 
 Analyzes Python source trees using Python's native AST engine to identify
 cryptographic imports, primitives, key generation calls, and cipher configurations.

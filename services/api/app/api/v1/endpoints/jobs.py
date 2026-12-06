@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Discovery Jobs API Endpoints.
+"""Quant-Probe — Discovery Jobs API Endpoints.
 
 Provides endpoints for creating, querying, tracking, and cancelling discovery jobs.
 """

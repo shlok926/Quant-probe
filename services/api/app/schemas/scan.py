@@ -1,4 +1,4 @@
-"""Quantum Flow Technologies — Scan API Schemas."""
+"""Quant-Probe — Scan API Schemas."""
 
 from datetime import datetime
 from uuid import UUID
