@@ -28,6 +28,75 @@ export const API_BASE_URL: string =
   (import.meta.env.VITE_API_URL as string) ||
   "http://localhost:8000";
 
+let authToken: string | null =
+  typeof sessionStorage !== "undefined" ? sessionStorage.getItem("qf_auth_token") : null;
+
+export function setAuthToken(token: string | null): void {
+  authToken = token;
+  if (typeof sessionStorage !== "undefined") {
+    if (token) {
+      sessionStorage.setItem("qf_auth_token", token);
+    } else {
+      sessionStorage.removeItem("qf_auth_token");
+    }
+  }
+}
+
+export function getAuthToken(): string | null {
+  return authToken;
+}
+
+export async function authFetch(
+  input: RequestInfo | URL,
+  init?: RequestInit
+): Promise<Response> {
+  const headers = new Headers(init?.headers || {});
+  if (authToken && !headers.has("Authorization")) {
+    headers.set("Authorization", `Bearer ${authToken}`);
+  }
+  return fetch(input, {
+    ...init,
+    headers,
+  });
+}
+
+export async function authenticateToken(credentials: {
+  username?: string;
+  password?: string;
+  tenant_id?: string;
+  grant_type?: string;
+}): Promise<{ access_token: string; token_type: string; expires_in: number }> {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/auth/token`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(credentials),
+  });
+  const data = await handleResponse<{
+    access_token: string;
+    token_type: string;
+    expires_in: number;
+  }>(response);
+  if (data?.access_token) {
+    setAuthToken(data.access_token);
+  }
+  return data;
+}
+
+export async function fetchCurrentIdentity(): Promise<{
+  user_id: string;
+  tenant_id: string;
+  roles: string[];
+  permissions: string[];
+}> {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/auth/me`, {
+    headers: { Accept: "application/json" },
+  });
+  return handleResponse(response);
+}
+
 async function handleResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {
     let errorDetail = `HTTP ${response.status}: ${response.statusText}`;
@@ -94,7 +163,7 @@ export async function fetchHealthReady(): Promise<HealthReadyResponse> {
  * Target Management APIs (QF-001)
  */
 export async function registerTarget(payload: TargetCreate): Promise<Target> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/targets`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/targets`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -118,21 +187,21 @@ export async function listTargets(params?: {
   if (params?.limit !== undefined) query.set("limit", params.limit.toString());
 
   const qs = query.toString() ? `?${query.toString()}` : "";
-  const response = await fetch(`${API_BASE_URL}/api/v1/targets${qs}`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/targets${qs}`, {
     headers: { Accept: "application/json" },
   });
   return handleResponse<TargetListResponse>(response);
 }
 
 export async function getTarget(id: string): Promise<Target> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/targets/${id}`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/targets/${id}`, {
     headers: { Accept: "application/json" },
   });
   return handleResponse<Target>(response);
 }
 
 export async function verifyTarget(id: string): Promise<TargetVerifyResponse> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/targets/${id}/verify`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/targets/${id}/verify`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -144,7 +213,7 @@ export async function verifyTarget(id: string): Promise<TargetVerifyResponse> {
 }
 
 export async function disableTarget(id: string): Promise<Target> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/targets/${id}/disable`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/targets/${id}/disable`, {
     method: "POST",
     headers: { Accept: "application/json" },
   });
@@ -155,7 +224,7 @@ export async function disableTarget(id: string): Promise<Target> {
  * Discovery Scan APIs (QF-003)
  */
 export async function triggerScan(targetId: string, timeoutSeconds?: number): Promise<Scan> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/targets/${targetId}/scans`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/targets/${targetId}/scans`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -167,7 +236,7 @@ export async function triggerScan(targetId: string, timeoutSeconds?: number): Pr
 }
 
 export async function listTargetScans(targetId: string): Promise<Scan[]> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/targets/${targetId}/scans`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/targets/${targetId}/scans`, {
     headers: { Accept: "application/json" },
   });
   const data = await handleResponse<{ items?: Scan[] } | Scan[]>(response);
@@ -176,7 +245,7 @@ export async function listTargetScans(targetId: string): Promise<Scan[]> {
 }
 
 export async function getScan(id: string): Promise<Scan> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/scans/${id}`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/scans/${id}`, {
     headers: { Accept: "application/json" },
   });
   return handleResponse<Scan>(response);
@@ -186,7 +255,7 @@ export async function getScan(id: string): Promise<Scan> {
  * Observation APIs (QF-007)
  */
 export async function listTargetObservations(targetId: string): Promise<Observation[]> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/targets/${targetId}/observations`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/targets/${targetId}/observations`, {
     headers: { Accept: "application/json" },
   });
   const data = await handleResponse<{ items?: Observation[] } | Observation[]>(response);
@@ -195,7 +264,7 @@ export async function listTargetObservations(targetId: string): Promise<Observat
 }
 
 export async function getObservation(id: string): Promise<Observation> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/observations/${id}`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/observations/${id}`, {
     headers: { Accept: "application/json" },
   });
   return handleResponse<Observation>(response);
@@ -217,7 +286,7 @@ export async function listAssets(params?: {
   if (params?.limit !== undefined) query.set("limit", params.limit.toString());
 
   const qs = query.toString() ? `?${query.toString()}` : "";
-  const response = await fetch(`${API_BASE_URL}/api/v1/assets${qs}`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/assets${qs}`, {
     headers: { Accept: "application/json" },
   });
   return handleResponse<AssetListResponse>(response);
@@ -245,14 +314,14 @@ export async function listRiskAssessments(params?: {
   if (params?.limit !== undefined) query.set("limit", params.limit.toString());
 
   const qs = query.toString() ? `?${query.toString()}` : "";
-  const response = await fetch(`${API_BASE_URL}/api/v1/risk-assessments${qs}`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/risk-assessments${qs}`, {
     headers: { Accept: "application/json" },
   });
   return handleResponse<RiskAssessmentListResponse>(response);
 }
 
 export async function assessAsset(assetId: string): Promise<RiskAssessment> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/assets/${assetId}/assessments`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/assets/${assetId}/assessments`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -274,7 +343,7 @@ export async function uploadSourceArchive(file: File): Promise<{
   const formData = new FormData();
   formData.append("file", file);
 
-  const response = await fetch(`${API_BASE_URL}/api/v1/source/upload`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/source/upload`, {
     method: "POST",
     body: formData,
   });
@@ -290,7 +359,7 @@ export async function importConfiguration(
   findings_count: number;
   findings: unknown[];
 }> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/config/import`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/config/import`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -321,7 +390,7 @@ export async function listDiscoveryJobs(params?: {
   if (params?.limit !== undefined) query.set("limit", params.limit.toString());
 
   const qs = query.toString() ? `?${query.toString()}` : "";
-  const response = await fetch(`${API_BASE_URL}/api/v1/jobs${qs}`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/jobs${qs}`, {
     headers: { Accept: "application/json" },
   });
   return handleResponse<DiscoveryJobListResponse>(response);
@@ -343,14 +412,14 @@ export async function listAssessments(params?: {
   if (params?.offset !== undefined) query.set("offset", params.offset.toString());
 
   const qs = query.toString() ? `?${query.toString()}` : "";
-  const response = await fetch(`${API_BASE_URL}/api/v1/assessments${qs}`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/assessments${qs}`, {
     headers: { Accept: "application/json" },
   });
   return handleResponse<AssessmentListResponse>(response);
 }
 
 export async function getAssessment(id: string): Promise<AssessmentResponse> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/assessments/${id}`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/assessments/${id}`, {
     headers: { Accept: "application/json" },
   });
   return handleResponse<AssessmentResponse>(response);
@@ -359,7 +428,7 @@ export async function getAssessment(id: string): Promise<AssessmentResponse> {
 export async function createAssessment(
   payload: AssessmentCreateRequest
 ): Promise<AssessmentResponse> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/assessments`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/assessments`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -374,7 +443,7 @@ export async function cancelAssessment(
   id: string,
   payload: AssessmentCancelRequest = { reason: "User cancelled in dashboard" }
 ): Promise<AssessmentResponse> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/assessments/${id}/cancel`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/assessments/${id}/cancel`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -386,7 +455,7 @@ export async function cancelAssessment(
 }
 
 export async function retryAssessment(id: string): Promise<AssessmentResponse> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/assessments/${id}/retry`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/assessments/${id}/retry`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -399,7 +468,7 @@ export async function stageArchiveUpload(file: File): Promise<StagedUploadRespon
   const formData = new FormData();
   formData.append("file", file);
 
-  const response = await fetch(`${API_BASE_URL}/api/v1/assessments/stage-upload`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/assessments/stage-upload`, {
     method: "POST",
     body: formData,
   });
@@ -407,14 +476,14 @@ export async function stageArchiveUpload(file: File): Promise<StagedUploadRespon
 }
 
 export async function getAssessmentReport(id: string): Promise<AssessmentReportResponse> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/assessments/${id}/report`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/assessments/${id}/report`, {
     headers: { Accept: "application/json" },
   });
   return handleResponse<AssessmentReportResponse>(response);
 }
 
 export async function listAssessmentJobs(id: string): Promise<AssessmentJobListResponse> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/assessments/${id}/jobs`, {
+  const response = await authFetch(`${API_BASE_URL}/api/v1/assessments/${id}/jobs`, {
     headers: { Accept: "application/json" },
   });
   return handleResponse<AssessmentJobListResponse>(response);
@@ -424,7 +493,7 @@ export async function listAssessmentJobs(id: string): Promise<AssessmentJobListR
  * Verified Report Streaming Downloads (Phase 2 RFC 5987 & CycloneDX 1.6)
  */
 export async function downloadCycloneDxReport(id: string): Promise<Blob> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/assessments/${id}/reports/cyclonedx`);
+  const response = await authFetch(`${API_BASE_URL}/api/v1/assessments/${id}/reports/cyclonedx`);
   if (!response.ok) {
     throw new Error(`Failed to download CycloneDX report (HTTP ${response.status})`);
   }
@@ -432,7 +501,7 @@ export async function downloadCycloneDxReport(id: string): Promise<Blob> {
 }
 
 export async function downloadCsvReport(id: string): Promise<Blob> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/assessments/${id}/reports/csv`);
+  const response = await authFetch(`${API_BASE_URL}/api/v1/assessments/${id}/reports/csv`);
   if (!response.ok) {
     throw new Error(`Failed to download CSV report (HTTP ${response.status})`);
   }
@@ -440,7 +509,7 @@ export async function downloadCsvReport(id: string): Promise<Blob> {
 }
 
 export async function downloadMarkdownReport(id: string): Promise<Blob> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/assessments/${id}/reports/markdown`);
+  const response = await authFetch(`${API_BASE_URL}/api/v1/assessments/${id}/reports/markdown`);
   if (!response.ok) {
     throw new Error(`Failed to download Markdown report (HTTP ${response.status})`);
   }

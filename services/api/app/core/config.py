@@ -5,7 +5,7 @@ Loads typed configuration from environment variables with safe development defau
 
 from typing import Annotated, Any
 
-from pydantic import BeforeValidator, Field
+from pydantic import BeforeValidator, Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -137,6 +137,40 @@ class Settings(BaseSettings):
         default=30, description="Maximum bounded timeout for scan jobs in seconds"
     )
 
+    # Authentication & JWT Configuration
+    jwt_secret_key: str = Field(
+        default="quantumflow-insecure-dev-secret-do-not-use-in-production-32bytes-min!",
+        description="Cryptographic secret key for signing and verifying HMAC JWT tokens",
+    )
+    jwt_algorithm: str = Field(
+        default="HS256",
+        description="Default signing algorithm (HS256, RS256, ES256)",
+    )
+    jwt_allowed_algorithms: list[str] = Field(
+        default=["HS256", "RS256", "ES256"],
+        description="Strict whitelist of accepted token signing algorithms",
+    )
+    jwt_issuer: str | None = Field(
+        default="quantum-flow-pqc-platform",
+        description="Expected token issuer (iss claim); validated if configured",
+    )
+    jwt_audience: str | None = Field(
+        default="quantum-flow-api",
+        description="Expected token audience (aud claim); validated if configured",
+    )
+    jwt_access_token_expire_minutes: int = Field(
+        default=60,
+        description="Default lifespan for newly minted access tokens in minutes",
+    )
+    jwt_public_key: str | None = Field(
+        default=None,
+        description="Optional PEM public key for verifying asymmetric RS256/ES256 tokens",
+    )
+    trusted_api_keys: dict[str, Any] = Field(
+        default_factory=dict,
+        description="Configured API keys mapping key_id to client identity attributes",
+    )
+
     # Engine & Catalogue Versions
     allow_test_targets_only: bool = Field(
         default=False,
@@ -148,6 +182,35 @@ class Settings(BaseSettings):
     risk_ruleset_version: str = Field(
         default="2026.11-draft", description="Ruleset version used for quantum risk evaluation"
     )
+
+    @model_validator(mode="after")
+    def validate_production_security(self) -> "Settings":
+        """Strict fail-closed startup validation for production and staging environments."""
+        env = self.app_env.lower()
+        if env in ("production", "staging"):
+            insecure_secret = (
+                "quantumflow-insecure-dev-secret-do-not-use-in-production-32bytes-min!"
+            )
+            if (
+                not self.jwt_secret_key
+                or self.jwt_secret_key == insecure_secret
+                or len(self.jwt_secret_key) < 32
+            ):
+                raise ValueError(
+                    "Production/staging requires a strong, explicit JWT_SECRET_KEY "
+                    "with minimum 32 characters (256 bits)."
+                )
+
+            if "*" in self.cors_origins:
+                raise ValueError(
+                    "Wildcard CORS origin '*' is strictly prohibited in production/staging environments."
+                )
+
+            if self.scan_allow_private_networks:
+                raise ValueError(
+                    "SCAN_ALLOW_PRIVATE_NETWORKS cannot be enabled in production environments."
+                )
+        return self
 
 
 settings = Settings()

@@ -25,6 +25,7 @@ from sqlalchemy.ext.asyncio import (
 )
 
 from services.api.app.core.config import settings
+from services.api.app.core.security import create_access_token
 from services.api.app.db.models.assessment import Assessment, AssessmentStatus
 from services.api.app.db.models.target import AuthorisationStatus, Target, TargetStatus
 from services.api.app.db.session import get_db
@@ -195,8 +196,15 @@ class TestAssessmentSecurity:
     ) -> None:
         """Tenant A assessment cannot be accessed, listed, or mutated by Tenant B (fails 404)."""
         # Create assessment for Tenant A
+        token_a = create_access_token(
+            user_id="analyst-1",
+            tenant_id="tenant-alpha",
+            roles=["operator"],
+            permissions=["assessment:create", "assessment:read", "assessment:cancel", "assessment:retry"],
+            is_admin=False,
+        )
         tenant_a_headers = {
-            "Authorization": "Bearer qf_token_tenant-alpha_analyst-1",
+            "Authorization": f"Bearer {token_a}",
             "X-Tenant-Id": "tenant-alpha",
         }
         create_resp = await pg_client.post(
@@ -213,8 +221,15 @@ class TestAssessmentSecurity:
         assessment_id = create_resp.json()["id"]
 
         # Tenant B attempts to read or mutate Tenant A's assessment
+        token_b = create_access_token(
+            user_id="analyst-2",
+            tenant_id="tenant-bravo",
+            roles=["operator"],
+            permissions=["assessment:create", "assessment:read", "assessment:cancel", "assessment:retry"],
+            is_admin=False,
+        )
         tenant_b_headers = {
-            "Authorization": "Bearer qf_token_tenant-bravo_analyst-2",
+            "Authorization": f"Bearer {token_b}",
             "X-Tenant-Id": "tenant-bravo",
         }
 
@@ -270,9 +285,17 @@ class TestAssessmentSecurity:
             session.add(target)
             await session.commit()
 
+        admin_token = create_access_token(
+            user_id="sec-admin",
+            tenant_id="system-tenant",
+            roles=["admin"],
+            permissions=["*"],
+            is_admin=True,
+        )
         try:
             resp = await pg_client.post(
                 "/api/v1/assessments",
+                headers={"Authorization": f"Bearer {admin_token}"},
                 json={
                     "title": "Unauthorized Scan Attempt",
                     "target_id": str(unauth_target_id),
