@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from sqlalchemy import func, select, text
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -545,7 +546,16 @@ class AssessmentService:
             engine_version=engine_version,
         )
         db.add(assessment)
-        await db.flush()
+        try:
+            await db.flush()
+        except IntegrityError as exc:
+            await db.rollback()
+            if "uq_assessments_active_target_scope" in str(exc.orig or exc):
+                raise DuplicateActiveAssessmentError(
+                    f"An active assessment is already executing for target '{target_id}' "
+                    f"with matching scope"
+                ) from exc
+            raise
 
         # Lazy metadata reconciliation: write assessment_id to staged metadata.json
         if upload_token:
