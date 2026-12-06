@@ -1,4 +1,4 @@
-# QUANTUM FLOW TECHNOLOGIES
+# QUANT-PROBE
 # Technical Requirements Document (TRD)
 
 **Product:** PQC Discovery & Migration Platform  
@@ -8,7 +8,7 @@
 **Status:** Draft — For Architecture and CISO Review  
 **Classification:** Confidential  
 **Companion Document:** PRD v1.0 — Enterprise Cryptographic Discovery & Risk Assessment Scanner  
-**Product Reference:** Quantum Flow Product Vision & Roadmap, October 2026, Version 1.0
+**Product Reference:** Quant-Probe Product Vision & Roadmap, October 2026, Version 1.0
 
 ---
 
@@ -18,7 +18,7 @@
 |---|---|
 | Document owner | Product / Engineering |
 | Technical reviewers | CISO, Backend, Security, DevOps, QA |
-| Approval authority | To be confirmed by Quantum Flow |
+| Approval authority | To be confirmed by Quant-Probe |
 | Current status | Draft |
 | Review cadence | At architecture milestones and before major releases |
 
@@ -30,7 +30,7 @@
 
 ### How to Read This Document
 
-This TRD translates the PRD into proposed technical requirements and engineering constraints. It is not a record of an already implemented system. Technology selections, interfaces, data structures, limits and security controls in this document are proposals until reviewed and approved by the responsible Quantum Flow stakeholders.
+This TRD translates the PRD into proposed technical requirements and engineering constraints. It is not a record of an already implemented system. Technology selections, interfaces, data structures, limits and security controls in this document are proposals until reviewed and approved by the responsible Quant-Probe stakeholders.
 
 The product vision document provides the strategic direction and broad architecture. Where that document does not specify implementation details, this TRD labels them as proposed design decisions or open decisions rather than presenting them as existing company decisions.
 
@@ -40,7 +40,7 @@ The product vision document provides the strategic direction and broad architect
 
 ## 1.1 Purpose
 
-This document defines the technical requirements for the Enterprise Cryptographic Discovery & Risk Assessment Scanner, the initial discovery and risk-prioritisation capability of Quantum Flow's broader PQC Discovery & Migration Platform.
+This document defines the technical requirements for the Enterprise Cryptographic Discovery & Risk Assessment Scanner, the initial discovery and risk-prioritisation capability of Quant-Probe's broader PQC Discovery & Migration Platform.
 
 It specifies:
 
@@ -282,7 +282,7 @@ The following stack is a proposed baseline. Final selections require review for 
 ### 4.2 Proposed Repository Structure
 
 ```text
-quantum-flow-pqc-discovery/
+quant-probe-pqc-discovery/
 ├── frontend/
 │   ├── src/
 │   │   ├── app/
@@ -1322,7 +1322,7 @@ The following decisions require review before implementation is considered archi
 
 # 24. Relationship to the Product Roadmap
 
-The Quantum Flow product vision describes:
+The Quant-Probe product vision describes:
 - First two weeks: scope, owners, threat model and architecture.
 - By week four: discovery prototype for TLS endpoints, certificates and structured findings.
 - By week eight: scanner MVP with coverage matrix and test results.
@@ -1336,7 +1336,7 @@ This TRD supports that direction. It does not claim those milestones have alread
 # 25. References
 
 ## Internal product reference
-- Quantum Flow Technologies, *PQC Discovery & Migration Platform — Product Vision & Roadmap*, October 2026, Version 1.0.
+- Quant-Probe, *PQC Discovery & Migration Platform — Product Vision & Roadmap*, October 2026, Version 1.0.
 
 ## Standards identified in the product reference
 - NIST FIPS 203 — ML-KEM.

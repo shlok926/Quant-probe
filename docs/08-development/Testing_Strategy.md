@@ -1,4 +1,4 @@
-# Quantum Flow Platform — Comprehensive Testing Strategy
+# Quant-Probe Platform — Comprehensive Testing Strategy
 
 **Status:** Draft — Pending Company Review and Approval  
 **Document ID:** QFT-TEST-STRAT-001  
@@ -13,7 +13,7 @@
 
 ## 1. Executive Summary & Testing Philosophy
 
-The Quantum Flow Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform is an enterprise security product. It performs network-level cryptographic discovery, parses untrusted binary certificate structures, normalizes complex cryptographic asset graphs (CBOM), and executes risk calculations.
+The Quant-Probe Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform is an enterprise security product. It performs network-level cryptographic discovery, parses untrusted binary certificate structures, normalizes complex cryptographic asset graphs (CBOM), and executes risk calculations.
 
 Flaws in this platform carry high operational risk:
 - A false sense of security (e.g., scoring an RSA-2048 key as quantum-safe).

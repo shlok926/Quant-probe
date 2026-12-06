@@ -1,4 +1,4 @@
-# Quantum Flow — Sprint 3 Step 2: AssessmentOrchestrator Engineering Review & Acceptance Audit
+# Quant-Probe — Sprint 3 Step 2: AssessmentOrchestrator Engineering Review & Acceptance Audit
 ## Enterprise Orchestration Pipeline, Durable Execution & Risk Integration Audit
 
 **Document ID:** QFT-SPRINT-003-REVIEW-02  

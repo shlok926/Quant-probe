@@ -1,4 +1,4 @@
-# Quantum Flow — Sprint 3 Step 1 Post-Implementation Integrity Audit & Remediation Report
+# Quant-Probe — Sprint 3 Step 1 Post-Implementation Integrity Audit & Remediation Report
 ## Database Schema, Referential Integrity & Evidence Retention Review
 
 **Document ID:** QFT-SPRINT-003-AUDIT-01  

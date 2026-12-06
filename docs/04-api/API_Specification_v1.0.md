@@ -1,4 +1,4 @@
-# Quantum Flow Technologies
+# Quant-Probe
 # PQC Discovery & Risk Assessment Platform
 ## API Specification Document
 
@@ -6,7 +6,7 @@
 **Version:** 1.0 — Draft  
 **Status:** Proposed API contract for technical review  
 **Date:** 02 November 2026  
-**Owner:** Quantum Flow Technologies — Engineering  
+**Owner:** Quant-Probe — Engineering  
 **Reviewers:** CTO / Technical Lead, Backend Lead, CISO, Product Owner  
 **Related documents:** PRD v1.0 Draft; TRD v1.0 Draft; SAD v1.0 Draft; Database Design Document v1.0 Draft; *PQC Platform Vision and Roadmap*, Version 1.0, October 2026
 
@@ -279,7 +279,7 @@ Illustrative claims:
 {
   "iss": "https://identity.example.com/",
   "sub": "idp-user-123",
-  "aud": "quantum-flow-api",
+  "aud": "quant-probe-api",
   "exp": 1793611800,
   "iat": 1793608200,
   "email": "analyst@example.com",
@@ -1726,7 +1726,7 @@ docs/
 ```yaml
 openapi: 3.1.0
 info:
-  title: Quantum Flow PQC Discovery API
+  title: Quant-Probe PQC Discovery API
   version: 1.0.0-draft
   description: >
     API for authorised cryptographic discovery, CBOM inventory,

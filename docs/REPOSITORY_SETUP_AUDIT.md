@@ -1,16 +1,16 @@
-# Quantum Flow Technologies — Comprehensive Documentation Audit & Repository Readiness Report
+# Quant-Probe — Comprehensive Documentation Audit & Repository Readiness Report
 
 **Audit Date:** 02 November 2026  
 **Auditor / Role:** Senior Software Architect, Enterprise Documentation Architect, DevSecOps Engineer, Product Security Engineer & Technical Governance Lead  
-**Repository:** `quantum-flow-pqc-platform`  
-**Product:** Quantum Flow Technologies — Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform  
+**Repository:** `quant-probe`  
+**Product:** Quant-Probe — Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform  
 **Target Milestone:** Sprint 0 Readiness (Complete Documentation Baseline & Engineering Governance)
 
 ---
 
 ## 1. Executive Summary & Audit Overview
 
-This audit report documents the comprehensive documentation audit, structural organization, governance baseline establishment, and cross-document verification performed on the `quantum-flow-pqc-platform` repository.
+This audit report documents the comprehensive documentation audit, structural organization, governance baseline establishment, and cross-document verification performed on the `quant-probe` repository.
 
 The repository has been advanced from an initial unorganized state into a fully indexed, professionally governed, and traceable engineering baseline ready for Sprint 0 implementation. All 9 original technical draft specifications have been preserved with **100% byte-for-byte SHA-256 cryptographic integrity**. The official executive vision and roadmap document ([`PQC_Platform_Vision_and_Roadmap.pdf`](./00-company-vision/PQC_Platform_Vision_and_Roadmap.pdf)) has been integrated and verified. Ten new governance, operational, testing, security, and project management documents were authored. Zero application business code was introduced, no unapproved commitments or legal promises were fabricated, and no automated Git commits or pushes were executed.
 

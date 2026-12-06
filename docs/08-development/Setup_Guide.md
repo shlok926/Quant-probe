@@ -2,7 +2,7 @@
 
 ## 1. Document Purpose & Engineering Baseline
 
-This document provides a comprehensive onboarding guide for software engineers, DevSecOps practitioners, and security analysts working on the **Quantum Flow Technologies PQC Discovery & Risk Assessment Platform**.
+This document provides a comprehensive onboarding guide for software engineers, DevSecOps practitioners, and security analysts working on the **Quant-Probe PQC Discovery & Risk Assessment Platform**.
 
 > [!IMPORTANT]
 > **Implementation Baseline Status (Sprint 0 / Pre-Implementation):**  
@@ -35,8 +35,8 @@ Before starting local development, ensure your workstation meets the following r
 
 ```powershell
 # Clone the repository
-git clone https://github.com/shlok926/quantum-flow-pqc-platform.git
-cd quantum-flow-pqc-platform
+git clone https://github.com/shlok926/Quant-probe.git
+cd quant-probe
 
 # Check git status and current branch
 git status
@@ -47,7 +47,7 @@ git status
 The planned monorepo layout (to be incrementally instantiated in Sprint 0) is:
 
 ```text
-quantum-flow-pqc-platform/
+quant-probe/
 ├── apps/
 │   ├── api/                 # FastAPI REST application (Control Plane)
 │   ├── worker/              # Celery task worker (Execution Plane)
@@ -161,7 +161,7 @@ docker compose -f infra/docker/docker-compose.yml ps
 ```
 
 *Service Ports (Local):*
-- PostgreSQL: `localhost:5432` (User: `postgres`, Password: `postgres`, DB: `quantum_flow_dev`)
+- PostgreSQL: `localhost:5432` (User: `postgres`, Password: `postgres`, DB: `quant_probe_dev`)
 - Redis: `localhost:6379`
 
 ---

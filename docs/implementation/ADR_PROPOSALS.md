@@ -1,4 +1,4 @@
-# Quantum Flow PQC Platform — Architectural Decision Records (ADRs)
+# Quant-Probe PQC Platform — Architectural Decision Records (ADRs)
 
 **Document Reference:** `docs/implementation/ADR_PROPOSALS.md`  
 **Phase:** Phase 0 — Preflight and Architecture Reconciliation  
@@ -24,11 +24,11 @@
 Proposed
 
 ### Context
-In the early prototype phase of Quantum Flow, the system implemented a single-target TLS scanner represented by the `Scan` ORM model and exposed via `/api/v1/targets/{id}/scans`. As the platform evolved into an enterprise post-quantum cryptographic discovery engine capable of ingesting network endpoints, source repositories, dependency manifests, and container images, the `Assessment` model was introduced as a higher-level aggregate.
+In the early prototype phase of Quant-Probe, the system implemented a single-target TLS scanner represented by the `Scan` ORM model and exposed via `/api/v1/targets/{id}/scans`. As the platform evolved into an enterprise post-quantum cryptographic discovery engine capable of ingesting network endpoints, source repositories, dependency manifests, and container images, the `Assessment` model was introduced as a higher-level aggregate.
 Currently, both models exist in parallel. Observations created via network TLS scans link to `scans.id`, while multi-source observations link to `assessments.id` via the `assessment_observations` join table. This dual model introduces ambiguity, duplicates scheduling logic, and prevents consistent multi-tenant reporting.
 
 ### Decision
-1. **Designate `Assessment` as Authoritative:** The `Assessment` entity is established as the sole canonical multi-source workflow aggregate for all cryptographic discovery in Quantum Flow.
+1. **Designate `Assessment` as Authoritative:** The `Assessment` entity is established as the sole canonical multi-source workflow aggregate for all cryptographic discovery in Quant-Probe.
 2. **Deprecate Legacy `Scan`:** The `scans` table and associated endpoints (`/api/v1/scans/*`, `/api/v1/targets/{id}/scans`) are formally deprecated.
 3. **Bridge Compatibility Layer:** In Phase 1 and 2, legacy scan endpoints will create an underlying single-target `Assessment` with an associated `DiscoveryJob` (collector type `network_tls`). The API will return backward-compatible response schemas while redirecting clients to `/api/v1/assessments`.
 4. **Observation Provenance Harmonization:** The `observations` table will be updated to add `assessment_id UUID REFERENCES assessments(id)`. The `scan_id` foreign key will be made nullable and eventually phased out.
@@ -47,7 +47,7 @@ Proposed
 
 ### Context
 The platform dispatches units of work via the `DiscoveryJob` model. In distributed production environments, workers may experience network timeouts, container evictions, or transient failures. Currently, `DiscoveryJob` has fields `retry_count`, `max_retries`, `worker_id`, `started_at`, `completed_at`, and `error_message`. When a job retries, the worker overwrites these fields, erasing historical diagnostic data, failure timestamps, and worker IDs.
-The architecture document [Database_Design_v1.0.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/03-database/Database_Design_v1.0.md) Section 9.1 specified a `collector_executions` attempt ledger, which has not yet been implemented in the ORM.
+The architecture document [Database_Design_v1.0.md](file:///d:/Desktop/quant-probe/docs/03-database/Database_Design_v1.0.md) Section 9.1 specified a `collector_executions` attempt ledger, which has not yet been implemented in the ORM.
 
 ### Decision
 1. **Implement `collector_executions` Table:** Introduce a child table `collector_executions` linked to `discovery_jobs(id)`.
@@ -81,7 +81,7 @@ Enterprise compliance frameworks (SOC 2 Type II, ISO 27001, FedRAMP) require com
 The database architecture specification defines the `audit_events` schema in Section 12.2.
 
 ### Decision
-1. **Implement Authoritative `audit_events` Schema:** Create the `audit_events` table conforming strictly to Section 12.2 of [Database_Design_v1.0.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/03-database/Database_Design_v1.0.md).
+1. **Implement Authoritative `audit_events` Schema:** Create the `audit_events` table conforming strictly to Section 12.2 of [Database_Design_v1.0.md](file:///d:/Desktop/quant-probe/docs/03-database/Database_Design_v1.0.md).
 2. **Database Immutability Constraints:**
    - Configure PostgreSQL role permissions so the application database user has only `INSERT` and `SELECT` privileges on `audit_events`.
    - Prevent `UPDATE` and `DELETE` via database triggers or table-level permissions.
@@ -129,7 +129,7 @@ The current authentication implementation in `services/api/app/core/security.py`
 Proposed
 
 ### Context
-Multi-tenancy in Quantum Flow is currently handled through unverified HTTP headers (`X-Tenant-Id`) and JSON snapshot properties. The database lacks a `tenants` table and relational `tenant_id` foreign keys (`SEC-003`, `SEC-005`). This leaves the application vulnerable to cross-tenant data leakage if an application query omits a filter.
+Multi-tenancy in Quant-Probe is currently handled through unverified HTTP headers (`X-Tenant-Id`) and JSON snapshot properties. The database lacks a `tenants` table and relational `tenant_id` foreign keys (`SEC-003`, `SEC-005`). This leaves the application vulnerable to cross-tenant data leakage if an application query omits a filter.
 
 ### Decision
 1. **Relational Multi-Tenancy Baseline:**

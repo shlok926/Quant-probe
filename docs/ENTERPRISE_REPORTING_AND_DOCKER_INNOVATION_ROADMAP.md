@@ -1,4 +1,4 @@
-# Quantum Flow Technologies — Enterprise Reporting & Container Cryptographic Discovery Blueprint
+# Quant-Probe — Enterprise Reporting & Container Cryptographic Discovery Blueprint
 
 ## Document Governance & Metadata
 - **Document Title:** Enterprise Reporting Upgrade, Docker Image Scanning & Next-Gen Innovation Roadmap
@@ -6,13 +6,13 @@
 - **Status:** APPROVED FOR FUTURE IMPLEMENTATION
 - **Classification:** Internal Strategic Architecture & Capstone Blueprint
 - **Created Date:** 2026-11-12
-- **Author:** Quantum Flow Technologies Architecture Working Group
+- **Author:** Quant-Probe Architecture Working Group
 
 ---
 
 ## 1. Executive Summary & Strategic Objectives
 
-This document establishes the comprehensive technical specification and architectural blueprint for the next major evolution of the Quantum Flow PQC Platform. It consolidates two critical enterprise capabilities:
+This document establishes the comprehensive technical specification and architectural blueprint for the next major evolution of the Quant-Probe PQC Platform. It consolidates two critical enterprise capabilities:
 
 1. **Enterprise-Grade Executive & Compliance Reporting Engine:** Transforming raw scan telemetry into board-level, audit-ready visual reports featuring quantitative cryptographic risk scores, Mosca's theorem timelines, pure vector SVG visualizations, standalone printable HTML/PDF generation, and enriched CycloneDX 1.6 Cryptographic Bill of Materials (CBOM).
 2. **Container & Docker Image Cryptographic Discovery:** Expanding discovery boundaries beyond network TLS and source archives to direct Docker/OCI container image inspection, auditing OS cryptographic shared libraries (`openssl`, `libssl`, `gnutls`), bundled X.509 digital certificates, and containerized application runtimes.
@@ -95,7 +95,7 @@ packages/scanner/docker/
 #### Step 1: Safe OCI/Docker Layer Decompression (`extractor.py`)
 - Accepts exported image archives (`docker save <image> -o image.tar` or registry tarballs).
 - Validates `manifest.json` and parses image configuration layers.
-- Enforces strict security sandbox invariants from [archive.py](file:///d:/Desktop/quantum-flow-pqc-platform/packages/scanner/source/archive.py):
+- Enforces strict security sandbox invariants from [archive.py](file:///d:/Desktop/quant-probe/packages/scanner/source/archive.py):
   - Ceiling on uncompressed volume (max 250 MB).
   - Maximum layer file count bounds (max 50,000 files).
   - Strict path-traversal / Zip-Slip neutralization (resolving symlinks and checking `base_dir` containment).
@@ -118,7 +118,7 @@ It targets core cryptographic packages:
   - `/etc/pki/ca-trust/`
   - `/usr/local/share/ca-certificates/`
 - Extracts `.crt`, `.pem`, `.der`, and `.cer` files.
-- Feeds certificates directly into [collector.py](file:///d:/Desktop/quantum-flow-pqc-platform/packages/scanner/tls/collector.py) `X509CertificateParser` to evaluate:
+- Feeds certificates directly into [collector.py](file:///d:/Desktop/quant-probe/packages/scanner/tls/collector.py) `X509CertificateParser` to evaluate:
   - Subject Public Key Info (SPKI) algorithm and bit length.
   - Signature algorithm quantum vulnerability.
   - Validity expiration date vs. quantum vulnerability horizon.
@@ -132,7 +132,7 @@ It targets core cryptographic packages:
 
 ## 4. DevSecOps & CI/CD Pipeline Hardening
 
-To ensure our own deployment artifacts satisfy enterprise security audits, the CI/CD pipeline in [.github/workflows/ci.yml](file:///d:/Desktop/quantum-flow-pqc-platform/.github/workflows/ci.yml) will incorporate automated container scanning:
+To ensure our own deployment artifacts satisfy enterprise security audits, the CI/CD pipeline in [.github/workflows/ci.yml](file:///d:/Desktop/quant-probe/.github/workflows/ci.yml) will incorporate automated container scanning:
 
 ### 4.1 Automated Trivy Container Image Scan
 Add the following job to GitHub Actions to scan our `services/api` and `apps/web` Dockerfiles:
@@ -146,12 +146,12 @@ Add the following job to GitHub Actions to scan our `services/api` and `apps/web
         uses: actions/checkout@v4
 
       - name: Build API Docker Image
-        run: docker build -t quantumflow-api:test -f services/api/Dockerfile .
+        run: docker build -t quantprobe-api:test -f services/api/Dockerfile .
 
       - name: Run Trivy Vulnerability Scanner
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: 'quantumflow-api:test'
+          image-ref: 'quantprobe-api:test'
           format: 'table'
           exit-code: '0'
           ignore-unfixed: true

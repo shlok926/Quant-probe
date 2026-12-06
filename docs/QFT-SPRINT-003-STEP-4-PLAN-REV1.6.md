@@ -1,4 +1,4 @@
-# Quantum Flow — Sprint 3 Step 4 Implementation Plan (Revision 1.6)
+# Quant-Probe — Sprint 3 Step 4 Implementation Plan (Revision 1.6)
 ## Unified Enterprise Reporting & Frontend Guided Assessment Integration
 
 **Document ID:** QFT-SPRINT-003-STEP-4-PLAN-REV1.6  
@@ -55,7 +55,7 @@ flowchart TD
         EP_MD["GET /api/v1/assessments/{id}/reports/markdown<br/>(Executive Summary)"]
     end
 
-    subgraph SharedFS["Shared Staging Volume (/var/lib/quantumflow/staging)"]
+    subgraph SharedFS["Shared Staging Volume (/var/lib/quantprobe/staging)"]
         STG_DIR["{STAGING_DIR}/{tenant_id}/{upload_token}/<br/>(metadata.json & staged artifact)"]
     end
 
@@ -117,21 +117,21 @@ flowchart TD
 ### 3.1 Docker Compose & Host Storage Alignment
 The API and Worker run as separate operating system processes and may be deployed in independent Docker containers. Storing uploads in an ephemeral container-local `/tmp` directory fails because the API container's `/tmp` filesystem is isolated from the Worker container.
 
-- **Shared Docker Volume:** A persistent named volume `staging_data` is mounted into both the `api` and `worker` service containers at `/var/lib/quantumflow/staging`.
+- **Shared Docker Volume:** A persistent named volume `staging_data` is mounted into both the `api` and `worker` service containers at `/var/lib/quantprobe/staging`.
 - **Docker Compose Configuration (`docker-compose.yml`):**
   ```yaml
   services:
     api:
       environment:
-        STAGING_DIR: /var/lib/quantumflow/staging
+        STAGING_DIR: /var/lib/quantprobe/staging
       volumes:
-        - staging_data:/var/lib/quantumflow/staging
+        - staging_data:/var/lib/quantprobe/staging
 
     worker:
       environment:
-        STAGING_DIR: /var/lib/quantumflow/staging
+        STAGING_DIR: /var/lib/quantprobe/staging
       volumes:
-        - staging_data:/var/lib/quantumflow/staging
+        - staging_data:/var/lib/quantprobe/staging
 
   volumes:
     postgres_data:
@@ -367,7 +367,7 @@ When an archive is processed by the API during staging verification or extracted
 | **Single File Size Ceiling** | **10 MB** (`MAX_SINGLE_FILE_BYTES`) | Worker extraction per-file check | Oversized file safely skipped or rejected |
 
 ### 7.2 Structural Extraction Protections
-The extraction logic in [`packages/scanner/source/archive.py`](file:///d:/Desktop/quantum-flow-pqc-platform/packages/scanner/source/archive.py) enforces:
+The extraction logic in [`packages/scanner/source/archive.py`](file:///d:/Desktop/quant-probe/packages/scanner/source/archive.py) enforces:
 1. **Zip Slip / Path Traversal Defense:**
    - Rejects any archive member with normalized paths starting with `/` or containing `..`.
    - Resolves target destination `(target_dir / member.filename).resolve()` and asserts `destination.is_relative_to(target_dir)`. If false, raises `ArchiveSecurityError`.
@@ -422,7 +422,7 @@ Before streaming any report format, the API layer must perform a cryptographic i
 1. **Load Entity:** Retrieve `Assessment` by `assessment_id` ensuring tenant isolation.
 2. **Lifecycle Gate:** If assessment status is `queued` or `running`, raise `HTTP 409 Conflict` ("Reports cannot be generated for active assessments").
 3. **Existence Gate:** If `report_snapshot` is `None` or `report_snapshot_hash` is `None`, raise `HTTP 422 Unprocessable Content` ("Terminal report snapshot is missing").
-4. **Canonical Serialization:** Invoke the existing canonical serializer [`compute_canonical_evidence_sha256(assessment.report_snapshot)`](file:///d:/Desktop/quantum-flow-pqc-platform/packages/scanner/safety/canonical.py#L40) which deterministically sorts JSON keys and formats floats/integers per RFC 8785. **Do not create a secondary canonicalization function.**
+4. **Canonical Serialization:** Invoke the existing canonical serializer [`compute_canonical_evidence_sha256(assessment.report_snapshot)`](file:///d:/Desktop/quant-probe/packages/scanner/safety/canonical.py#L40) which deterministically sorts JSON keys and formats floats/integers per RFC 8785. **Do not create a secondary canonicalization function.**
 5. **Constant-Time Comparison:** Compare the computed SHA-256 digest against `assessment.report_snapshot_hash` using `hmac.compare_digest(computed_hash, stored_hash)`.
 6. **Tamper Rejection:** If `compare_digest` returns `False`:
    - Log critical security alert: `Snapshot hash mismatch on assessment {assessment_id}`.
@@ -447,7 +447,7 @@ Each cryptographic asset maps to a component with `type: "cryptographic-asset"`:
 - **Algorithms & Keys:** Mapped to `cryptoProperties.algorithmProperties` (`primitive`, `parameterSetIdentifier`, `keyLength`, `curve`).
 - **Protocols (TLS):** Mapped to `cryptoProperties.protocolProperties` (`type: "tls"`, `version: "1.3"`, `cipherSuites: [...]`).
 
-#### 2. Standard `properties` for Quantum Flow Extensions
+#### 2. Standard `properties` for Quant-Probe Extensions
 Custom attributes are preserved via the official CycloneDX `properties` array rather than invalid schema fields:
 ```json
 "properties": [
@@ -517,7 +517,7 @@ Unresolved dependency relationships will **never be silently discarded**:
 
 ### 9.4 Executive Markdown Summary Report & Metric Semantics
 1. **Title & Document Control:**
-   - Title: `# Quantum Flow — Post-Quantum Cryptographic Assessment Report`
+   - Title: `# Quant-Probe — Post-Quantum Cryptographic Assessment Report`
    - Metadata Block: Assessment ID, Target Hostname, Assessment Status, Date/Time (UTC), Methodology Version (`QFT-RISK-v1.0`), Engine Version (`v1.0.0`).
    - Integrity Seal:
      `> [!NOTE]`  
@@ -571,7 +571,7 @@ Browser anchor tags (`<a href="..." download>`) cannot attach custom `Authorizat
 The download utility enforces comprehensive security parsing on the `Content-Disposition` header:
 1. **RFC 5987 `filename*` Extraction:** Prioritizes `filename*=UTF-8''encoded_name`. If present, decodes via `decodeURIComponent`. If malformed or decode raises an exception, safely falls back to standard `filename=`.
 2. **Standard `filename` Extraction:** Matches `filename=["']?([^"';]+)["']?`.
-3. **Empty or Missing Filename Fallback:** If filename is missing or whitespace-only, uses deterministic fallback: `quantumflow_{report_type}_{assessment_id}.{expected_ext}`.
+3. **Empty or Missing Filename Fallback:** If filename is missing or whitespace-only, uses deterministic fallback: `quantprobe_{report_type}_{assessment_id}.{expected_ext}`.
 4. **Path Traversal & Separator Sanitization:** Strips all forward slashes (`/`), backslashes (`\`), URL-encoded path separators (`%2F`, `%5C`, `%2f`, `%5c`), and null bytes (`\x00`).
 5. **Control Character Elimination:** Strips all ASCII control characters (`\x00`–`\x1f`, `\x7f`).
 6. **Strict Extension Enforcement:** Verifies the final filename ends with the expected safe extension (`.json` for CycloneDX, `.csv` for CSV, `.md` for Markdown). If an attacker or proxy injects executable extensions (e.g. `.exe`, `.bat`, `.sh`, `.php`), the extension is replaced with the authorized extension.
@@ -594,7 +594,7 @@ export async function downloadAssessmentReport(
   }
 
   const expectedExt = format === "cyclonedx" ? "json" : format === "csv" ? "csv" : "md";
-  const defaultFilename = `quantumflow_${format}_${assessmentId}.${expectedExt}`;
+  const defaultFilename = `quantprobe_${format}_${assessmentId}.${expectedExt}`;
 
   const headers: Record<string, string> = {
     Accept:
@@ -792,7 +792,7 @@ flowchart LR
 - [ ] CycloneDX 1.6 CBOM export validates against official CycloneDX 1.6 schema with zero errors, valid `cryptoProperties`, and visibly records unresolved dependency references as export diagnostics and comment warnings.
 - [ ] Cryptographic snapshot verification recomputes canonical SHA-256 and blocks report export upon digest mismatch.
 - [ ] UI displays accurate integrity status ("SHA-256 Snapshot Digest Match Confirmed") without falsely claiming external digital signatures.
-- [ ] Shared volume storage (`/var/lib/quantumflow/staging`) allows both API and Worker processes to access staged artifacts atomically.
+- [ ] Shared volume storage (`/var/lib/quantprobe/staging`) allows both API and Worker processes to access staged artifacts atomically.
 - [ ] Staged uploads enforce 20MB archive limit, 5MB manifest limit (including `poetry.lock`), 200MB uncompressed ceiling, 500 file limit, ZipSlip defense, private key exclusion, shared volume persistence, and worker cleanup upon terminal state.
 - [ ] Upload token binding enforces single-assessment ownership via PostgreSQL transaction-scoped advisory locks and exact-tenant `target_snapshot` uniqueness queries, rejecting concurrent double-consumption with `409 Conflict`, while allowing concurrent read-only access by multiple child jobs.
 - [ ] Garbage collection is database-authoritative and exact-tenant scoped: uses advisory locks, checks PostgreSQL with exact tenant equality, preserves archives when multiple matches or ambiguous null-tenant records exist, reconciles metadata after API crashes, and purges only truly abandoned or finalized uploads after safe path/symlink validation.
@@ -832,19 +832,19 @@ flowchart LR
 ---
 
 ### 16.2 Existing Files Expected to be Modified (13 Files Total)
-1. [`docker-compose.yml`](file:///d:/Desktop/quantum-flow-pqc-platform/docker-compose.yml) (Add `staging_data` volume mount under `api` and `worker`, declare top-level named volume)
-2. [`pyproject.toml`](file:///d:/Desktop/quantum-flow-pqc-platform/pyproject.toml) (Add `"jsonschema>=4.21.0,<5.0.0"` to dev optional dependencies)
-3. [`requirements-dev.lock`](file:///d:/Desktop/quantum-flow-pqc-platform/requirements-dev.lock) (Add pinned lockfile entries for `jsonschema==4.22.0` and dependencies)
-4. [`services/api/app/core/config.py`](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/core/config.py) (Add `staging_dir: str = "./staging_data"` to `Settings`)
-5. [`services/worker/app/worker.py`](file:///d:/Desktop/quantum-flow-pqc-platform/services/worker/app/worker.py) (Integrate staging directory path, archive consumption, retry preservation, terminal cleanup, and hourly exact-tenant database-authoritative advisory-locked GC)
-6. [`services/api/app/main.py`](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/main.py) (CORS `expose_headers=["Content-Disposition"]`)
-7. [`services/api/app/api/v1/endpoints/assessments.py`](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/api/v1/endpoints/assessments.py) (Add report streaming routes & stage-upload route)
-8. [`services/api/app/schemas/assessment.py`](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/schemas/assessment.py) (Add stage upload request/response schemas)
-9. [`packages/reports/exporter.py`](file:///d:/Desktop/quantum-flow-pqc-platform/packages/reports/exporter.py) (Add assessment-level CycloneDX with visible diagnostics, CRLF CSV with formula mitigation, and Markdown exporters)
-10. [`apps/web/src/services/api.ts`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/services/api.ts) (Add authenticated download function and assessment API methods)
-11. [`apps/web/src/types/index.ts`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/types/index.ts) (Add assessment TypeScript interfaces)
-12. [`apps/web/src/components/Sidebar.tsx`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/components/Sidebar.tsx) (Activate Plan/Assessments sidebar navigation item)
-13. [`apps/web/src/app/App.tsx`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/app/App.tsx) (Mount AssessmentManagement view)
+1. [`docker-compose.yml`](file:///d:/Desktop/quant-probe/docker-compose.yml) (Add `staging_data` volume mount under `api` and `worker`, declare top-level named volume)
+2. [`pyproject.toml`](file:///d:/Desktop/quant-probe/pyproject.toml) (Add `"jsonschema>=4.21.0,<5.0.0"` to dev optional dependencies)
+3. [`requirements-dev.lock`](file:///d:/Desktop/quant-probe/requirements-dev.lock) (Add pinned lockfile entries for `jsonschema==4.22.0` and dependencies)
+4. [`services/api/app/core/config.py`](file:///d:/Desktop/quant-probe/services/api/app/core/config.py) (Add `staging_dir: str = "./staging_data"` to `Settings`)
+5. [`services/worker/app/worker.py`](file:///d:/Desktop/quant-probe/services/worker/app/worker.py) (Integrate staging directory path, archive consumption, retry preservation, terminal cleanup, and hourly exact-tenant database-authoritative advisory-locked GC)
+6. [`services/api/app/main.py`](file:///d:/Desktop/quant-probe/services/api/app/main.py) (CORS `expose_headers=["Content-Disposition"]`)
+7. [`services/api/app/api/v1/endpoints/assessments.py`](file:///d:/Desktop/quant-probe/services/api/app/api/v1/endpoints/assessments.py) (Add report streaming routes & stage-upload route)
+8. [`services/api/app/schemas/assessment.py`](file:///d:/Desktop/quant-probe/services/api/app/schemas/assessment.py) (Add stage upload request/response schemas)
+9. [`packages/reports/exporter.py`](file:///d:/Desktop/quant-probe/packages/reports/exporter.py) (Add assessment-level CycloneDX with visible diagnostics, CRLF CSV with formula mitigation, and Markdown exporters)
+10. [`apps/web/src/services/api.ts`](file:///d:/Desktop/quant-probe/apps/web/src/services/api.ts) (Add authenticated download function and assessment API methods)
+11. [`apps/web/src/types/index.ts`](file:///d:/Desktop/quant-probe/apps/web/src/types/index.ts) (Add assessment TypeScript interfaces)
+12. [`apps/web/src/components/Sidebar.tsx`](file:///d:/Desktop/quant-probe/apps/web/src/components/Sidebar.tsx) (Activate Plan/Assessments sidebar navigation item)
+13. [`apps/web/src/app/App.tsx`](file:///d:/Desktop/quant-probe/apps/web/src/app/App.tsx) (Mount AssessmentManagement view)
 
 ---
 
@@ -863,7 +863,7 @@ flowchart LR
 | **Expiry & Filesystem Safety Invariants** | **P1** | Section 4.4 defines `metadata.json` expiry as a candidate hint only. Missing/corrupt metadata triggers `stat.st_mtime` checks; directories modified within 4 hours are preserved. Unreferenced directories older than 4 hours require exact tenant validation, directory name regex checks (`^upl_[0-9a-f]{32}$`), path confinement checks, and symlink traversal rejection before purging. Deletion `OSError`s are caught and deferred to the next tick. Undecidable directories are always preserved. |
 | **Crash-Resilient GC & Authoritative DB Token Ownership** | **P1** | Section 4 establishes PostgreSQL as the authoritative truth for upload token ownership. GC acquires `pg_try_advisory_xact_lock` to coordinate with assessment creation. GC performs exact tenant-scoped query on `target_snapshot`; preserves archives for active assessments regardless of stale `metadata.json`, and reconciles metadata after API crashes. Workers also lazily reconcile metadata upon job execution. Zero migrations required. |
 | **Idempotency Terminology Alignment** | **P1** | Section 5 uses strict standardized terminology: Semantic duplicate-assessment protection (`scope_hash`), Frontend duplicate-submit protection (UI disabled state), and Full application-level HTTP idempotency-key support (formally deferred post-Sprint 3). |
-| **Dependency Lockfile** | **P1** | Section 16 includes [`requirements-dev.lock`](file:///d:/Desktop/quantum-flow-pqc-platform/requirements-dev.lock) alongside `pyproject.toml` in the implementation file inventory, preserving exact dependency pinning and reproducible installation. |
+| **Dependency Lockfile** | **P1** | Section 16 includes [`requirements-dev.lock`](file:///d:/Desktop/quant-probe/requirements-dev.lock) alongside `pyproject.toml` in the implementation file inventory, preserving exact dependency pinning and reproducible installation. |
 | **Upload Token Concurrency** | **P1** | Section 4 specifies PostgreSQL Transaction-Scoped Advisory Locks (`pg_try_advisory_xact_lock`) derived from token hash combined with checking existing token bindings in `target_snapshot`. Rejects concurrent claims with `409 Conflict`. Automatically releases on rollback or crash. Workers read-only access without locks. Requires zero migrations. |
 | **Reconciled File Inventory** | **P1** | Section 16 enumerates all 13 existing modified files, 16 new implementation files (5 backend tests + 11 frontend files), and 2 documentation files. Zero implicit files remain. |
 | **Archive Extraction Limits** | **P1** | Section 7 restores all Sprint 2 limits: 20MB compressed upload ceiling, 200MB uncompressed expanded ceiling, 500 files limit, 10MB single file ceiling, ZipSlip rejection, symlink/hardlink rejection, nested archive rejection, private key sniffing and exclusion, and immediate atomic scratch cleanup. |

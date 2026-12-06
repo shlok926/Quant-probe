@@ -1,4 +1,4 @@
-# Quantum Flow — Sprint 3 Step 3 Final Acceptance Audit
+# Quant-Probe — Sprint 3 Step 3 Final Acceptance Audit
 ## Enterprise Assessment REST API, Autonomous Worker Lifecycle, Concurrency & Tenant Isolation Audit
 
 **Document ID:** QFT-SPRINT-003-AUDIT-03  

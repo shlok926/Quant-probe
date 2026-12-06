@@ -1,10 +1,10 @@
-# Quantum Flow Engineering Coding Standards
+# Quant-Probe Engineering Coding Standards
 
 ## 1. Introduction & Core Philosophy
 
-This document defines the official engineering standards, design conventions, and quality gates for the **Quantum Flow Technologies PQC Discovery & Risk Assessment Platform**.
+This document defines the official engineering standards, design conventions, and quality gates for the **Quant-Probe PQC Discovery & Risk Assessment Platform**.
 
-As an enterprise cryptographic security product, Quantum Flow demands high code clarity, absolute determinism, strict type safety, defensive error handling, and robust security controls. Code must be written not just to function, but to be auditable, maintainable, and verifiable.
+As an enterprise cryptographic security product, Quant-Probe demands high code clarity, absolute determinism, strict type safety, defensive error handling, and robust security controls. Code must be written not just to function, but to be auditable, maintainable, and verifiable.
 
 ---
 
@@ -130,12 +130,12 @@ def process_observations(
 ## 7. Error Handling & Exception Discipline
 
 - **Never Swallow Exceptions:** Never use bare `except:` or `except Exception: pass`. Catch specific exceptions and re-raise or wrap with contextual metadata.
-- **Domain Exceptions:** Define explicit domain exception hierarchies inheriting from a base `QuantumFlowException`:
+- **Domain Exceptions:** Define explicit domain exception hierarchies inheriting from a base `QuantProbeException`:
   ```python
-  class QuantumFlowException(Exception):
+  class QuantProbeException(Exception):
       """Base exception for platform domain errors."""
 
-  class ScopeViolationError(QuantumFlowException):
+  class ScopeViolationError(QuantProbeException):
       """Raised when a target IP falls outside authorized scan boundaries."""
   ```
 - **HTTP Error Translation:** Catch domain exceptions in global FastAPI exception handlers and map them to consistent RFC 7807 Problem Details or standardized JSON error envelopes.

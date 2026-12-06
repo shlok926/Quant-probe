@@ -13,7 +13,7 @@
 
 ## 1. Purpose and Scope
 
-This policy governs the classification, handling, storage, retention, export, and destruction of data collected and processed by the **Quantum Flow Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform**.
+This policy governs the classification, handling, storage, retention, export, and destruction of data collected and processed by the **Quant-Probe Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform**.
 
 As an enterprise cybersecurity product, the platform inspects customer network endpoints and builds cryptographic inventories. Maintaining rigorous data hygiene, data minimization, and strict tenant boundaries is essential to maintaining customer trust and regulatory integrity.
 

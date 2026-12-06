@@ -1,4 +1,4 @@
-# Quantum Flow Platform — Master Documentation Index
+# Quant-Probe Platform — Master Documentation Index
 
 **Document ID:** QFT-DOC-INDEX-001  
 **Version:** 1.0  
@@ -10,7 +10,7 @@
 
 ## Overview
 
-Welcome to the centralized documentation library for the **Quantum Flow Technologies Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform**.
+Welcome to the centralized documentation library for the **Quant-Probe Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform**.
 
 This index provides a complete, structured directory of all strategic, architectural, technical, operational, and governance documents across the repository.
 

@@ -1,11 +1,11 @@
-# Quantum Flow — Scanner Expansion, Unified Assessment History & Audit Architecture
+# Quant-Probe — Scanner Expansion, Unified Assessment History & Audit Architecture
 
 **Document ID:** QF-SX-ARCH-001  
 **Version:** 1.1  
 **Status:** Proposed — independent review corrections incorporated; approval still required  
 **Classification:** Confidential — Internal Engineering  
-**Baseline repository:** `quantum-flow-pqc-platform-develop` (uploaded ZIP snapshot; exact Git commit SHA not supplied)  
-**Prepared for:** Quantum Flow Platform Engineering  
+**Baseline repository:** `quant-probe-develop` (uploaded ZIP snapshot; exact Git commit SHA not supplied)  
+**Prepared for:** Quant-Probe Platform Engineering  
 **Document type:** Architecture and implementation design  
 **Supersedes:** Nothing. This is an additive architecture extension and does not replace SAD v1.0, TRD v1.0, Database Design v1.0 or the Threat Model v1.0.
 
@@ -24,7 +24,7 @@
 | Baseline | Uploaded `develop` branch ZIP, snapshot dated 13-Nov-2026 |
 | Owner | Engineering |
 | Reviewers | Technical Lead, CISO, Backend Lead, Platform/DevOps, QA, Product Owner |
-| Approval authority | To be confirmed by Quantum Flow leadership |
+| Approval authority | To be confirmed by Quant-Probe leadership |
 | Related documents | SAD v1.0; TRD v1.0; Database Design v1.0; Threat Model v1.0; Testing Strategy; API Specification; Documentation Governance |
 | Change policy | Update this document and traceability matrix when approved architecture changes |
 
@@ -66,7 +66,7 @@
 
 # 1. Executive summary
 
-Quantum Flow already has a meaningful discovery and assessment foundation: TLS collection, source archive analysis, dependency parsing, assessment orchestration, durable discovery jobs, structured observations, CBOM correlation, risk assessment, report snapshots and frontend assessment views. The next engineering increment should extend these capabilities rather than create parallel scanners or a second assessment-history subsystem.
+Quant-Probe already has a meaningful discovery and assessment foundation: TLS collection, source archive analysis, dependency parsing, assessment orchestration, durable discovery jobs, structured observations, CBOM correlation, risk assessment, report snapshots and frontend assessment views. The next engineering increment should extend these capabilities rather than create parallel scanners or a second assessment-history subsystem.
 
 This architecture defines an additive enterprise-grade design for six connected capabilities:
 
@@ -242,7 +242,7 @@ The codebase is not starting from zero. The highest-value work is architectural 
 
 ## 4.3 Key design decision: Assessment vs DiscoveryJob vs Attempt
 
-- `Assessment` describes *what the user asked Quantum Flow to assess* and owns the final report.
+- `Assessment` describes *what the user asked Quant-Probe to assess* and owns the final report.
 - `DiscoveryJob` describes *one collector work unit* within that assessment.
 - `CollectorExecution` (the DDD attempt-ledger concept) describes *each actual execution attempt* of that work unit.
 

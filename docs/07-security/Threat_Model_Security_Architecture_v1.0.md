@@ -1,4 +1,4 @@
-# QUANTUM FLOW TECHNOLOGIES
+# QUANT-PROBE
 # PQC Discovery & Risk Assessment Platform
 ## Threat Model & Security Architecture Document
 
@@ -8,7 +8,7 @@
 **Status:** Draft — For CISO, CTO and Engineering Review  
 **Classification:** Confidential  
 **Owner:** Engineering / Security Engineering  
-**Approval authority:** Quantum Flow CISO and designated technical owner  
+**Approval authority:** Quant-Probe CISO and designated technical owner  
 **Related documents:** PRD v1.0 Draft; TRD v1.0 Draft; SAD v1.0 Draft; Database Design Document v1.0 Draft; API Specification v1.0 Draft; *PQC Discovery & Migration Platform — Vision & Roadmap*, Version 1.0, October 2026.
 
 > **Document status:** This is a proposed security design and threat assessment. It is not evidence that controls have been implemented, independently tested, certified, or approved. All controls marked MUST/SHOULD are requirements proposed for review. The CISO and system owners must approve the final risk acceptance, scan policy, retention policy and deployment profile.
@@ -17,7 +17,7 @@
 
 # 1. Executive Summary
 
-The Quantum Flow PQC Discovery & Risk Assessment Platform accepts customer-provided targets and repositories, executes discovery collectors, stores cryptographic observations and evidence, correlates observations into a cryptographic bill of materials (CBOM), and produces risk assessments and recommendations. These capabilities create a distinctive security challenge: the platform must inspect untrusted external systems and customer-controlled content while protecting the platform itself and maintaining strict separation between customers.
+The Quant-Probe PQC Discovery & Risk Assessment Platform accepts customer-provided targets and repositories, executes discovery collectors, stores cryptographic observations and evidence, correlates observations into a cryptographic bill of materials (CBOM), and produces risk assessments and recommendations. These capabilities create a distinctive security challenge: the platform must inspect untrusted external systems and customer-controlled content while protecting the platform itself and maintaining strict separation between customers.
 
 The highest-priority security risks are:
 
@@ -117,7 +117,7 @@ flowchart TB
       REPO[Approved Repository / Archive]
     end
 
-    subgraph CONTROL[Quantum Flow Control Plane]
+    subgraph CONTROL[Quant-Probe Control Plane]
       UI[Web UI]
       API[API + Authentication]
       AUTHZ[Tenant RBAC + Authorisation Service]
@@ -302,15 +302,15 @@ Likelihood and impact must be recalibrated against the actual deployment, threat
 
 - Maintain an explicit authorisation record for each customer/project and target scope. It should include authorising organisation/person, proof/reference, permitted hostnames/IP ranges, ports, protocols, collectors, scan intensity, allowed time window/time zone, expiry, emergency contact, stop conditions and restrictions.
 - Treat a user-entered domain as a *request*, not proof of ownership or permission.
-- Require a designated customer owner or approved Quantum Flow reviewer to approve the authorisation record before any external scan.
+- Require a designated customer owner or approved Quant-Probe reviewer to approve the authorisation record before any external scan.
 - Support exact hostname matching and carefully defined wildcard semantics. Wildcards must not implicitly include unrelated registrable domains, lookalike domains or arbitrary subdomains.
 - Bind each scan job to an immutable authorisation ID and authorisation version. Re-check active status, expiry, revocation and exact scope at job creation and immediately before execution.
 - Bind permitted ports, protocols, collector IDs, request rate, concurrency, duration and time windows into the job envelope. Workers must not accept broader client-supplied values.
-- Enforce a kill switch and customer/Quantum Flow stop-contact path. Cancellation must stop new connections and terminate active work within a defined timeout.
+- Enforce a kill switch and customer/Quant-Probe stop-contact path. Cancellation must stop new connections and terminate active work within a defined timeout.
 - Default to one explicitly supplied hostname and a small approved port set. No subnet discovery, port sweep, brute-force enumeration, vulnerability exploitation or credential testing in the discovery MVP.
 - Store scan intent, approver, approval time, policy version, target, DNS result, worker execution and outcome in audit history.
 - Require renewed approval when scope, scan depth, target ownership or collector capability materially changes.
-- For a POC, scan only Quantum Flow-owned lab systems or targets with written permission. Do not use public high-profile domains as test targets merely because they are publicly reachable.
+- For a POC, scan only Quant-Probe-owned lab systems or targets with written permission. Do not use public high-profile domains as test targets merely because they are publicly reachable.
 
 **Acceptance tests:** expired authorisation, revoked authorisation, wrong tenant, wrong subdomain, unapproved port, unapproved collector, out-of-window scan, target changed after approval and user lacking approval permission must all fail closed. Cancellation must be tested under active connection and queued-job conditions.
 
@@ -1027,8 +1027,8 @@ Any approved change to target scope, worker execution model, tenant model, evide
 
 ## Internal source
 
-- Quantum Flow Technologies, *PQC Discovery & Migration Platform — Vision & Roadmap*, Version 1.0, October 2026. Security principles and scanner architecture are the primary product-specific source.
-- Quantum Flow Technologies, PRD v1.0 Draft; TRD v1.0 Draft; SAD v1.0 Draft; Database Design Document v1.0 Draft; API Specification v1.0 Draft.
+- Quant-Probe, *PQC Discovery & Migration Platform — Vision & Roadmap*, Version 1.0, October 2026. Security principles and scanner architecture are the primary product-specific source.
+- Quant-Probe, PRD v1.0 Draft; TRD v1.0 Draft; SAD v1.0 Draft; Database Design Document v1.0 Draft; API Specification v1.0 Draft.
 
 ## External security references for engineering validation
 

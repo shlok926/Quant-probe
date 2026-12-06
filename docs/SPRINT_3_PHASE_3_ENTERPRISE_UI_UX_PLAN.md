@@ -1,4 +1,4 @@
-# Quantum Flow — Enterprise UI/UX Phase 3 Implementation Plan
+# Quant-Probe — Enterprise UI/UX Phase 3 Implementation Plan
 ## Design System, Information Architecture & Frontend Engineering Specification
 
 **Document ID:** `QFT-SPRINT-003-STEP-4-PHASE-3-PLAN-REV1.0`  
@@ -13,7 +13,7 @@
 ## 1. Executive Summary & Design Philosophy
 
 ### 1.1 Objective
-Quantum Flow is transforming into an original, premium enterprise cybersecurity platform for post-quantum cryptographic discovery and risk intelligence. Using the visual poise, clarity, and information hierarchy of KavachQ as an aesthetic benchmark, Quantum Flow establishes its own bespoke design system, product identity, and architectural contracts.
+Quant-Probe is transforming into an original, premium enterprise cybersecurity platform for post-quantum cryptographic discovery and risk intelligence. Using the visual poise, clarity, and information hierarchy of KavachQ as an aesthetic benchmark, Quant-Probe establishes its own bespoke design system, product identity, and architectural contracts.
 
 The application serves two primary enterprise personas:
 1. **Executive Stakeholders (CISO, Security Leadership, Risk & Compliance Officers, Board Auditors):** Require immediate, high-level posture summaries, Quantum Vulnerability Index (QVI) aggregates, regulatory compliance roadmaps, and verifiable audit evidence.
@@ -24,7 +24,7 @@ The platform guides the enterprise through the complete cryptographic transition
 $$\textbf{Discover} \longrightarrow \textbf{Inventory (CBOM)} \longrightarrow \textbf{Assess (QVI)} \longrightarrow \textbf{Prioritise} \longrightarrow \textbf{Plan (Migration)} \longrightarrow \textbf{Report (Audit Verified)}$$
 
 ### 1.3 Key Architectural Invariants Preserved
-This UI/UX specification strictly honors all existing Quantum Flow engineering contracts:
+This UI/UX specification strictly honors all existing Quant-Probe engineering contracts:
 - **Zero Schema or Methodology Alterations:** Methodology v1.0 (QVI 0–1000 mathematical engine, 5 risk dimensions: Algorithm, Key Length, Purpose, Environment, Migration Complexity) is untouched.
 - **Zero API Contract Inventions:** Frontend TypeScript interfaces map directly to backend Pydantic models from FastAPI and `packages/scanner/`, `packages/risk/`, and `packages/reports/`.
 - **Strict Evidence Transparency:** In conformity with high-assurance security principles, the UI strictly distinguishes:
@@ -36,7 +36,7 @@ This UI/UX specification strictly honors all existing Quantum Flow engineering c
 
 ---
 
-## 2. Quantum Flow Design System & Visual Tokens
+## 2. Quant-Probe Design System & Visual Tokens
 
 The design direction pairs an editorial, high-trust aesthetic with modern cybersecurity dashboard precision. It uses warm, organic off-white/ivory canvas backgrounds, deep navy text and navigation, and muted forest/olive-green accents.
 
@@ -137,7 +137,7 @@ The design direction pairs an editorial, high-trust aesthetic with modern cybers
 ## 3. Application Navigation & Information Architecture
 
 ### 3.1 Dual-Audience Navigation Model
-Quantum Flow provides a unified header with persona perspective toggling:
+Quant-Probe provides a unified header with persona perspective toggling:
 - **Executive Mode:** Prioritizes aggregate risk charts, financial/exposure prioritization, compliance matrices (NIST IR 8547, CNSA 2.0, BSI TR-02102), and verifiable PDF/Markdown export.
 - **Engineering Mode:** Surfaces raw CBOM component graphs, AST source finding snippets, handshake telemetry, cipher parameter breakdowns, and CLI discovery jobs.
 
@@ -310,7 +310,7 @@ flowchart TD
 
 ## 5. Assessment Results UX: Scope & Evidence Boundaries
 
-In accordance with the KavachQ benchmark analysis, high-assurance security tools must be scrupulously honest about scanner visibility boundaries. Quantum Flow enforces an explicit **"Scope & Evidence Boundaries"** architecture on every assessment result view:
+In accordance with the KavachQ benchmark analysis, high-assurance security tools must be scrupulously honest about scanner visibility boundaries. Quant-Probe enforces an explicit **"Scope & Evidence Boundaries"** architecture on every assessment result view:
 
 ```mermaid
 flowchart TD
@@ -370,14 +370,14 @@ Every Assessment Detail and Report view displays a prominent, collapsible **"Ass
 
 | Existing Component | Current Role | Phase 3 Plan | Enhancements Required |
 |:---|:---|:---|:---|
-| [`Header.tsx`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/components/Header.tsx) | App Header | **Reuse & Elevate** | Apply warm ivory/navy palette, add tenant selector, quick scan trigger, and active environment pill. |
-| [`Sidebar.tsx`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/components/Sidebar.tsx) | Navigation | **Reuse & Expand** | Update 12-module navigation items, active tab indicators, and clean icon hierarchy. |
-| [`Footer.tsx`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/components/Footer.tsx) | App Footer | **Reuse & Refine** | Standardize styling, display API connection status, version tag, and documentation links. |
-| [`HealthWidget.tsx`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/features/health/HealthWidget.tsx) | System Health | **Reuse As-Is** | Embed inside Settings and Overview Dashboard. |
-| [`TargetManagement.tsx`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/features/targets/TargetManagement.tsx) | Target CRUD | **Reuse & Embed** | Re-surface inside Step 1 of New Assessment Wizard and Target Inventory. |
-| [`AssetExplorer.tsx`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/features/cbom/AssetExplorer.tsx) | CBOM Assets | **Reuse & Elevate** | Enhance with quantum readiness filter, drawer detail view, and algorithm search. |
-| [`RiskDashboard.tsx`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/features/risk/RiskDashboard.tsx) | QVI Scores | **Reuse & Elevate** | Enhance with Method v1.0 5-dimension radar/bar chart, HNDL threat segmentation. |
-| [`SourceUpload.tsx`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/features/discovery/SourceUpload.tsx) | Raw Source | **Refactor into Wizard** | Upgrade from raw upload to Phase 2 `/stage-upload` with upload token and quota tracking. |
+| [`Header.tsx`](file:///d:/Desktop/quant-probe/apps/web/src/components/Header.tsx) | App Header | **Reuse & Elevate** | Apply warm ivory/navy palette, add tenant selector, quick scan trigger, and active environment pill. |
+| [`Sidebar.tsx`](file:///d:/Desktop/quant-probe/apps/web/src/components/Sidebar.tsx) | Navigation | **Reuse & Expand** | Update 12-module navigation items, active tab indicators, and clean icon hierarchy. |
+| [`Footer.tsx`](file:///d:/Desktop/quant-probe/apps/web/src/components/Footer.tsx) | App Footer | **Reuse & Refine** | Standardize styling, display API connection status, version tag, and documentation links. |
+| [`HealthWidget.tsx`](file:///d:/Desktop/quant-probe/apps/web/src/features/health/HealthWidget.tsx) | System Health | **Reuse As-Is** | Embed inside Settings and Overview Dashboard. |
+| [`TargetManagement.tsx`](file:///d:/Desktop/quant-probe/apps/web/src/features/targets/TargetManagement.tsx) | Target CRUD | **Reuse & Embed** | Re-surface inside Step 1 of New Assessment Wizard and Target Inventory. |
+| [`AssetExplorer.tsx`](file:///d:/Desktop/quant-probe/apps/web/src/features/cbom/AssetExplorer.tsx) | CBOM Assets | **Reuse & Elevate** | Enhance with quantum readiness filter, drawer detail view, and algorithm search. |
+| [`RiskDashboard.tsx`](file:///d:/Desktop/quant-probe/apps/web/src/features/risk/RiskDashboard.tsx) | QVI Scores | **Reuse & Elevate** | Enhance with Method v1.0 5-dimension radar/bar chart, HNDL threat segmentation. |
+| [`SourceUpload.tsx`](file:///d:/Desktop/quant-probe/apps/web/src/features/discovery/SourceUpload.tsx) | Raw Source | **Refactor into Wizard** | Upgrade from raw upload to Phase 2 `/stage-upload` with upload token and quota tracking. |
 
 ### 6.2 New Components to Create
 

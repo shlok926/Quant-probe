@@ -1,4 +1,4 @@
-# Quantum Flow PQC Platform — Phase 0: Implementation Preflight and Security Foundation Audit Report
+# Quant-Probe PQC Platform — Phase 0: Implementation Preflight and Security Foundation Audit Report
 
 **Document Reference:** `docs/implementation/PHASE_0_PREFLIGHT_REPORT.md`  
 **Execution Phase:** Phase 0 — Preflight, Architecture Reconciliation, and Security Baseline Audit  
@@ -12,14 +12,14 @@
 
 ## 1. Executive Summary
 
-This report establishes the Phase 0 preflight baseline and security foundation audit for the Quantum Flow Post-Quantum Cryptography (PQC) assessment platform. The objective of this phase is to evaluate the existing codebase, ORM schemas, database migrations, security controls, and API routers against the approved architectural documentation and the proposed expansion roadmap defined in [Scanner_Expansion_Architecture_v1.1.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/Scanner_Expansion_Architecture_v1.1.md).
+This report establishes the Phase 0 preflight baseline and security foundation audit for the Quant-Probe Post-Quantum Cryptography (PQC) assessment platform. The objective of this phase is to evaluate the existing codebase, ORM schemas, database migrations, security controls, and API routers against the approved architectural documentation and the proposed expansion roadmap defined in [Scanner_Expansion_Architecture_v1.1.md](file:///d:/Desktop/quant-probe/docs/Scanner_Expansion_Architecture_v1.1.md).
 
 The codebase exhibits a strong domain-driven architecture for cryptographic assessment, risk calculation, and staged archive processing. However, a critical divergence exists between the architectural specifications and the actual implementation:
 1. **Security Vulnerabilities in Authentication and Tenant Isolation:** The API security layer relies on pseudo-authentication strings (`qf_token_*`, `prod_valid_*`, and unhashed API keys `qf_live_*`) rather than cryptographic signature verification (RS256/ES256), JWKS token validation, or hashed database credential lookups. Untrusted client headers (`X-Tenant-Id`) dictate tenant tenancy, allowing arbitrary tenant impersonation. Furthermore, CORS configuration in `.env` sets `CORS_ORIGINS=*` with `allow_credentials=True`, failing origin validation.
 2. **Missing Relational Multi-Tenancy:** While the database specification mandates a first-class `tenants` table with PostgreSQL Row-Level Security (RLS) across all entities, the current database models lack a `tenants` table and relational `tenant_id` columns on `assessments`, `discovery_jobs`, `targets`, and `observations`.
 3. **Execution Attempt Tracking Gap:** The architecture defines a durable attempt ledger (`collector_executions`), but the current database model overwrites worker attempt metadata on `discovery_jobs` during retries.
 4. **Dual Workflow Coexistence:** Legacy single-target TLS `scans` coexist with the multi-source `assessments` aggregate, necessitating a phased deprecation path.
-5. **Missing Audit Persistence:** The append-only `audit_events` domain model specified in [Database_Design_v1.0.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/03-database/Database_Design_v1.0.md) is not yet implemented in ORM models or database migrations.
+5. **Missing Audit Persistence:** The append-only `audit_events` domain model specified in [Database_Design_v1.0.md](file:///d:/Desktop/quant-probe/docs/03-database/Database_Design_v1.0.md) is not yet implemented in ORM models or database migrations.
 
 No application code or database mutations were made during Phase 0. All recommendations, security gap analyses, architectural reconciliations, and ADRs are documented herein for review and sign-off prior to Phase 1 implementation.
 
@@ -35,13 +35,13 @@ No application code or database mutations were made during Phase 0. All recommen
 
 ### 2.2 Reconciled Architectural Baseline Documents
 The following authoritative documents were inspected and cross-referenced:
-- [Scanner_Expansion_Architecture_v1.1.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/Scanner_Expansion_Architecture_v1.1.md)
-- [SAD_v1.0.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/02-technical-architecture/SAD_v1.0.md)
-- [TRD_v1.0.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/02-technical-architecture/TRD_v1.0.md)
-- [Database_Design_v1.0.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/03-database/Database_Design_v1.0.md)
-- [API_Specification_v1.0.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/04-api/API_Specification_v1.0.md)
-- [Threat_Model_Security_Architecture_v1.0.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/07-security/Threat_Model_Security_Architecture_v1.0.md)
-- [Implementation_Blueprint_v1.0.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/02-technical-architecture/Implementation_Blueprint_v1.0.md)
+- [Scanner_Expansion_Architecture_v1.1.md](file:///d:/Desktop/quant-probe/docs/Scanner_Expansion_Architecture_v1.1.md)
+- [SAD_v1.0.md](file:///d:/Desktop/quant-probe/docs/02-technical-architecture/SAD_v1.0.md)
+- [TRD_v1.0.md](file:///d:/Desktop/quant-probe/docs/02-technical-architecture/TRD_v1.0.md)
+- [Database_Design_v1.0.md](file:///d:/Desktop/quant-probe/docs/03-database/Database_Design_v1.0.md)
+- [API_Specification_v1.0.md](file:///d:/Desktop/quant-probe/docs/04-api/API_Specification_v1.0.md)
+- [Threat_Model_Security_Architecture_v1.0.md](file:///d:/Desktop/quant-probe/docs/07-security/Threat_Model_Security_Architecture_v1.0.md)
+- [Implementation_Blueprint_v1.0.md](file:///d:/Desktop/quant-probe/docs/02-technical-architecture/Implementation_Blueprint_v1.0.md)
 
 ### 2.3 Inspected Implementation Source Files
 - Security & Auth: `services/api/app/core/security.py`, `services/api/app/core/config.py`, `services/api/app/main.py`
@@ -78,8 +78,8 @@ The following authoritative documents were inspected and cross-referenced:
 | **DiscoveryJob Execution & Attempts** | `DiscoveryJob` model has `retry_count`, `max_retries`, `worker_id`, `started_at`, `completed_at`, `error_message`. Retrying mutates existing record. | Overwrites previous attempt execution timing, worker ID, and diagnostic errors. No durable history of failures. | Introduce `collector_executions` table as child entity to `discovery_jobs` to preserve complete attempt ledger (ADR-002). | Medium |
 | **Legacy Scan vs Canonical Assessment** | `Scan` model exists with `/targets/{id}/scans` endpoint. `Assessment` exists with `/assessments` endpoint. | Dual scan abstraction creates confusion regarding source-of-truth for multi-target or hybrid source discovery. | Formally deprecate `Scan` and legacy endpoints. Map single TLS scans into ephemeral single-job `Assessment` workflows (ADR-001). | Medium |
 | **Observation Provenance & Relationships** | `Observation` has direct FK to `scans.id`. Mapped to `Assessment` through `AssessmentObservation` join table. | Observations created via staged upload or non-scan collectors still reference dummy/null `scan_id`. | Add optional `assessment_id` and `collector_execution_id` FK to `Observation`; phase out mandatory `scan_id` (ADR-001). | High |
-| **Collector Executions Domain Ledger** | Documented in [Database_Design_v1.0.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/03-database/Database_Design_v1.0.md) Section 9.1. | Missing ORM model and database migration. | Implement `CollectorExecution` ORM model and Alembic migration linked to `discovery_jobs` (ADR-002). | Medium |
-| **Audit Events Domain Ledger** | Documented in [Database_Design_v1.0.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/03-database/Database_Design_v1.0.md) Section 12.2. | Missing ORM model and database migration. Audit records are currently lost or emitted only to standard logs. | Implement `AuditEvent` ORM model and append-only database table with database-level insert-only grants (ADR-003). | High |
+| **Collector Executions Domain Ledger** | Documented in [Database_Design_v1.0.md](file:///d:/Desktop/quant-probe/docs/03-database/Database_Design_v1.0.md) Section 9.1. | Missing ORM model and database migration. | Implement `CollectorExecution` ORM model and Alembic migration linked to `discovery_jobs` (ADR-002). | Medium |
+| **Audit Events Domain Ledger** | Documented in [Database_Design_v1.0.md](file:///d:/Desktop/quant-probe/docs/03-database/Database_Design_v1.0.md) Section 12.2. | Missing ORM model and database migration. Audit records are currently lost or emitted only to standard logs. | Implement `AuditEvent` ORM model and append-only database table with database-level insert-only grants (ADR-003). | High |
 | **Tenant Ownership & PostgreSQL RLS** | Tenant identifier is passed as string in JSON payload or resolved via `X-Tenant-Id` header. | No `tenants` table. No `tenant_id` columns on core relational tables (`assessments`, `discovery_jobs`, `targets`, `observations`). No RLS policies active. | Create `tenants` table, add `tenant_id` foreign keys to all tenant-scoped tables, and configure PostgreSQL RLS policies (ADR-005). | Critical |
 | **Cryptographic Authentication** | `security.py` checks string prefixes (`qf_token_*`, `prod_valid_*`, `qf_live_*`). | Pseudo-authentication lacks digital signature verification (RS256/ES256), JWKS token validation, expiry checks, and secure API key hashing. | Implement JWT verification using PyJWT/JWKS with issuer, audience, and expiration verification. Implement PBKDF2/Argon2 API key hashing (ADR-004). | Critical |
 | **Report Snapshot Integrity** | `AssessmentReportService` generates JSON snapshot, computes SHA-256 hash, and verifies integrity. | Integrity verification is implemented, but snapshot storage is local disk without cryptographic signing or remote object storage segregation. | Maintain SHA-256 hash validation; add Ed25519 digital signature of report snapshots and S3/MinIO bucket tenant partitioning. | Medium |
@@ -91,7 +91,7 @@ The following authoritative documents were inspected and cross-referenced:
 
 ## 4. Security Findings Summary
 
-Detailed vulnerability disclosures, exploitability analyses, reproductions, and remediations are documented in [SECURITY_GAP_REGISTER.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/implementation/SECURITY_GAP_REGISTER.md). The findings are summarized below:
+Detailed vulnerability disclosures, exploitability analyses, reproductions, and remediations are documented in [SECURITY_GAP_REGISTER.md](file:///d:/Desktop/quant-probe/docs/implementation/SECURITY_GAP_REGISTER.md). The findings are summarized below:
 
 - **SEC-001 (Critical): Insecure Pseudo-Authentication and Prefix Matching.**  
   *Location:* `services/api/app/core/security.py:get_current_identity`  
@@ -144,7 +144,7 @@ Detailed vulnerability disclosures, exploitability analyses, reproductions, and 
    - `error_details`: JSONB
    - `created_at`: Timestamp
 4. **Authoritative Audit Events:**
-   *Resolution:* Create `audit_events` table conforming to [Database_Design_v1.0.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/03-database/Database_Design_v1.0.md) Section 12.2:
+   *Resolution:* Create `audit_events` table conforming to [Database_Design_v1.0.md](file:///d:/Desktop/quant-probe/docs/03-database/Database_Design_v1.0.md) Section 12.2:
    - `id`: UUID Primary Key
    - `tenant_id`: UUID Foreign Key (nullable for platform-level actions)
    - `actor_user_id`: UUID (nullable)

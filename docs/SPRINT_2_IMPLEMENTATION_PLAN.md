@@ -1,4 +1,4 @@
-# Quantum Flow Technologies — Sprint 2 Implementation Plan
+# Quant-Probe — Sprint 2 Implementation Plan
 ## Cryptographic Discovery & Risk Intelligence
 
 **Document ID:** QFT-SPRINT-002-PLAN  
@@ -6,7 +6,7 @@
 **Status:** Approved for Implementation  
 **Date:** 2026-11-02  
 **Target Milestone:** Sprint 2 (Days 31–45)  
-**Repository:** `quantum-flow-pqc-platform`
+**Repository:** `quant-probe`
 
 ---
 

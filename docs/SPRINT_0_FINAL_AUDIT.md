@@ -1,7 +1,7 @@
 # Sprint 0 — Final Engineering Audit & Pre-Commit Quality Report
 
-> **Repository:** `quantum-flow-pqc-platform`  
-> **Product:** Quantum Flow Technologies — Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform  
+> **Repository:** `quant-probe`  
+> **Product:** Quant-Probe — Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform  
 > **Milestone:** Sprint 0 — Engineering Foundation Final Audit  
 > **Audit Date:** November 2026  
 > **Status:** **AUDIT COMPLETE — ALL QUALITY GATES PASSED**

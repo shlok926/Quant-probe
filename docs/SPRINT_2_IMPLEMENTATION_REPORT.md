@@ -1,8 +1,8 @@
-# Quantum Flow — Sprint 2 Implementation Report
+# Quant-Probe — Sprint 2 Implementation Report
 ## Cryptographic Discovery & Risk Intelligence (Roadmap Days 31–45)
 
-**Platform:** Quantum Flow — Enterprise Post-Quantum Cryptography Discovery & Risk Assessment  
-**Repository:** `quantum-flow-pqc-platform`  
+**Platform:** Quant-Probe — Enterprise Post-Quantum Cryptography Discovery & Risk Assessment  
+**Repository:** `quant-probe`  
 **Date:** 2026-11-02  
 **Sprint Status:** COMPLETED, AUDITED & READY FOR COMMIT APPROVAL  
 
@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary & Objective Alignment
 
-Sprint 2 delivers the core cryptographic discovery, inventory correlation, and explainable quantum risk assessment foundation for the Quantum Flow platform, advancing from the Sprint 1 domain verification and TLS collector foundation.
+Sprint 2 delivers the core cryptographic discovery, inventory correlation, and explainable quantum risk assessment foundation for the Quant-Probe platform, advancing from the Sprint 1 domain verification and TLS collector foundation.
 
 ### Core Capabilities Delivered:
 1. **Durable Discovery Job Execution Engine:**

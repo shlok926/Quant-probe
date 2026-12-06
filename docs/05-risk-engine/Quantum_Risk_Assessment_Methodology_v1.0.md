@@ -1,4 +1,4 @@
-# QUANTUM FLOW TECHNOLOGIES
+# QUANT-PROBE
 # PQC Discovery & Risk Assessment Platform
 ## Quantum Risk Assessment Methodology & Core Engine Design
 
@@ -8,7 +8,7 @@
 **Date:** 02 November 2026  
 **Classification:** Confidential  
 **Owner:** Product / Security Architecture / Engineering  
-**Approval authority:** Quantum Flow CISO and designated technical owner
+**Approval authority:** Quant-Probe CISO and designated technical owner
 
 **Related documents:** PRD v1.0 Draft; TRD v1.0 Draft; SAD v1.0 Draft; Database Design v1.0 Draft; API Specification v1.0 Draft; Threat Model & Security Architecture v1.0 Draft; Network/TLS & Certificate Intelligence Collector Design v1.0 Draft; *PQC Discovery & Migration Platform — Vision & Roadmap*, Version 1.0, October 2026.
 
@@ -16,7 +16,7 @@
 
 ## Document status and important notice
 
-This document defines a proposed, evidence-driven methodology and software design for the Quantum Flow quantum-risk assessment engine. It is not evidence that the engine has been implemented, validated, independently assessed, approved by the CISO, or accepted by customers.
+This document defines a proposed, evidence-driven methodology and software design for the Quant-Probe quantum-risk assessment engine. It is not evidence that the engine has been implemented, validated, independently assessed, approved by the CISO, or accepted by customers.
 
 The product requirements propose a score from 0 to 1000. The PRD and company vision do not define an authoritative formula, factor weights or category thresholds. This document therefore proposes an initial, transparent scoring model for controlled evaluation. The weights and thresholds are **provisional design parameters** and must be calibrated against representative ground-truth cases and approved by the CISO before customer-facing use.
 
@@ -1478,14 +1478,14 @@ An exception does not change the underlying cryptographic fact or silently reduc
 # 24. References
 
 ## Internal source documents
-- Quantum Flow Technologies, *PQC Discovery & Migration Platform — Vision & Roadmap*, Version 1.0, October 2026.
-- Quantum Flow Technologies, Product Requirements Document v1.0 Draft.
-- Quantum Flow Technologies, Technical Requirements Document v1.0 Draft.
-- Quantum Flow Technologies, System Architecture Document v1.0 Draft.
-- Quantum Flow Technologies, Database Design Document v1.0 Draft.
-- Quantum Flow Technologies, API Specification v1.0 Draft.
-- Quantum Flow Technologies, Threat Model & Security Architecture v1.0 Draft.
-- Quantum Flow Technologies, Network/TLS & Certificate Intelligence Collector Design v1.0 Draft.
+- Quant-Probe, *PQC Discovery & Migration Platform — Vision & Roadmap*, Version 1.0, October 2026.
+- Quant-Probe, Product Requirements Document v1.0 Draft.
+- Quant-Probe, Technical Requirements Document v1.0 Draft.
+- Quant-Probe, System Architecture Document v1.0 Draft.
+- Quant-Probe, Database Design Document v1.0 Draft.
+- Quant-Probe, API Specification v1.0 Draft.
+- Quant-Probe, Threat Model & Security Architecture v1.0 Draft.
+- Quant-Probe, Network/TLS & Certificate Intelligence Collector Design v1.0 Draft.
 
 ## Standards and technical references to verify
 - NIST FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM).
@@ -1495,7 +1495,7 @@ An exception does not change the underlying cryptographic fact or silently reduc
 - NIST Post-Quantum Cryptography Project publications and transition guidance.
 - Applicable IETF TLS specifications and current security guidance.
 
-The standards register must verify official versions, status, errata and applicability before rules are activated. No standard reference in this document implies Quantum Flow certification or endorsement.
+The standards register must verify official versions, status, errata and applicability before rules are activated. No standard reference in this document implies Quant-Probe certification or endorsement.
 
 # 25. Approval
 

@@ -1,4 +1,4 @@
-# Quantum Flow — Sprint 3 Implementation Plan
+# Quant-Probe — Sprint 3 Implementation Plan
 ## Scanner MVP, Assessment Workflow & Repeatable Demonstration
 
 **Document ID:** QFT-SPRINT-003-PLAN  
@@ -6,7 +6,7 @@
 **Status:** Submitted for Engineering Review (Phase 0)  
 **Date:** 2026-11-02  
 **Target Milestone:** Sprint 3 (Days 46–60) — Unified Assessment Workflow & Demonstration  
-**Repository:** `quantum-flow-pqc-platform`  
+**Repository:** `quant-probe`  
 **Current Branch:** `main` (Verified Clean; Sprint 2 Committed & Pushed to Remote)  
 
 ---

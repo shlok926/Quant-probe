@@ -125,7 +125,7 @@ sequenceDiagram
 
 ## 6. Live URL Scanning Capability Verification
 
-A critical evaluation of how Quantum Flow handles public URL targets:
+A critical evaluation of how Quant-Probe handles public URL targets:
 
 ### 6.1 Capability Matrix
 
@@ -242,7 +242,7 @@ Investigated staged upload mechanisms across the API, Worker, and filesystem:
   - PostgreSQL advisory lock coordination (`pg_try_advisory_xact_lock`).
   - 5-state database-authoritative ownership classification GC to prevent deleting bound archives during API restarts or crashes.
   - Safe hop-by-hop symlink validation preventing path traversal and Zip Slip.
-- **Docker Compose Status:** `docker-compose.yml` does not currently define the `staging_data` volume or mount it to `/var/lib/quantumflow/staging`.
+- **Docker Compose Status:** `docker-compose.yml` does not currently define the `staging_data` volume or mount it to `/var/lib/quantprobe/staging`.
 
 ---
 
@@ -304,7 +304,7 @@ Evaluation of the 19-step intended operator journey:
 
 | Step # | User Journey Action | Technical Capability | Readiness | Blocking Dependency / Evidence |
 |---|---|---|---|---|
-| 1 | Open Quantum Flow web application | React SPA served via Vite / Nginx | **READY** | `apps/web` builds and runs cleanly. |
+| 1 | Open Quant-Probe web application | React SPA served via Vite / Nginx | **READY** | `apps/web` builds and runs cleanly. |
 | 2 | Access platform dashboard | `DashboardOverview.tsx` loads `/health/live` & `/ready` | **READY** | Health probe widget operational. |
 | 3 | Initiate new assessment workflow | Click "New Assessment" in UI | **BLOCKED** | No button or route mounted in UI. |
 | 4 | Enter or select authorised target domain | Select target from `GET /api/v1/targets` | **PARTIAL** | Target list exists in `TargetManagement.tsx`, but no wizard selector. |

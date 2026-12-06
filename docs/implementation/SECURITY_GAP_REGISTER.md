@@ -1,4 +1,4 @@
-# Quantum Flow PQC Platform — Security Gap Register
+# Quant-Probe PQC Platform — Security Gap Register
 
 **Document Reference:** `docs/implementation/SECURITY_GAP_REGISTER.md`  
 **Phase:** Phase 0 — Security Foundation Audit  
@@ -10,7 +10,7 @@
 
 ## 1. Register Overview
 
-This document provides a comprehensive register of security gaps, architectural vulnerabilities, and configuration flaws identified during the Phase 0 preflight audit of the Quantum Flow PQC platform. Each finding is catalogued with technical root cause analysis, exploitability metrics, reproduction evidence, actionable remediations, required regression tests, and verifiable acceptance criteria.
+This document provides a comprehensive register of security gaps, architectural vulnerabilities, and configuration flaws identified during the Phase 0 preflight audit of the Quant-Probe PQC platform. Each finding is catalogued with technical root cause analysis, exploitability metrics, reproduction evidence, actionable remediations, required regression tests, and verifiable acceptance criteria.
 
 ### Summary of Findings by Severity
 
@@ -36,7 +36,7 @@ This document provides a comprehensive register of security gaps, architectural 
 - **Finding ID:** SEC-001
 - **Severity:** Critical
 - **CVSS v3.1 Score:** 9.8 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`)
-- **Affected File & Function:** [security.py:79-114](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/core/security.py#L79-L114) (`get_current_identity`)
+- **Affected File & Function:** [security.py:79-114](file:///d:/Desktop/quant-probe/services/api/app/core/security.py#L79-L114) (`get_current_identity`)
 - **Technical Explanation:**
   The API authentication dependency `get_current_identity` validates bearer tokens by inspecting string prefixes rather than performing cryptographic signature verification. In development environments (`DEV_ENVIRONMENTS`), any token string starting with `qf_token_` is accepted. If the token contains `admin`, it automatically assigns `is_admin=True` and wildcard permissions `["*"]`. In production (`is_prod=True`), any token starting with `prod_valid_` is accepted without verifying cryptographic integrity, expiration (`exp`), issuer (`iss`), audience (`aud`), or validating against a JSON Web Key Set (JWKS).
   ```python
@@ -78,7 +78,7 @@ This document provides a comprehensive register of security gaps, architectural 
 - **Finding ID:** SEC-002
 - **Severity:** Critical
 - **CVSS v3.1 Score:** 9.8 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`)
-- **Affected File & Function:** [security.py:126-155](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/core/security.py#L126-L155) (`verify_api_key`)
+- **Affected File & Function:** [security.py:126-155](file:///d:/Desktop/quant-probe/services/api/app/core/security.py#L126-L155) (`verify_api_key`)
 - **Technical Explanation:**
   The `verify_api_key` dependency verifies `X-API-Key` headers purely through substring heuristics:
   ```python
@@ -115,7 +115,7 @@ This document provides a comprehensive register of security gaps, architectural 
 - **Finding ID:** SEC-003
 - **Severity:** Critical
 - **CVSS v3.1 Score:** 9.1 (`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N`)
-- **Affected File & Function:** [security.py:95-103](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/core/security.py#L95-L103) (`get_current_identity`)
+- **Affected File & Function:** [security.py:95-103](file:///d:/Desktop/quant-probe/services/api/app/core/security.py#L95-L103) (`get_current_identity`)
 - **Technical Explanation:**
   In production mode, the tenant context is derived from client-controlled headers:
   ```python
@@ -153,10 +153,10 @@ This document provides a comprehensive register of security gaps, architectural 
 - **Finding ID:** SEC-004
 - **Severity:** Critical
 - **CVSS v3.1 Score:** 8.8 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N`)
-- **Affected File & Function:** [main.py:162-168](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/main.py#L162-L168) (`CORSMiddleware`), [config.py:116](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/core/config.py#L116), `.env:CORS_ORIGINS=*`
+- **Affected File & Function:** [main.py:162-168](file:///d:/Desktop/quant-probe/services/api/app/main.py#L162-L168) (`CORSMiddleware`), [config.py:116](file:///d:/Desktop/quant-probe/services/api/app/core/config.py#L116), `.env:CORS_ORIGINS=*`
 - **Technical Explanation:**
   The application environment file `.env` configures `ENVIRONMENT=production` and `CORS_ORIGINS=*`. In `main.py`, `CORSMiddleware` is configured with `allow_origins=settings.cors_origins` and `allow_credentials=True`. When a wildcard origin is combined with `allow_credentials=True`, Starlette dynamically reflects the incoming request's `Origin` header in the `Access-Control-Allow-Origin` response header.
-  This allows any malicious website visited by an authenticated user to perform credentialed AJAX requests against the Quantum Flow API and exfiltrate cryptographic findings, target topology, and assessment reports.
+  This allows any malicious website visited by an authenticated user to perform credentialed AJAX requests against the Quant-Probe API and exfiltrate cryptographic findings, target topology, and assessment reports.
 - **Reproduction / Evidence:**
   Observed during security test execution (`pytest tests/security/test_cors_security.py`):
   ```
@@ -165,7 +165,7 @@ This document provides a comprehensive register of security gaps, architectural 
   ```
 - **Recommended Remediation:**
   1. Add validator in `config.py` that raises a startup validation error if `CORS_ORIGINS` contains `*` while `ENVIRONMENT=production`.
-  2. Set strict, explicit allowed origins in production (e.g., `https://app.quantumflow.internal`).
+  2. Set strict, explicit allowed origins in production (e.g., `https://app.quantprobe.internal`).
   3. When `allow_credentials=True`, enforce that origins are validated against an explicit whitelist.
 - **Required Regression Tests:**
   - `test_cors_disallows_untrusted_origin`
@@ -181,7 +181,7 @@ This document provides a comprehensive register of security gaps, architectural 
 - **Finding ID:** SEC-005
 - **Severity:** High
 - **CVSS v3.1 Score:** 8.5 (`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N`)
-- **Affected File & Function:** [assessment.py](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/db/models/assessment.py), [discovery_job.py](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/db/models/discovery_job.py), [target.py](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/db/models/target.py), [observation.py](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/db/models/observation.py)
+- **Affected File & Function:** [assessment.py](file:///d:/Desktop/quant-probe/services/api/app/db/models/assessment.py), [discovery_job.py](file:///d:/Desktop/quant-probe/services/api/app/db/models/discovery_job.py), [target.py](file:///d:/Desktop/quant-probe/services/api/app/db/models/target.py), [observation.py](file:///d:/Desktop/quant-probe/services/api/app/db/models/observation.py)
 - **Technical Explanation:**
   The database schema currently lacks relational multi-tenancy. None of the core entities (`assessments`, `discovery_jobs`, `targets`, `observations`) possess a `tenant_id` foreign key. There is no `tenants` table. Consequently, isolation relies entirely on application-level filtering. A missing `WHERE` clause in any database query results in immediate cross-tenant data exposure. Furthermore, PostgreSQL Row-Level Security (RLS) is not enabled, leaving the database defenseless against query leakage.
 - **Reproduction / Evidence:**
@@ -206,7 +206,7 @@ This document provides a comprehensive register of security gaps, architectural 
 - **Finding ID:** SEC-006
 - **Severity:** High
 - **CVSS v3.1 Score:** 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N`)
-- **Affected File & Function:** [source.py:27-56](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/api/v1/endpoints/source.py#L27-L56) (`upload_source_archive`)
+- **Affected File & Function:** [source.py:27-56](file:///d:/Desktop/quant-probe/services/api/app/api/v1/endpoints/source.py#L27-L56) (`upload_source_archive`)
 - **Technical Explanation:**
   The route `POST /api/v1/source/upload` accepts `.zip` and `.tar.gz` archive uploads and extracts them into temporary directories on the server. Unlike `POST /api/v1/assessments/stage-upload`, which requires `SecurityIdentity` dependency injection, the `/source/upload` endpoint lacks any authentication or authorization dependencies:
   ```python
@@ -242,7 +242,7 @@ This document provides a comprehensive register of security gaps, architectural 
 - **Finding ID:** SEC-007
 - **Severity:** Medium
 - **CVSS v3.1 Score:** 6.5 (`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L`)
-- **Affected File & Function:** [target.py:29](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/db/models/target.py#L29) (`Target.hostname`)
+- **Affected File & Function:** [target.py:29](file:///d:/Desktop/quant-probe/services/api/app/db/models/target.py#L29) (`Target.hostname`)
 - **Technical Explanation:**
   The `Target` model enforces a global unique constraint on `hostname`:
   ```python
@@ -268,7 +268,7 @@ This document provides a comprehensive register of security gaps, architectural 
 - **Finding ID:** SEC-008
 - **Severity:** Medium
 - **CVSS v3.1 Score:** 5.3 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L`)
-- **Affected File & Function:** [discovery_job.py:46-52](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/db/models/discovery_job.py#L46-L52) (`DiscoveryJob`)
+- **Affected File & Function:** [discovery_job.py:46-52](file:///d:/Desktop/quant-probe/services/api/app/db/models/discovery_job.py#L46-L52) (`DiscoveryJob`)
 - **Technical Explanation:**
   The `DiscoveryJob` model stores execution metadata directly on the job record (`worker_id`, `started_at`, `completed_at`, `error_message`, `retry_count`). When a job fails and is retried, the worker overwrites these fields. Diagnostic logs, failure timestamps, and previous worker IDs are permanently lost. In high-concurrency environments, this prevents post-incident forensic analysis and root-cause determination for distributed worker crashes.
 - **Reproduction / Evidence:**
@@ -290,7 +290,7 @@ This document provides a comprehensive register of security gaps, architectural 
 - **CVSS v3.1 Score:** 5.3 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L`)
 - **Affected File & Function:** Entire API layer (`services/api/app/api/v1/endpoints/`)
 - **Technical Explanation:**
-  The architecture specification ([Database_Design_v1.0.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/03-database/Database_Design_v1.0.md) Section 12.2) mandates an append-only `audit_events` ledger for compliance, forensic accountability, and regulatory reporting (SOC 2, ISO 27001). Currently, state modifications (target creation, assessment initiation, report generation) are only emitted to standard stdout/stderr logs. Logs can be lost, rotated out, or suppressed, leaving no immutable database record of administrative actions.
+  The architecture specification ([Database_Design_v1.0.md](file:///d:/Desktop/quant-probe/docs/03-database/Database_Design_v1.0.md) Section 12.2) mandates an append-only `audit_events` ledger for compliance, forensic accountability, and regulatory reporting (SOC 2, ISO 27001). Currently, state modifications (target creation, assessment initiation, report generation) are only emitted to standard stdout/stderr logs. Logs can be lost, rotated out, or suppressed, leaving no immutable database record of administrative actions.
 - **Reproduction / Evidence:**
   Perform an assessment execution. Inspect the database. No records exist tracking which user initiated the action, their source IP, or the target scope.
 - **Recommended Remediation:**
@@ -311,7 +311,7 @@ This document provides a comprehensive register of security gaps, architectural 
 - **Finding ID:** SEC-010
 - **Severity:** Low
 - **CVSS v3.1 Score:** 4.3 (`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L`)
-- **Affected File & Function:** [staged_upload_service.py](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/services/staged_upload_service.py)
+- **Affected File & Function:** [staged_upload_service.py](file:///d:/Desktop/quant-probe/services/api/app/services/staged_upload_service.py)
 - **Technical Explanation:**
   When a user uploads a `.zip` or `.tar.gz` archive for scanning, files are extracted to a local scratch directory (`staged_uploads/<assessment_id>`). If the extraction or subsequent AST analysis terminates abnormally (e.g., worker container OOM kill, unhandled exception), the temporary files remain on disk indefinitely. Repeated failed uploads can exhaust server disk space.
 - **Reproduction / Evidence:**

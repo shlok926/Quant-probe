@@ -2,7 +2,7 @@
 
 ## Overview
 
-This directory contains the security architecture, threat model, safe-scanning controls, and security engineering guidelines for the **Quantum Flow Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform**.
+This directory contains the security architecture, threat model, safe-scanning controls, and security engineering guidelines for the **Quant-Probe Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform**.
 
 As an enterprise platform that discovers cryptographic assets from external endpoints and customer-provided environments, the platform operates in a high-consequence trust environment. It must inspect untrusted external systems and user-provided inputs without introducing vulnerabilities, leaking customer information, or acting as an unauthorized network proxy.
 

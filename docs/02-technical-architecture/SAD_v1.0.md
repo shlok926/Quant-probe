@@ -1,4 +1,4 @@
-# Quantum Flow Technologies
+# Quant-Probe
 # PQC Discovery & Risk Assessment Platform
 ## System Architecture Document (SAD)
 
@@ -6,7 +6,7 @@
 **Version:** 1.0 — Draft  
 **Status:** Proposed architecture for technical review  
 **Date:** 02 November 2026  
-**Owner:** Quantum Flow Technologies — Engineering  
+**Owner:** Quant-Probe — Engineering  
 **Reviewers:** Product Owner, CISO, Technical Lead, Security Engineering  
 **Related documents:** Product Requirements Document (PRD) v1.0 Draft; Technical Requirements Document (TRD) v1.0 Draft; *PQC Platform Vision and Roadmap*, Version 1.0, October 2026
 
@@ -28,7 +28,7 @@ Technology choices and deployment topology in this document are proposals. The e
 
 # 1. Purpose
 
-The purpose of this System Architecture Document is to define the major building blocks, responsibilities, interfaces, data flows, trust boundaries, deployment model, security controls, and architectural decisions for the Quantum Flow PQC Discovery & Risk Assessment Platform.
+The purpose of this System Architecture Document is to define the major building blocks, responsibilities, interfaces, data flows, trust boundaries, deployment model, security controls, and architectural decisions for the Quant-Probe PQC Discovery & Risk Assessment Platform.
 
 The platform is intended to help organisations understand where cryptography is used, determine which assets may be exposed to future quantum threats, prioritise remediation, and eventually plan and govern migration to post-quantum cryptography (PQC).
 
@@ -1105,7 +1105,7 @@ Technology selection does not remove the need to pin versions, review licenses, 
 Proposed monorepo structure:
 
 ```text
-quantum-flow-pqc-platform/
+quant-probe/
 ├── apps/
 │   ├── web/
 │   │   ├── src/

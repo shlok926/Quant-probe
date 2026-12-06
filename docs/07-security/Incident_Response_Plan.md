@@ -13,7 +13,7 @@
 
 ## 1. Purpose and Scope
 
-This document establishes the official **Product Security Incident Response Plan (IRP)** for the **Quantum Flow Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform**.
+This document establishes the official **Product Security Incident Response Plan (IRP)** for the **Quant-Probe Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform**.
 
 The plan defines end-to-end procedures for detecting, triaging, containing, investigating, eradicating, and recovering from security incidents affecting:
 - Platform infrastructure (Control Plane, FastAPI services, Celery workers, Redis, PostgreSQL).
@@ -127,5 +127,5 @@ flowchart LR
 | **Communications Lead** | Manages internal executive updates and external customer notices | `[LEGAL / COMMUNICATIONS LEAD — TO BE CONFIRMED]` |
 
 > **Emergency Security Intake Contact:**  
-> `[DESIGNATED INCIDENT RESPONSE EMAIL — TO BE CONFIRMED: security-incident@quantumflow.example.com]`
+> `[DESIGNATED INCIDENT RESPONSE EMAIL — TO BE CONFIRMED: security-incident@quantprobe.example.com]`
 

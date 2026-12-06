@@ -1,19 +1,19 @@
-# Quantum Flow Technologies — Sprint 1 Implementation Report
+# Quant-Probe — Sprint 1 Implementation Report
 
-**Product:** Quantum Flow — Enterprise Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform  
+**Product:** Quant-Probe — Enterprise Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform  
 **Sprint:** Sprint 1 — Target Management & Bounded TLS Discovery  
 **Date:** 2026-11-02  
 **Status:** COMPLETE & VERIFIED  
-**Repository:** `quantum-flow-pqc-platform`
+**Repository:** `quant-probe`
 
 ---
 
 ## 1. Executive Summary
 
-Sprint 1 delivers the operational discovery foundation of the Quantum Flow platform. Following the successful deployment of the Sprint 0 engineering baseline, Sprint 1 establishes strict target boundary controls, an enterprise-grade SSRF and DNS rebinding mitigation engine, a non-destructive bounded TLS 1.2 / TLS 1.3 handshake collector, and persistent observation ingestion linked to Cryptographic Bill of Materials (CBOM) entities.
+Sprint 1 delivers the operational discovery foundation of the Quant-Probe platform. Following the successful deployment of the Sprint 0 engineering baseline, Sprint 1 establishes strict target boundary controls, an enterprise-grade SSRF and DNS rebinding mitigation engine, a non-destructive bounded TLS 1.2 / TLS 1.3 handshake collector, and persistent observation ingestion linked to Cryptographic Bill of Materials (CBOM) entities.
 
 All four core functional objectives have been implemented and verified:
-1. **QF-001 (High): Target Registration and Management API** — Strict RFC 1034 / RFC 1123 hostname syntax normalisation, mandatory legal authorisation attestation, DNS ownership verification challenges (`quantum-flow-verify=<token>`), state machine enforcement (`pending_verification` -> `verified` -> `disabled`), and full CRUD REST endpoints.
+1. **QF-001 (High): Target Registration and Management API** — Strict RFC 1034 / RFC 1123 hostname syntax normalisation, mandatory legal authorisation attestation, DNS ownership verification challenges (`quant-probe-verify=<token>`), state machine enforcement (`pending_verification` -> `verified` -> `disabled`), and full CRUD REST endpoints.
 2. **QF-002 (Critical): SSRF and DNS Rebinding Safety Engine** — Deny-by-default egress resolution inspecting *every* resolved A/AAAA record, unmasking IPv4-mapped IPv6 representations, rejecting private (RFC 1918), loopback (RFC 1122 / ::1), link-local (RFC 3927), carrier-grade NAT (RFC 6598), ULA (fc00::/7), AWS/GCP cloud metadata (`169.254.169.254`), and benchmarking networks. Destination IP pinning ensures TCP sockets connect only to the pre-validated IP address, eliminating TOCTOU DNS rebinding attack vectors.
 3. **QF-003 (High): Bounded TLS Handshake Collector** — Non-destructive TLS connection restricted strictly to TCP port 443. Connects directly to pinned IPs with strict SNI (`server_hostname`) and certificate verification. Extracts authentic observables: negotiated protocol (`TLSv1.2`, `TLSv1.3`), negotiated cipher suite, ALPN, certificate subject/issuer DNs, serial numbers, validity windows, Subject Alternative Names (SANs), public key algorithms (RSA, ECDSA), key sizes, elliptic curve parameters, and SHA-256 certificate fingerprints. Adheres strictly to the architectural rule: **no fabricated key exchange parameters** (e.g. DHE/ECDHE curve parameters not exposed by standard socket handshakes are never guessed or simulated).
 4. **QF-007 (High): Observation Ingestion and Initial CBOM Schema** — Durable PostgreSQL persistence with Alembic migration `194e02e6b034` creating `targets`, `scans`, and `observations` tables. Raw observation payloads are stored as structured JSONB alongside an immutable cryptographic SHA-256 provenance hash, collector version stamping, and timestamping.
@@ -36,7 +36,7 @@ All four core functional objectives have been implemented and verified:
 |  [ Target Entity (Pending) ] ◄── Valid lowercase ASCII FQDN (No schemes, ports, or raw IPs)       |
 |         │                                                                                         |
 |         ▼                                                                                         |
-|  [ Verification Challenge ]  ──► Generates token `quantum-flow-verify=<uuid>`                     |
+|  [ Verification Challenge ]  ──► Generates token `quant-probe-verify=<uuid>`                     |
 |         │                                                                                         |
 |         ▼ (Target Verified)                                                                       |
 |  [ Trigger Scan API ] ───────► [ SafeDestinationResolver (SSRF Guard) ]                           |
@@ -174,7 +174,7 @@ The frontend application (`apps/web`) has been expanded with a cybersecurity-gra
    - Filterable by lifecycle status (`pending_verification`, `verified`, `disabled`) and environment.
    - Dynamic action buttons: "Scan" (enabled exclusively for verified targets), "Verify" (launches challenge modal), "Evidence" (opens CBOM drawer), and "Disable".
 3. **Verification Challenge Modal:**
-   - Displays required DNS TXT host `_pqc-challenge.<domain>` and verification value `quantum-flow-verify=<token>` with one-click clipboard copy.
+   - Displays required DNS TXT host `_pqc-challenge.<domain>` and verification value `quant-probe-verify=<token>` with one-click clipboard copy.
 4. **Cryptographic TLS Evidence Inspector Drawer:**
    - Visualizes negotiated transport facts (pinned IP, TLS version, cipher suite, ALPN).
    - Visualizes certificate details (algorithm, key length, curve name, validity window, SANs).

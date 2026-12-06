@@ -3,7 +3,7 @@
 ## Status Notice: Verified Source Artifact
 
 - **Document Name:** [`PQC_Platform_Vision_and_Roadmap.pdf`](./PQC_Platform_Vision_and_Roadmap.pdf)
-- **Document Title:** *Securing the World’s Cryptography for the Quantum Era — Building Quantum Flow’s PQC Discovery & Migration Platform: founder’s vision, product strategy and a four-month execution roadmap*
+- **Document Title:** *Securing the World’s Cryptography for the Quantum Era — Building Quant-Probe’s PQC Discovery & Migration Platform: founder’s vision, product strategy and a four-month execution roadmap*
 - **Author:** Nitin M. Jakaty, Founder & CEO
 - **Reference Version:** Version 1.0 (October 2026)
 - **Current Status:** **PRESENT & VERIFIED**
@@ -13,7 +13,7 @@
 
 ### Context & Purpose
 
-This directory contains the foundational executive and strategic documentation of Quantum Flow Technologies:
+This directory contains the foundational executive and strategic documentation of Quant-Probe:
 
 - Strategic vision for enterprise Post-Quantum Cryptography (PQC) readiness.
 - Four-month execution roadmap across cryptographic discovery, inventory (CBOM), risk assessment, migration orchestration, and continuous assurance.

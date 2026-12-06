@@ -1,8 +1,8 @@
-# Quantum Flow Engineering Development Backlog
+# Quant-Probe Engineering Development Backlog
 
 ## 1. Backlog Governance & Conventions
 
-- **Product:** Quantum Flow Technologies — Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform
+- **Product:** Quant-Probe — Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform
 - **Document Status:** Initial Master Engineering Backlog (Sprint 0 through Sprint 7)
 - **Primary Source:** Implementation Blueprint & Repository Setup v1.0
 - **Status Standard:** In accordance with strict engineering integrity rules, **all initial task statuses are set to `NOT STARTED`** until code and verified test suites are committed and merged.

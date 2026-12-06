@@ -1,4 +1,4 @@
-# Quantum Flow — Sprint 3 Step 3 Detailed Implementation Plan (Revised)
+# Quant-Probe — Sprint 3 Step 3 Detailed Implementation Plan (Revised)
 ## Assessment REST APIs, Pydantic Schemas, and Autonomous Worker Architecture
 
 **Document ID:** QFT-SPRINT-003-PLAN-03-REV2  

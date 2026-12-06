@@ -1,4 +1,4 @@
-# Quantum Flow Documentation Governance & Lifecycle Guide
+# Quant-Probe Documentation Governance & Lifecycle Guide
 
 **Status:** Draft — Pending Company Review and Approval  
 **Document ID:** QFT-GOV-DOC-001  
@@ -13,7 +13,7 @@
 
 ## 1. Purpose and Philosophy
 
-Documentation is a **first-class engineering artifact** in Quantum Flow Technologies. 
+Documentation is a **first-class engineering artifact** in Quant-Probe. 
 
 As a cybersecurity platform addressing the post-quantum cryptographic transition, clear, version-controlled, auditable, and accurate documentation is essential. Outdated documentation, broken links, or unverified claims of security compliance introduce operational and legal risks.
 

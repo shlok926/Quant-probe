@@ -13,7 +13,7 @@
 
 ## 1. Purpose and Philosophy
 
-This guide defines the end-to-end **release management lifecycle** for the Quantum Flow Platform. 
+This guide defines the end-to-end **release management lifecycle** for the Quant-Probe Platform. 
 
 As an enterprise cybersecurity product handling cryptographic assessments and network scanning, releases must be predictable, thoroughly tested, auditable, and easily roll-backable. Untested emergency hotfixes or uncoordinated production pushes are strictly prohibited.
 

@@ -2,7 +2,7 @@
 
 ## 1. Introduction
 
-This guide defines the end-to-end engineering lifecycle for contributors to the **Quantum Flow Technologies PQC Discovery & Risk Assessment Platform**. It covers branch management, pull request requirements, automated quality checks, code review expectations, merge strategies, and release discipline.
+This guide defines the end-to-end engineering lifecycle for contributors to the **Quant-Probe PQC Discovery & Risk Assessment Platform**. It covers branch management, pull request requirements, automated quality checks, code review expectations, merge strategies, and release discipline.
 
 For a high-level summary of contribution rules, refer to the root [CONTRIBUTING.md](../../CONTRIBUTING.md).
 

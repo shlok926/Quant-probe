@@ -1,4 +1,4 @@
-# QUANTUM FLOW TECHNOLOGIES
+# QUANT-PROBE
 # PQC Discovery & Risk Assessment Platform
 ## CBOM & Cryptographic Asset Correlation Engine Design
 
@@ -8,7 +8,7 @@
 **Date:** 02 November 2026  
 **Classification:** Confidential  
 **Owner:** Product / Engineering / Security Architecture  
-**Approval authority:** Quantum Flow CISO and designated technical owner
+**Approval authority:** Quant-Probe CISO and designated technical owner
 
 **Related documents:** PRD v1.0 Draft; TRD v1.0 Draft; SAD v1.0 Draft; Database Design Document v1.0 Draft; API Specification v1.0 Draft; Threat Model & Security Architecture v1.0 Draft; Network/TLS & Certificate Intelligence Collector Design v1.0 Draft; Quantum Risk Assessment Methodology & Core Engine Design v1.0 Draft; *PQC Discovery & Migration Platform — Vision & Roadmap*, Version 1.0, October 2026.
 
@@ -1236,7 +1236,7 @@ Expected result: one endpoint asset, one or more certificate assets, separate TL
 # 24. References
 
 ## Internal documents
-- Quantum Flow Technologies, *PQC Discovery & Migration Platform — Vision & Roadmap*, Version 1.0, October 2026.
+- Quant-Probe, *PQC Discovery & Migration Platform — Vision & Roadmap*, Version 1.0, October 2026.
 - Product Requirements Document v1.0 Draft.
 - Technical Requirements Document v1.0 Draft.
 - System Architecture Document v1.0 Draft.

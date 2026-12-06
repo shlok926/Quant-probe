@@ -1,4 +1,4 @@
-# Quantum Flow — Sprint 3 Step 4 Implementation Plan (Revision 1.1)
+# Quant-Probe — Sprint 3 Step 4 Implementation Plan (Revision 1.1)
 ## Unified Enterprise Reporting & Frontend Guided Assessment Integration
 
 **Document ID:** QFT-SPRINT-003-STEP-4-PLAN-REV1.1  
@@ -18,7 +18,7 @@ Sprint 3 Steps 1 through 3 delivered an immutable, trigger-protected PostgreSQL 
 
 1. **RFC 4180 Compliant CSV Export:** Exact CRLF (`\r\n`) record delimiters, strict RFC 4180 quoting and escaping, and comprehensive formula injection neutralization (CWE-1236) protecting against leading whitespace, tabs, and control characters.
 2. **Canonical Snapshot Integrity Verification:** Mandatory verification operation computing the canonical RFC 8785 SHA-256 digest of the terminal snapshot and comparing it against `report_snapshot_hash` using constant-time comparison before generating any report format.
-3. **CycloneDX 1.6 CBOM Schema Compliance:** Strict conformity to the official CycloneDX 1.6 CBOM JSON Schema, validating `cryptoProperties`, dependency graphs, deterministic `bom-ref` resolution, and standard `properties` extensions for Quantum Flow-specific attributes.
+3. **CycloneDX 1.6 CBOM Schema Compliance:** Strict conformity to the official CycloneDX 1.6 CBOM JSON Schema, validating `cryptoProperties`, dependency graphs, deterministic `bom-ref` resolution, and standard `properties` extensions for Quant-Probe-specific attributes.
 4. **Complete Source Upload & Staging Lifecycle:** Explicit API contracts for source archives, dependency manifests, and TLS configurations with size ceilings, archive sanitization, tenant isolation, and cleanup lifecycle.
 5. **Authenticated Frontend Downloads:** Secure fetch/Blob streaming architecture passing bearer authorization headers, handling HTTP error responses (401, 404, 409, 500), and managing Blob object URL cleanup.
 6. **Precise Assessment Lifecycle Availability:** Distinct report behaviors for `completed`, `partially_completed`, `cancelled`, and `failed` states, enforcing that absence of evidence is never presented as proof of post-quantum safety.
@@ -94,7 +94,7 @@ Before generating any report export (CycloneDX, CSV, or Markdown), the API layer
 1. **Load Entity:** Retrieve `Assessment` by `assessment_id` ensuring tenant isolation.
 2. **Lifecycle Gate:** If assessment status is `queued` or `running`, raise `HTTP 409 Conflict` ("Reports cannot be generated for active assessments").
 3. **Existence Gate:** If `report_snapshot` is `None` or `report_snapshot_hash` is `None`, raise `HTTP 422 Unprocessable Content` ("Terminal report snapshot is missing").
-4. **Canonical Serialization:** Invoke the existing canonical serializer [`compute_canonical_evidence_sha256(assessment.report_snapshot)`](file:///d:/Desktop/quantum-flow-pqc-platform/packages/scanner/safety/canonical.py#L40) which deterministically sorts JSON keys and formats floats/integers per RFC 8785. **Do not create a secondary canonicalization function.**
+4. **Canonical Serialization:** Invoke the existing canonical serializer [`compute_canonical_evidence_sha256(assessment.report_snapshot)`](file:///d:/Desktop/quant-probe/packages/scanner/safety/canonical.py#L40) which deterministically sorts JSON keys and formats floats/integers per RFC 8785. **Do not create a secondary canonicalization function.**
 5. **Constant-Time Comparison:** Compare the computed SHA-256 digest against `assessment.report_snapshot_hash` using `hmac.compare_digest(computed_hash, stored_hash)`.
 6. **Tamper Rejection:** If `compare_digest` returns `False`:
    - Log critical security alert: `Snapshot hash mismatch on assessment {assessment_id}`.
@@ -176,16 +176,16 @@ The CycloneDX export generates a valid CycloneDX v1.6 document matching the offi
       "components": [
         {
           "type": "application",
-          "author": "Quantum Flow Technologies",
-          "name": "Quantum Flow PQC Discovery & Risk Platform",
+          "author": "Quant-Probe",
+          "name": "Quant-Probe PQC Discovery & Risk Platform",
           "version": "1.0.0"
         }
       ]
     },
     "component": {
       "type": "service",
-      "name": "quantumflow.in",
-      "bom-ref": "target:quantumflow.in"
+      "name": "quantprobe.in",
+      "bom-ref": "target:quantprobe.in"
     }
   },
   "components": [],
@@ -200,13 +200,13 @@ Each cryptographic asset maps to a component with `type: "cryptographic-asset"`.
   ```json
   {
     "type": "cryptographic-asset",
-    "name": "CN=quantumflow.in",
+    "name": "CN=quantprobe.in",
     "bom-ref": "cert:sha256:0123456789abcdef...",
     "cryptoProperties": {
       "assetType": "certificate",
       "certificateProperties": {
-        "subjectName": "CN=quantumflow.in",
-        "issuerName": "CN=QuantumFlow Enterprise CA",
+        "subjectName": "CN=quantprobe.in",
+        "issuerName": "CN=QuantProbe Enterprise CA",
         "notValidBefore": "2026-01-01T00:00:00Z",
         "notValidAfter": "2027-01-01T00:00:00Z",
         "signatureAlgorithmRef": "alg:sha256WithRSAEncryption"
@@ -249,7 +249,7 @@ Each cryptographic asset maps to a component with `type: "cryptographic-asset"`.
   }
   ```
 
-#### 3. Standard `properties` for Quantum Flow Extensions
+#### 3. Standard `properties` for Quant-Probe Extensions
 Custom attributes not defined as standard fields in CycloneDX 1.6 are preserved via the official CycloneDX `properties` array (name-value pairs) rather than inventing invalid schema fields:
 ```json
 "properties": [
@@ -273,7 +273,7 @@ Custom attributes not defined as standard fields in CycloneDX 1.6 are preserved 
 The Executive Markdown summary is structured for technical leadership, audit committees, and security architects:
 
 1. **Title & Document Control:**
-   - Title: `# Quantum Flow — Post-Quantum Cryptographic Assessment Report`
+   - Title: `# Quant-Probe — Post-Quantum Cryptographic Assessment Report`
    - Metadata Block: Assessment ID, Target Hostname, Assessment Status, Date/Time (UTC), Methodology Version, Engine Version.
    - Integrity Seal:
      `> [!NOTE]`  
@@ -406,7 +406,7 @@ export async function downloadAssessmentReport(
 
   // Extract safe filename from Content-Disposition header
   const disposition = response.headers.get("Content-Disposition");
-  let filename = `quantumflow_${format}_${assessmentId}.${format === "cyclonedx" ? "json" : format === "csv" ? "csv" : "md"}`;
+  let filename = `quantprobe_${format}_${assessmentId}.${format === "cyclonedx" ? "json" : format === "csv" ? "csv" : "md"}`;
   if (disposition && disposition.includes("filename=")) {
     const match = disposition.match(/filename=["']?([^"';]+)["']?/);
     if (match && match[1]) {
@@ -437,7 +437,7 @@ Previous drafts erroneously used the phrase "RFC 5737 safe destination IP". RFC 
 
 The documentation, code, and UI will use technically accurate networking and cryptographic terminology:
 1. **Resolved Destination IP:** The public-routable IP address returned by system DNS resolvers for the target FQDN.
-2. **Pinned Destination IP:** The specific IP pinned by [`SafeDestinationResolver`](file:///d:/Desktop/quantum-flow-pqc-platform/packages/scanner/tls/collector.py) to prevent DNS rebinding attacks between eligibility validation and TLS socket connection.
+2. **Pinned Destination IP:** The specific IP pinned by [`SafeDestinationResolver`](file:///d:/Desktop/quant-probe/packages/scanner/tls/collector.py) to prevent DNS rebinding attacks between eligibility validation and TLS socket connection.
 3. **SSRF Guard:** Anti-SSRF enforcement prohibiting socket connections to loopback (`127.0.0.0/8`, `::1`), private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), link-local (`169.254.0.0/16`), and cloud metadata services (`169.254.169.254`).
 4. **SNI & Certificate Chain Evidence:** Extracted peer certificate Subject DN, Issuer DN, validity timestamps, public key algorithm, key length, and signature algorithm.
 5. **Target Ownership Verification:** DNS TXT challenge token verification (`qf-verify=...`) confirming administrative authority to inspect the target domain.
@@ -574,12 +574,12 @@ flowchart LR
 10. `apps/web/src/features/assessments/__tests__/AssessmentComponents.test.tsx`
 
 ### Existing Files Expected to be Modified (6):
-1. [`packages/reports/exporter.py`](file:///d:/Desktop/quantum-flow-pqc-platform/packages/reports/exporter.py) (Add assessment-level CycloneDX, CRLF CSV, and Markdown exporters)
-2. [`services/api/app/api/v1/endpoints/assessments.py`](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/api/v1/endpoints/assessments.py) (Add report streaming routes & stage-upload route)
-3. [`services/api/app/schemas/assessment.py`](file:///d:/Desktop/quantum-flow-pqc-platform/services/api/app/schemas/assessment.py) (Add stage upload response schema)
-4. [`apps/web/src/services/api.ts`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/services/api.ts) (Add authenticated download function and assessment API methods)
-5. [`apps/web/src/types/index.ts`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/types/index.ts) (Add assessment TypeScript interfaces)
-6. [`apps/web/src/app/App.tsx`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/app/App.tsx) and [`Sidebar.tsx`](file:///d:/Desktop/quantum-flow-pqc-platform/apps/web/src/components/Sidebar.tsx) (Mount assessment workflow)
+1. [`packages/reports/exporter.py`](file:///d:/Desktop/quant-probe/packages/reports/exporter.py) (Add assessment-level CycloneDX, CRLF CSV, and Markdown exporters)
+2. [`services/api/app/api/v1/endpoints/assessments.py`](file:///d:/Desktop/quant-probe/services/api/app/api/v1/endpoints/assessments.py) (Add report streaming routes & stage-upload route)
+3. [`services/api/app/schemas/assessment.py`](file:///d:/Desktop/quant-probe/services/api/app/schemas/assessment.py) (Add stage upload response schema)
+4. [`apps/web/src/services/api.ts`](file:///d:/Desktop/quant-probe/apps/web/src/services/api.ts) (Add authenticated download function and assessment API methods)
+5. [`apps/web/src/types/index.ts`](file:///d:/Desktop/quant-probe/apps/web/src/types/index.ts) (Add assessment TypeScript interfaces)
+6. [`apps/web/src/app/App.tsx`](file:///d:/Desktop/quant-probe/apps/web/src/app/App.tsx) and [`Sidebar.tsx`](file:///d:/Desktop/quant-probe/apps/web/src/components/Sidebar.tsx) (Mount assessment workflow)
 
 ---
 
@@ -591,7 +591,7 @@ flowchart LR
 | **Snapshot Verification Undefined** | **P1** | Section 3.1 establishes a mandatory verification algorithm using existing canonical RFC 8785 SHA-256 serializer and `hmac.compare_digest`. Hash mismatch returns HTTP 500 and blocks report generation. Clear distinction made between hash matching and PKI digital signatures. |
 | **Authenticated Downloads** | **P1** | Section 6 defines an authenticated fetch/Blob streaming architecture passing bearer authorization headers, handling HTTP 401/404/409/500, extracting filenames, and revoking Blob URLs. |
 | **Upload/API Contract Missing** | **P1** | Section 5 defines `POST /api/v1/assessments/stage-upload` for archives with 20MB limit, ZipSlip rejection, private key sniffing, tenant isolation, and worker unlink cleanup. Direct textarea input for configuration directives. |
-| **CycloneDX Schema Compliance** | **P1** | Section 3.3 specifies compliance with official CycloneDX 1.6 JSON Schema, mapping standard `cryptoProperties`, resolving dependency `bom-ref` links, and placing Quantum Flow extensions in standard `properties`. |
+| **CycloneDX Schema Compliance** | **P1** | Section 3.3 specifies compliance with official CycloneDX 1.6 JSON Schema, mapping standard `cryptoProperties`, resolving dependency `bom-ref` links, and placing Quant-Probe extensions in standard `properties`. |
 | **RFC 5737 Terminology** | **P2** | Section 7 corrects terminology, replacing "RFC 5737 safe IP" with Pinned Destination IP, SSRF Guard, TLS SNI evidence, and DNS challenge token verification. |
 | **Terminal Assessment States** | **P2** | Section 4 provides an exhaustive state-by-state matrix for `queued`, `running`, `completed`, `partially_completed`, `cancelled`, and `failed`. Mandates that missing evidence is never presented as proof of safety. |
 | **Frontend Polling & Resilience** | **P2** | Section 8.2 defines `useAssessmentProgress` with unmount cleanup, terminal state halting, Page Visibility API pausing, exponential backoff, and duplicate submission prevention. |

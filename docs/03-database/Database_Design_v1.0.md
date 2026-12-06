@@ -1,4 +1,4 @@
-# Quantum Flow Technologies
+# Quant-Probe
 # PQC Discovery & Risk Assessment Platform
 ## Database Design Document (DDD)
 
@@ -6,7 +6,7 @@
 **Version:** 1.0 — Draft  
 **Status:** Proposed database design for technical review  
 **Date:** 02 November 2026  
-**Owner:** Quantum Flow Technologies — Engineering  
+**Owner:** Quant-Probe — Engineering  
 **Reviewers:** CTO / Technical Lead, Backend Lead, CISO, Product Owner  
 **Related documents:** PRD v1.0 Draft; TRD v1.0 Draft; SAD v1.0 Draft; *PQC Platform Vision and Roadmap*, Version 1.0, October 2026
 
@@ -1902,7 +1902,7 @@ Build in increments and review each migration. Do not create every table in one 
 
 # 30. References
 
-This design is aligned to the proposed architecture in the Quantum Flow PQC Discovery & Risk Assessment Platform SAD and the company-provided *PQC Platform Vision and Roadmap*, Version 1.0, October 2026.
+This design is aligned to the proposed architecture in the Quant-Probe PQC Discovery & Risk Assessment Platform SAD and the company-provided *PQC Platform Vision and Roadmap*, Version 1.0, October 2026.
 
 The company's vision identifies discovery, cryptographic asset modelling, CBOM, risk analysis, migration orchestration, policy, integrations, and evidence trail as core platform capabilities. The database design reflects those capabilities through separate evidence, asset, assessment, and governance entities.
 

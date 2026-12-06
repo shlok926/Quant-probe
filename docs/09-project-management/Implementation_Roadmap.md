@@ -1,8 +1,8 @@
-# Quantum Flow Platform Implementation Roadmap
+# Quant-Probe Platform Implementation Roadmap
 
 ## 1. Document Control & Roadmap Context
 
-- **Product:** Quantum Flow Technologies — Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform
+- **Product:** Quant-Probe — Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform
 - **Document Type:** Engineering Delivery Roadmap (Sprint 0 through Sprint 7)
 - **Primary Source:** Implementation Blueprint & Repository Setup v1.0 (Section 21)
 - **Status:** Proposed Engineering Sequence (For Technical Lead, Product Owner & CISO Review)

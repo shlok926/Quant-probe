@@ -2,7 +2,7 @@
 
 ## Overview
 
-This directory contains the **Architecture Decision Records (ADRs)** for the Quantum Flow Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform. 
+This directory contains the **Architecture Decision Records (ADRs)** for the Quant-Probe Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform. 
 
 An Architecture Decision Record captures an important architectural, structural, or governance decision made for the platform, along with its context, considered options, technical rationale, and downstream consequences.
 

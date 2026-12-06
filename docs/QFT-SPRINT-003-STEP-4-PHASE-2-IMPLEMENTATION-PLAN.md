@@ -1,4 +1,4 @@
-# Quantum Flow — Sprint 3 Step 4, Phase 2 Implementation Plan (Revision 2.1)
+# Quant-Probe — Sprint 3 Step 4, Phase 2 Implementation Plan (Revision 2.1)
 ## Secure Staged File Uploads, Lifecycle Management & Enterprise Report Delivery
 
 **Document ID:** QFT-SPRINT-003-STEP-4-PHASE-2-PLAN-REV2.1  
@@ -38,7 +38,7 @@ Phase 1 established the core reporting engine (`packages/reports/exporter.py`), 
 
 ### 2.1 In Scope for Phase 2
 - Configuration parameters `staging_dir` and `scratch_dir` in `services/api/app/core/config.py`.
-- Shared Docker named volume `staging_data` mounted at `/var/lib/quantumflow/staging` in `docker-compose.yml`.
+- Shared Docker named volume `staging_data` mounted at `/var/lib/quantprobe/staging` in `docker-compose.yml`.
 - Pydantic schemas `StagedUploadResponse` and `UploadTokenMetadata` in `services/api/app/schemas/assessment.py`.
 - Pure ASGI request-body size limiting middleware (`RequestBodyLimitMiddleware`) in `services/api/app/main.py`.
 - Endpoint `POST /api/v1/assessments/stage-upload` accepting raw `Request`, acquiring slot advisory lock before `request.form()`, reserving storage quota atomically, streaming to `.part`, and writing metadata.
@@ -77,7 +77,7 @@ flowchart TD
         EP_REP["download_report()<br/>- Snapshot hash verify<br/>- In-memory materialization<br/>- Complete HTTP Response"]
     end
 
-    subgraph SharedFS["Shared Staging Volume (/var/lib/quantumflow/staging)"]
+    subgraph SharedFS["Shared Staging Volume (/var/lib/quantprobe/staging)"]
         DIR_STG["{STAGING_DIR}/{tenant_id}/{upload_token}/<br/>- source_archive.zip (or manifest)<br/>- reservation.json (in-flight)<br/>- metadata.json (bound/staged)"]
     end
 
@@ -131,8 +131,8 @@ flowchart TD
 
 ### 4.1 Single-Host Docker Named Volume (`staging_data`)
 The API and Worker run as distinct operating system processes and execute in isolated container namespaces in production.
-- **Docker Compose Mount:** Both `api` and `worker` services mount the persistent named volume `staging_data` to `/var/lib/quantumflow/staging`.
-- **Environment Configuration:** Both containers define `STAGING_DIR=/var/lib/quantumflow/staging`.
+- **Docker Compose Mount:** Both `api` and `worker` services mount the persistent named volume `staging_data` to `/var/lib/quantprobe/staging`.
+- **Environment Configuration:** Both containers define `STAGING_DIR=/var/lib/quantprobe/staging`.
 - **Local Development Host Alignment:** When executing locally without containers, `settings.staging_dir` defaults to `Path("./staging_data")`. Both environments enforce identical subpath resolution and isolation semantics.
 - **Persistent Failure Record Hosting:** In addition to tenant staging directories, the persistent volume `staging_data` explicitly hosts the worker cleanup failure tracking registry under `{STAGING_DIR}/.cleanup_failures/`. Because `staging_data` is an independent Docker named volume decoupled from container lifecycles, all failure records, attempt counts, and escalation markers survive container restarts, container recreation (`docker compose up -d --force-recreate worker`), and worker image redeployments.
 
@@ -467,12 +467,12 @@ On Windows environments (where `os.supports_dir_fd` is empty and `O_NOFOLLOW` is
 
 ## 11. Secure Scratch Workspace Isolation, Active-Lease GC & Cleanup Recovery
 
-The extraction engine in [`packages/scanner/source/archive.py`](file:///d:/Desktop/quantum-flow-pqc-platform/packages/scanner/source/archive.py) enforces defense-in-depth resource ceilings, active-lease-aware garbage collection, and explicit cleanup failure recovery:
+The extraction engine in [`packages/scanner/source/archive.py`](file:///d:/Desktop/quant-probe/packages/scanner/source/archive.py) enforces defense-in-depth resource ceilings, active-lease-aware garbage collection, and explicit cleanup failure recovery:
 
 ### 11.1 Dedicated Secure Scratch Workspace Design
 When a worker claims an archive discovery job, it creates an isolated, exclusive scratch workspace:
 1. **Trusted Scratch Parent Root:**
-   - Configured via `settings.scratch_dir` with an absolute path (`/var/lib/quantumflow/scratch` or `./scratch`).
+   - Configured via `settings.scratch_dir` with an absolute path (`/var/lib/quantprobe/scratch` or `./scratch`).
    - Verified at worker startup:
      - `st = os.lstat(scratch_root)`
      - `assert not os.path.islink(scratch_root)`
@@ -638,7 +638,7 @@ To provide an absolute, verifiable guarantee that zero filesystem reads or write
    Calling `start_new_session=True` makes the child the leader of a brand new session and process group where `PGID == PID`. Any subprocesses spawned by the scanner (e.g. decompression utilities, CLI parsers) automatically inherit this PGID.
 2. **Anti-Escape Restriction & OS-Level Boundaries:**
    - Scanner tools and child processes are **strictly prohibited from deliberately escaping the managed session or process group** (e.g. via `setsid()`, `setpgid()`, or double-fork daemonization).
-   - For defense-in-depth against arbitrary scripts: in production Linux containers, worker processes execute jobs within dedicated **PID Namespaces (`CLONE_NEWPID`)** or **cgroups v2** (`/sys/fs/cgroup/quantumflow/job_{id}` with `cgroup.kill`). When `cgroup.kill` is written with `1`, the Linux kernel atomically freezes and kills every process inside the cgroup, completely eliminating any possibility of escape via session detachment.
+   - For defense-in-depth against arbitrary scripts: in production Linux containers, worker processes execute jobs within dedicated **PID Namespaces (`CLONE_NEWPID`)** or **cgroups v2** (`/sys/fs/cgroup/quantprobe/job_{id}` with `cgroup.kill`). When `cgroup.kill` is written with `1`, the Linux kernel atomically freezes and kills every process inside the cgroup, completely eliminating any possibility of escape via session detachment.
 3. **Process-Group Termination:** When connection loss or heartbeat failure occurs:
    - Delivers `SIGKILL` to the entire process group:
      `os.killpg(proc.pid, signal.SIGKILL)`
@@ -838,7 +838,7 @@ A raw PID is reusable by the operating system and cannot prove identity if the o
 If descendant termination cannot be verified within the 10-second deadline, the worker captures **multi-factor process identity** and writes a durable quarantine descriptor to `{STAGING_DIR}/.cleanup_failures/{workspace_basename}.quarantine.json`:
 ```json
 {
-  "workspace_path": "/var/lib/quantumflow/scratch/job_9b1deb4d_a1b2c3d4e5f6",
+  "workspace_path": "/var/lib/quantprobe/scratch/job_9b1deb4d_a1b2c3d4e5f6",
   "workspace_basename": "job_9b1deb4d_a1b2c3d4e5f6",
   "job_id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
   "status": "quarantined_child_alive",
@@ -913,9 +913,9 @@ Revision 2.1 enforces **deployment-durable cleanup tracking hosted on the persis
 
 #### 1. Exact Storage Location on Persistent Named Volume (`staging_data`)
 All cleanup failure records are stored strictly **outside** the target workspace directory and placed on the persistent shared storage volume:
-- **Dedicated Storage Root:** `{STAGING_DIR}/.cleanup_failures/` (e.g., `/var/lib/quantumflow/staging/.cleanup_failures/`).
+- **Dedicated Storage Root:** `{STAGING_DIR}/.cleanup_failures/` (e.g., `/var/lib/quantprobe/staging/.cleanup_failures/`).
 - **Persistent Volume Backing:**
-  In `docker-compose.yml`, both `api` and `worker` services mount the persistent named volume `staging_data` to `/var/lib/quantumflow/staging`.
+  In `docker-compose.yml`, both `api` and `worker` services mount the persistent named volume `staging_data` to `/var/lib/quantprobe/staging`.
   Because Docker named volumes are managed independently of container lifecycles, files written to `{STAGING_DIR}/.cleanup_failures/` **survive worker container restarts, stops, container recreations, image updates, and container replacement**.
 - **Initialization & Directory Verification:**
   At worker startup:
@@ -923,7 +923,7 @@ All cleanup failure records are stored strictly **outside** the target workspace
   - `st = os.lstat(staging_dir / ".cleanup_failures")`
   - `assert not os.path.islink(staging_dir / ".cleanup_failures")`
   - `assert stat.S_ISDIR(st.st_mode)`
-  - `assert (st.st_mode & 0o777) == 0o700` (mode `0700` strictly owned by worker user `quantumflow`).
+  - `assert (st.st_mode & 0o777) == 0o700` (mode `0700` strictly owned by worker user `quantprobe`).
 
 #### 2. File Permissions & Tenant Isolation
 - **Permissions:** Directory mode `0700` (`rwx------`) and file mode `0600` (`rw-------`) ensure that only the worker process user can read or write failure records.
@@ -960,7 +960,7 @@ When `shutil.rmtree(workspace)` raises `OSError` in the worker `finally:` block:
    - Record contents:
      ```json
      {
-       "workspace_path": "/var/lib/quantumflow/scratch/job_9b1deb4d_a1b2c3d4e5f6",
+       "workspace_path": "/var/lib/quantprobe/scratch/job_9b1deb4d_a1b2c3d4e5f6",
        "workspace_basename": "job_9b1deb4d_a1b2c3d4e5f6",
        "job_id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
        "tenant_id": "tenant-corp",
@@ -1024,7 +1024,7 @@ Before the GC daemon attempts to retry deleting an entry from `.cleanup_failures
   python -m services.worker.app.worker --list-cleanup-failures
 
   # 2. Inspect raw descriptors on the persistent volume
-  cat /var/lib/quantumflow/staging/.cleanup_failures/*.json
+  cat /var/lib/quantprobe/staging/.cleanup_failures/*.json
 
   # 3. Retry cleanup once underlying file locks or permissions are resolved
   python -m services.worker.app.worker --retry-cleanup-failures
@@ -1051,7 +1051,7 @@ Before the GC daemon attempts to retry deleting an entry from `.cleanup_failures
 
 ## 12. Authenticated Complete HTTP Report Delivery Semantics
 
-An audit of [`packages/reports/exporter.py`](file:///d:/Desktop/quantum-flow-pqc-platform/packages/reports/exporter.py) confirms the exact execution model of the Phase 1 reporting engine:
+An audit of [`packages/reports/exporter.py`](file:///d:/Desktop/quant-probe/packages/reports/exporter.py) confirms the exact execution model of the Phase 1 reporting engine:
 
 ### 12.1 Materialization Audit Finding
 ```python
@@ -1098,7 +1098,7 @@ Rather than using a misleading chunked `StreamingResponse` without `Content-Leng
 | `services/api/app/services/assessment_service.py` | Modify | Add transaction advisory lock token claiming, cross-tenant collision detection, worker lazy metadata reconciliation, isolated scratch creation (`0700`), read-only archive extraction, and terminal cleanup hook. |
 | `packages/scanner/source/archive.py` | Modify | Harden extraction: validate actual decompressed bytes written on disk, enforce `0700` scratch workspace, descriptor-relative writes on POSIX, explicit error logging on cleanup (`.cleanup_failed`), and reject Zip Slip, drive paths, symlinks, and special files. |
 | `services/worker/app/worker.py` | Modify | Implement hourly 5-state database-authoritative Garbage Collection daemon with descriptor-relative (`dir_fd`) POSIX cleanup, safe Windows fallback, active-lease-aware scratch GC, and `.cleanup_failed` orphan retry. |
-| `docker-compose.yml` | Modify | Declare `staging_data` volume and mount at `/var/lib/quantumflow/staging` in `api` and `worker` services. |
+| `docker-compose.yml` | Modify | Declare `staging_data` volume and mount at `/var/lib/quantprobe/staging` in `api` and `worker` services. |
 | `tests/integration/test_staged_upload.py` | **Create** | Integration tests covering staging lifecycle, slot lock acquired before `request.form()`, slot lock held across stream, atomic storage quota reservation, worker extraction, scratch isolation, retry preservation, active-job scratch preservation (>30m), terminal cleanup, 5-state GC, and TOCTOU defense. |
 | `tests/integration/test_assessment_report_api.py` | **Create** | Integration tests covering complete HTTP report delivery, media types, disposition headers, active 409 conflict, 401 auth, and 500 hash tampering rejection. |
 

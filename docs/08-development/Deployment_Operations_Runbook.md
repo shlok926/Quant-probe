@@ -13,7 +13,7 @@
 
 ## 1. Scope & Execution Disclaimer
 
-This document defines the **proposed deployment architecture, operational procedures, service maintenance, and recovery runbooks** for the Quantum Flow Platform across local development, staging, and production tiers.
+This document defines the **proposed deployment architecture, operational procedures, service maintenance, and recovery runbooks** for the Quant-Probe Platform across local development, staging, and production tiers.
 
 > [!WARNING]
 > **Operational Readiness Disclaimer:**  
@@ -116,13 +116,13 @@ All application containers must build from minimal, non-root base images:
 
 ```bash
 # Build FastAPI API container
-docker build -t quantumflow/api:v0.1.0 -f apps/api/Dockerfile .
+docker build -t quantprobe/api:v0.1.0 -f apps/api/Dockerfile .
 
 # Build Worker container
-docker build -t quantumflow/worker:v0.1.0 -f apps/worker/Dockerfile .
+docker build -t quantprobe/worker:v0.1.0 -f apps/worker/Dockerfile .
 
 # Build Web static bundle
-docker build -t quantumflow/web:v0.1.0 -f apps/web/Dockerfile .
+docker build -t quantprobe/web:v0.1.0 -f apps/web/Dockerfile .
 ```
 
 *Security Rule:* Container processes run as unprivileged user `appuser` (UID 10001). Write access to the root filesystem is denied (`read_only_root_filesystem: true`).
@@ -237,7 +237,7 @@ If a deployment exhibits service degradation or data errors:
 | Symptom | Root Cause | Immediate Diagnostic Command | Remedial Action |
 |---|---|---|---|
 | Scan jobs stuck in `SUBMITTED` | Worker process down or disconnected from Redis | `celery -A apps.worker.celery_app status` | Restart Celery worker service; check Redis logs. |
-| API returns HTTP 500 on all endpoints | PostgreSQL database connection pool exhausted | `docker logs quantumflow-api` | Increase pool size or terminate orphaned connections. |
+| API returns HTTP 500 on all endpoints | PostgreSQL database connection pool exhausted | `docker logs quantprobe-api` | Increase pool size or terminate orphaned connections. |
 | Worker logs `ScopeViolationError` | Target validation blocked an internal or loopback IP | Check worker audit log for `target_ip` | Verify whether target hostname resolves to an unauthorized private IP. |
 | Redis memory spikes > 80% | Result backend retaining uncollected task results | `redis-cli info memory` | Enforce task result TTL expiration (default: 24 hours). |
 
@@ -254,5 +254,5 @@ For operational outages, performance degradation, or infrastructure issues, foll
 | **Tier 3** | CISO & System Owner | Security boundary breach, data exposure, disaster recovery | < 60 minutes |
 
 > **Emergency Operations Contact:**  
-> `[DESIGNATED OPERATIONAL ESCALATION CONTACT — TO BE CONFIRMED: ops-alerts@quantumflow.example.com]`
+> `[DESIGNATED OPERATIONAL ESCALATION CONTACT — TO BE CONFIRMED: ops-alerts@quantprobe.example.com]`
 

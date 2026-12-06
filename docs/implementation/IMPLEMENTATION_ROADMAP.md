@@ -1,4 +1,4 @@
-# Quantum Flow PQC Platform — Implementation Roadmap
+# Quant-Probe PQC Platform — Implementation Roadmap
 
 **Document Reference:** `docs/implementation/IMPLEMENTATION_ROADMAP.md`  
 **Phase Baseline:** Phase 0 Preflight Audit Complete  
@@ -9,7 +9,7 @@
 
 ## 1. Roadmap Architecture and Phasing Strategy
 
-This document details the multi-phase implementation roadmap to transition the Quantum Flow PQC platform from its current hybrid prototype state into a hardened, production-grade, multi-tenant enterprise post-quantum cryptographic discovery and compliance platform.
+This document details the multi-phase implementation roadmap to transition the Quant-Probe PQC platform from its current hybrid prototype state into a hardened, production-grade, multi-tenant enterprise post-quantum cryptographic discovery and compliance platform.
 
 The implementation is structured across 6 distinct phases to ensure zero disruption to existing baseline functionality, clean additive database migrations, strict cryptographic verification, and robust multi-tenant data isolation.
 
@@ -73,10 +73,10 @@ The implementation is structured across 6 distinct phases to ensure zero disrupt
 ### Phase 0: Implementation Preflight & Security Foundation Audit
 - **Status:** Completed
 - **Deliverables:**
-  - [PHASE_0_PREFLIGHT_REPORT.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/implementation/PHASE_0_PREFLIGHT_REPORT.md)
-  - [SECURITY_GAP_REGISTER.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/implementation/SECURITY_GAP_REGISTER.md)
-  - [ADR_PROPOSALS.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/implementation/ADR_PROPOSALS.md)
-  - [IMPLEMENTATION_ROADMAP.md](file:///d:/Desktop/quantum-flow-pqc-platform/docs/implementation/IMPLEMENTATION_ROADMAP.md)
+  - [PHASE_0_PREFLIGHT_REPORT.md](file:///d:/Desktop/quant-probe/docs/implementation/PHASE_0_PREFLIGHT_REPORT.md)
+  - [SECURITY_GAP_REGISTER.md](file:///d:/Desktop/quant-probe/docs/implementation/SECURITY_GAP_REGISTER.md)
+  - [ADR_PROPOSALS.md](file:///d:/Desktop/quant-probe/docs/implementation/ADR_PROPOSALS.md)
+  - [IMPLEMENTATION_ROADMAP.md](file:///d:/Desktop/quant-probe/docs/implementation/IMPLEMENTATION_ROADMAP.md)
 - **Key Outcome:** Baseline commit `b4b28194b580717c04ae420564ad8dd0fdac834d` audited. Architecture reconciled. 10 security findings cataloged. Zero application code modified during preflight.
 
 ---

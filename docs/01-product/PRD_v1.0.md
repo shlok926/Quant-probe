@@ -1,4 +1,4 @@
-# QUANTUM FLOW TECHNOLOGIES
+# QUANT-PROBE
 # Product Requirements Document (PRD)
 
 **Product:** PQC Discovery & Migration Platform  
@@ -6,7 +6,7 @@
 **Document Version:** 1.0 — Initial Draft  
 **Status:** Draft — For Product and Technical Review  
 **Classification:** Confidential  
-**Reference:** Quantum Flow Product Vision & Roadmap — October 2026
+**Reference:** Quant-Probe Product Vision & Roadmap — October 2026
 
 ---
 
@@ -14,7 +14,7 @@
 
 ## 1.1 Product Overview
 
-Quantum Flow is building an enterprise-grade Post-Quantum Cryptography (PQC) Discovery & Migration Platform designed to help organisations understand their existing cryptographic infrastructure, identify exposure to future quantum computing threats, prioritise risks and plan migration towards quantum-resistant cryptographic standards.
+Quant-Probe is building an enterprise-grade Post-Quantum Cryptography (PQC) Discovery & Migration Platform designed to help organisations understand their existing cryptographic infrastructure, identify exposure to future quantum computing threats, prioritise risks and plan migration towards quantum-resistant cryptographic standards.
 
 The first major product capability will be the **Enterprise Cryptographic Discovery & Risk Assessment Scanner**.
 
@@ -86,7 +86,7 @@ Organisations face several challenges:
 
 ## 2.2 Problem We Are Solving
 
-Quantum Flow will provide a central platform that discovers cryptographic assets from authorised sources, creates a structured inventory and evaluates their quantum-security exposure.
+Quant-Probe will provide a central platform that discovers cryptographic assets from authorised sources, creates a structured inventory and evaluates their quantum-security exposure.
 
 The platform must answer:
 
@@ -780,7 +780,7 @@ A dashboard alone does not constitute a completed discovery scanner.
 
 # 15. Development Roadmap
 
-The following roadmap is aligned with the four-month direction in the Quantum Flow Vision & Roadmap document. Dates and milestones are targets, subject to technical review and capacity.
+The following roadmap is aligned with the four-month direction in the Quant-Probe Vision & Roadmap document. Dates and milestones are targets, subject to technical review and capacity.
 
 | Period | Target Deliverables |
 |---|---|
@@ -867,7 +867,7 @@ A feature is complete only when:
 
 # 20. Final Product Direction
 
-Quantum Flow's Enterprise Cryptographic Discovery & Risk Assessment Scanner will form the foundation of its broader PQC Discovery & Migration Platform.
+Quant-Probe's Enterprise Cryptographic Discovery & Risk Assessment Scanner will form the foundation of its broader PQC Discovery & Migration Platform.
 
 Its primary differentiator will not be the invention of cryptographic algorithms. It will be the ability to discover cryptographic assets across heterogeneous enterprise environments, connect them through an evidence-backed inventory, prioritise their quantum exposure and guide organisations towards controlled, standards-aligned migration.
 

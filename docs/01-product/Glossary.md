@@ -1,4 +1,4 @@
-# Quantum Flow Platform — Comprehensive Product & Cryptographic Glossary
+# Quant-Probe Platform — Comprehensive Product & Cryptographic Glossary
 
 **Status:** Draft — Pending Company Review and Approval  
 **Document ID:** QFT-PROD-GLOSS-001  
@@ -13,7 +13,7 @@
 
 ## 1. Overview & Purpose
 
-This glossary establishes standard definitions for cryptographic concepts, post-quantum cryptography (PQC) standards, product capabilities, data models, and architectural entities used across Quantum Flow Technologies.
+This glossary establishes standard definitions for cryptographic concepts, post-quantum cryptography (PQC) standards, product capabilities, data models, and architectural entities used across Quant-Probe.
 
 Preserving consistent terminology across engineering, product management, security reviews, and customer documentation is essential to avoiding technical ambiguity.
 

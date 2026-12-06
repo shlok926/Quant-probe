@@ -1,4 +1,4 @@
-# Quantum Flow Technologies
+# Quant-Probe
 # Implementation Blueprint & Repository Setup
 ## Version 1.0 — Draft for Engineering Review
 
@@ -12,7 +12,7 @@
 
 ## 1. Executive Summary
 
-This document defines a proposed implementation approach for the Quantum Flow Technologies PQC Discovery & Risk Assessment Platform. It converts the existing product requirements and design work into an actionable engineering plan covering:
+This document defines a proposed implementation approach for the Quant-Probe PQC Discovery & Risk Assessment Platform. It converts the existing product requirements and design work into an actionable engineering plan covering:
 
 - Repository layout and module boundaries
 - Backend, frontend, worker and database responsibilities
@@ -345,7 +345,7 @@ Example:
 
 ```dotenv
 APP_ENV=local
-APP_NAME=quantum-flow-pqc-platform
+APP_NAME=quant-probe
 API_HOST=0.0.0.0
 API_PORT=8000
 
