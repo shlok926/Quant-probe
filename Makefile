@@ -1,5 +1,5 @@
 # ==============================================================================
-# Quantum Flow Technologies — PQC Platform Makefile
+# Quant-Probe — PQC Platform Makefile
 # Standard development, testing, and lifecycle commands
 # ==============================================================================
 
@@ -12,7 +12,7 @@ PYTHON ?= python
 NPM ?= npm
 
 help: ## Show this help message
-	@echo "Quantum Flow Technologies — Engineering Foundation (Sprint 0)"
+	@echo "Quant-Probe — Engineering Foundation (Sprint 0)"
 	@echo ""
 	@echo "Usage: make [target]"
 	@echo ""

@@ -11,12 +11,12 @@
 
 ## 1. Purpose and Scope
 
-Quantum Flow Technologies is dedicated to providing a safe, professional, respectful, and collaborative environment for all contributors, maintainers, reviewers, and partners. 
+Quant-Probe is dedicated to providing a safe, professional, respectful, and collaborative environment for all contributors, maintainers, reviewers, and partners. 
 
 This Code of Conduct outlines expectations for participant behavior across:
-- The `quantum-flow-pqc-platform` code repository, issue trackers, pull requests, discussions, and code reviews.
+- The `quant-probe` code repository, issue trackers, pull requests, discussions, and code reviews.
 - Project-related communications (electronic mail, messaging channels, design syncs, and architecture reviews).
-- External technical representations of the project where an individual represents Quantum Flow Technologies.
+- External technical representations of the project where an individual represents Quant-Probe.
 
 ---
 
@@ -100,7 +100,7 @@ The following behaviors are strictly prohibited and constitute violations of thi
 If you experience or witness unacceptable behavior, or have safety/conduct concerns regarding project interactions, report the incident immediately:
 
 > **Reporting Contact:**  
-> `[DESIGNATED COMPANY CONTACT — TO BE CONFIRMED: conduct@quantumflow.example.com / HR / Designated Ethics Officer]`  
+> `[DESIGNATED COMPANY CONTACT — TO BE CONFIRMED: conduct@quantprobe.example.com / HR / Designated Ethics Officer]`  
 > *(Note: A formalized corporate contact and encrypted intake channel are pending executive confirmation).*
 
 All reports will be treated with confidentiality, seriousness, and prompt attention.
@@ -130,7 +130,7 @@ Participants found to have violated this Code of Conduct may face tiered consequ
 ## 13. Appeals and Review
 
 Any participant subject to enforcement action may submit a written appeal within 14 calendar days of notification:
-- Appeals must be directed to `[DESIGNATED COMPANY CONTACT — TO BE CONFIRMED: leadership-appeals@quantumflow.example.com]`.
+- Appeals must be directed to `[DESIGNATED COMPANY CONTACT — TO BE CONFIRMED: leadership-appeals@quantprobe.example.com]`.
 - An independent review of the appeal and original findings will be conducted, and a final written determination will be issued.
 
 ---

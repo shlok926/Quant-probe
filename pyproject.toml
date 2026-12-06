@@ -3,14 +3,14 @@ requires = ["setuptools>=69.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "quantum-flow-pqc-platform"
+name = "quant-probe"
 version = "0.1.0"
 description = "Enterprise Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "Proprietary" }
 authors = [
-    { name = "Quantum Flow Technologies", email = "engineering@quantumflow.example.com" }
+    { name = "Quant-Probe", email = "engineering@quantprobe.example.com" }
 ]
 keywords = ["pqc", "cryptography", "cbom", "quantum-risk", "security-scanner"]
 classifiers = [

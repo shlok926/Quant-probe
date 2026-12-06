@@ -1,6 +1,6 @@
-# Contributing to Quantum Flow Technologies
+# Contributing to Quant-Probe
 
-Thank you for your interest in contributing to the **Quantum Flow Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform**.
+Thank you for your interest in contributing to the **Quant-Probe Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform**.
 
 As an enterprise cybersecurity product handling cryptographic inventory and risk analysis, we maintain rigorous engineering, security, and documentation standards.
 

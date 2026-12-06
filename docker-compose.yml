@@ -1,18 +1,18 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: quantumflow-postgres
+    container_name: quantprobe-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-quantumflow}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-quantumflow_secret_dev}
-      POSTGRES_DB: ${POSTGRES_DB:-quantumflow_db}
+      POSTGRES_USER: ${POSTGRES_USER:-quantprobe}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-quantprobe_secret_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-quantprobe_db}
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-quantumflow} -d ${POSTGRES_DB:-quantumflow_db}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-quantprobe} -d ${POSTGRES_DB:-quantprobe_db}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -23,11 +23,11 @@ services:
           cpus: "2.0"
           memory: 1024M
     networks:
-      - quantumflow_network
+      - quantprobe_network
 
   redis:
     image: redis:7-alpine
-    container_name: quantumflow-redis
+    container_name: quantprobe-redis
     restart: unless-stopped
     ports:
       - "127.0.0.1:${REDIS_PORT:-6379}:6379"
@@ -45,25 +45,25 @@ services:
           cpus: "1.0"
           memory: 512M
     networks:
-      - quantumflow_network
+      - quantprobe_network
 
   api:
     build:
       context: .
       dockerfile: services/api/Dockerfile
-    container_name: quantumflow-api
+    container_name: quantprobe-api
     restart: unless-stopped
     environment:
       ENVIRONMENT: ${ENVIRONMENT:-development}
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-quantumflow}:${POSTGRES_PASSWORD:-quantumflow_secret_dev}@postgres:5432/${POSTGRES_DB:-quantumflow_db}
-      DATABASE_URL_SYNC: postgresql://${POSTGRES_USER:-quantumflow}:${POSTGRES_PASSWORD:-quantumflow_secret_dev}@postgres:5432/${POSTGRES_DB:-quantumflow_db}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-quantprobe}:${POSTGRES_PASSWORD:-quantprobe_secret_dev}@postgres:5432/${POSTGRES_DB:-quantprobe_db}
+      DATABASE_URL_SYNC: postgresql://${POSTGRES_USER:-quantprobe}:${POSTGRES_PASSWORD:-quantprobe_secret_dev}@postgres:5432/${POSTGRES_DB:-quantprobe_db}
       REDIS_URL: redis://redis:6379/0
       CORS_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173"
       ALLOW_TEST_TARGETS_ONLY: "true"
-      STAGING_DIR: /var/lib/quantumflow/staging
-      SCRATCH_DIR: /var/lib/quantumflow/scratch
+      STAGING_DIR: /var/lib/quantprobe/staging
+      SCRATCH_DIR: /var/lib/quantprobe/scratch
     volumes:
-      - staging_data:/var/lib/quantumflow/staging
+      - staging_data:/var/lib/quantprobe/staging
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -83,24 +83,24 @@ services:
           cpus: "2.0"
           memory: 1024M
     networks:
-      - quantumflow_network
+      - quantprobe_network
 
   worker:
     build:
       context: .
       dockerfile: services/worker/Dockerfile
-    container_name: quantumflow-worker
+    container_name: quantprobe-worker
     restart: unless-stopped
     environment:
       ENVIRONMENT: ${ENVIRONMENT:-development}
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-quantumflow}:${POSTGRES_PASSWORD:-quantumflow_secret_dev}@postgres:5432/${POSTGRES_DB:-quantumflow_db}
-      DATABASE_URL_SYNC: postgresql://${POSTGRES_USER:-quantumflow}:${POSTGRES_PASSWORD:-quantumflow_secret_dev}@postgres:5432/${POSTGRES_DB:-quantumflow_db}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-quantprobe}:${POSTGRES_PASSWORD:-quantprobe_secret_dev}@postgres:5432/${POSTGRES_DB:-quantprobe_db}
+      DATABASE_URL_SYNC: postgresql://${POSTGRES_USER:-quantprobe}:${POSTGRES_PASSWORD:-quantprobe_secret_dev}@postgres:5432/${POSTGRES_DB:-quantprobe_db}
       REDIS_URL: redis://redis:6379/0
       ALLOW_TEST_TARGETS_ONLY: "true"
-      STAGING_DIR: /var/lib/quantumflow/staging
-      SCRATCH_DIR: /var/lib/quantumflow/scratch
+      STAGING_DIR: /var/lib/quantprobe/staging
+      SCRATCH_DIR: /var/lib/quantprobe/scratch
     volumes:
-      - staging_data:/var/lib/quantumflow/staging
+      - staging_data:/var/lib/quantprobe/staging
     depends_on:
       postgres:
         condition: service_healthy
@@ -112,13 +112,13 @@ services:
           cpus: "2.0"
           memory: 1024M
     networks:
-      - quantumflow_network
+      - quantprobe_network
 
   web:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
-    container_name: quantumflow-web
+    container_name: quantprobe-web
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"
@@ -131,10 +131,10 @@ services:
           cpus: "1.0"
           memory: 512M
     networks:
-      - quantumflow_network
+      - quantprobe_network
 
 networks:
-  quantumflow_network:
+  quantprobe_network:
     driver: bridge
 
 volumes:

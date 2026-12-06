@@ -2,7 +2,7 @@
 
 ## 1. Commitment to Security
 
-Quantum Flow Technologies is dedicated to building secure, resilient enterprise software. As a Post-Quantum Cryptography (PQC) discovery and risk assessment platform, our software inspects cryptographic assets and infrastructure. We hold the security of our platform, our contributors, and our customers to the highest standard.
+Quant-Probe is dedicated to building secure, resilient enterprise software. As a Post-Quantum Cryptography (PQC) discovery and risk assessment platform, our software inspects cryptographic assets and infrastructure. We hold the security of our platform, our contributors, and our customers to the highest standard.
 
 We welcome responsible security research and vulnerability reports from the cybersecurity community.
 
@@ -19,7 +19,7 @@ If you discover a security vulnerability, flaw, or potential weakness in this re
 Please report all vulnerabilities via email to our designated security contact:
 
 > **Official Security Contact:**  
-> `[COMPANY_CONFIRMATION_REQUIRED: security@quantumflow.example.com / security-team-contact-pending]`  
+> `[COMPANY_CONFIRMATION_REQUIRED: security@quantprobe.example.com / security-team-contact-pending]`  
 > *(Note: This email address is a placeholder pending formal corporate confirmation of the dedicated security inbox. Please check with repository administrators for the active encrypted reporting key).*
 
 ### Information to Include in Your Report

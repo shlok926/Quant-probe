@@ -1,5 +1,5 @@
 {
-  "name": "quantum-flow-pqc-platform",
+  "name": "quant-probe",
   "version": "0.1.0",
   "private": true,
   "description": "Enterprise Post-Quantum Cryptography (PQC) Discovery & Risk Assessment Platform",
@@ -7,11 +7,11 @@
     "apps/*"
   ],
   "scripts": {
-    "dev:web": "npm run dev --workspace=@quantum-flow/web",
-    "build:web": "npm run build --workspace=@quantum-flow/web",
-    "lint:web": "npm run lint --workspace=@quantum-flow/web",
-    "typecheck:web": "npm run typecheck --workspace=@quantum-flow/web",
-    "test:web": "npm run test --workspace=@quantum-flow/web"
+    "dev:web": "npm run dev --workspace=@quant-probe/web",
+    "build:web": "npm run build --workspace=@quant-probe/web",
+    "lint:web": "npm run lint --workspace=@quant-probe/web",
+    "typecheck:web": "npm run typecheck --workspace=@quant-probe/web",
+    "test:web": "npm run test --workspace=@quant-probe/web"
   },
   "keywords": [
     "pqc",
@@ -19,7 +19,7 @@
     "cbom",
     "quantum-risk"
   ],
-  "author": "Quantum Flow Technologies",
+  "author": "Quant-Probe",
   "license": "UNLICENSED"
 }
 

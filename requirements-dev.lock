@@ -1,5 +1,5 @@
 # ==============================================================================
-# Quantum Flow Technologies — Python 3.12 Development Dependency Lockfile
+# Quant-Probe — Python 3.12 Development Dependency Lockfile
 # Pinned for deterministic linting, typechecking, and test execution
 # ==============================================================================
 -r requirements.lock
